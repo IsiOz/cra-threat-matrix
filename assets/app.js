@@ -373,6 +373,5 @@
 
     apply();
     if (location.hash) route();
-    if (!st.chain && !prof.s) setChain('kette-stuxnet-2010', false, true);
   }
 }

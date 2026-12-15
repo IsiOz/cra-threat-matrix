@@ -4,7 +4,7 @@
 Nur Python-Standardbibliothek. Aufruf:  python3 build.py
 Datenquelle: data/matrix.json  ·  Ausgabe: docs/ (für GitHub Pages)
 """
-import csv, html, io, json, pathlib, shutil, sys
+import csv, hashlib, html, io, json, pathlib, shutil, sys
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -22,6 +22,9 @@ I42, I41, ATT, EMB, CWE = D["iec62443_4_2"], D["iec62443_4_1"], D["attack_ics"],
 UPDATED = M["updated"]
 UPDATED_DE = ".".join(reversed(UPDATED.split("-")))
 PREVIEW = "--preview" in sys.argv
+def _v(name):
+    return hashlib.sha256((pathlib.Path(__file__).parent / "assets" / name).read_bytes()).hexdigest()[:10]
+V = {n: _v(n) for n in ("style.css", "app.js", "profile.js")}
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests")
 
@@ -90,7 +93,7 @@ def head(title, desc, path, rel, jsonld=None, search=None, og_title=None, noinde
 <meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{rel}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel}assets/style.css">
+<link rel="stylesheet" href="{rel}assets/style.css?v={V['style.css']}">
 {ld}
 </head>
 <body>
@@ -127,14 +130,24 @@ def cta_band():
 
 
 def foot(rel, with_js=True):
-    js = (f'<script src="{rel}assets/profile.js" defer></script>\n<script src="{rel}assets/app.js" defer></script>') if with_js else ""
+    js = (f'<script src="{rel}assets/profile.js?v={V["profile.js"]}" defer></script>\n<script src="{rel}assets/app.js?v={V["app.js"]}" defer></script>') if with_js else ""
     return f"""<footer class="foot">
- <div class="in footgrid">
-  <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
-  <p><b>CRA Threat Matrix</b> v{e(M['version'])} · Stand {UPDATED_DE} · herausgegeben von <a href="{e(M['publisher_url'])}">{e(M['publisher'])}</a>, Düsseldorf</p>
-  <p>Daten: <a href="{e(M['license_data_url'])}" rel="license">{e(M['license_data'])}</a> · Code: {e(M['license_code'])} · <a href="{e(M['repo_url'])}" rel="noopener">Quellcode auf GitHub</a></p>
-  <p class="legal"><a href="{e(M['impressum_url'])}">Impressum</a> · <a href="{e(M['privacy_url'])}">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
-  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ <div class="in ftr">
+  <div>
+   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:{e(M['contact'])}">{e(M['contact'])}</a></address>
+  </div>
+  <div>
+   <p class="fh">CRA Threat Matrix</p>
+   <p>Version {e(M['version'])} · Stand {UPDATED_DE}<br>Daten: <a href="{e(M['license_data_url'])}" rel="license">{e(M['license_data'])}</a> · Code: {e(M['license_code'])}<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  </div>
+  <nav aria-label="Rechtliches und Links">
+   <a href="{e(M['impressum_url'])}">Impressum</a>
+   <a href="{e(M['privacy_url'])}">Datenschutz</a>
+   <a href="{e(M['repo_url'])}" rel="noopener">Quellcode auf GitHub</a>
+   <a href="https://www.cyken.de/">cyken.de</a>
+  </nav>
+  <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
  </div>
 </footer>
 {js}
@@ -278,7 +291,7 @@ def profile_section():
     n = len(TECH)
     return f"""<section id="profil" class="band alt pband" aria-labelledby="p-h">
  <div class="in">
-  <h2 id="p-h">So funktioniert der Produkt-Check</h2>
+  <div class="sechead"><p class="kick">01 · Prüfen</p><h2 id="p-h">Ihr Produkt in einer Minute bewertet.</h2></div>
   <ol class="process">
    <li class="step"><span class="sn" aria-hidden="true">01</span><h3>Produkt wählen</h3><p>Produktart anklicken. Die Annahmen passen Sie bei Bedarf an.</p></li>
    <li class="step"><span class="sn" aria-hidden="true">02</span><h3>Risiken sehen</h3><p>Die Matrix zeigt, welche der {n} Angriffe Ihr Produkt treffen – priorisiert.</p></li>
@@ -534,7 +547,6 @@ def build_index():
    <li><span class="num">24 h</span><span class="lbl">Frist für die Frühwarnung an CSIRT und ENISA</span></li>
    <li><span class="num">11.12.2027</span><span class="lbl">Die Hauptpflichten gelten. Ohne Konformität kein CE-Zeichen.</span></li>
   </ul>
-  <p class="meta">Offen und kostenlos ({e(M['license_data'])}) · Stand {UPDATED_DE} · v{e(M['version'])} · <a href="{e(M['repo_url'])}" rel="noopener">GitHub</a></p>
  </div>
 </section>
 
@@ -542,10 +554,8 @@ def build_index():
 
 <section id="matrix" class="band mxband" aria-labelledby="mx-h">
  <div class="in">
-  <div class="mxhead">
-   <h2 id="mx-h">Die Matrix</h2>
-   <p class="hint">Spalten sind Angriffsziele, Karten sind Techniken. Ein Klick zeigt Praxisfall, CRA-Anforderung, Gegenmaßnahme und Test.</p>
-  </div>
+  <div class="sechead"><p class="kick">02 · Verstehen</p><h2 id="mx-h">Alle {n} Angriffe auf einen Blick.</h2>
+   <p class="lead2">Spalten sind Angriffsziele, Karten sind Techniken. Ein Klick zeigt Praxisfall, CRA-Anforderung, Gegenmaßnahme und Test.</p></div>
   <div class="tools" id="tools" role="search">
    <label class="srch"><span class="sr">Techniken durchsuchen</span>
     <input id="q" type="search" placeholder="Suchen: Firmware, T1694, TID-211, CVE-2023-6448 …" autocomplete="off"></label>
@@ -564,8 +574,8 @@ def build_index():
 
 <section id="ketten" class="band alt" aria-labelledby="k-h">
  <div class="in">
-  <h2 id="k-h">Echte Angriffe, Schritt für Schritt</h2>
-  <p class="lead2">Acht dokumentierte Vorfälle, zerlegt in Techniken der Matrix. Jede Kette zeigt, welche Produkteigenschaft den Angriff möglich gemacht hat.</p>
+  <div class="sechead"><p class="kick">03 · Lernen</p><h2 id="k-h">Echte Angriffe, Schritt für Schritt.</h2>
+  <p class="lead2">Acht dokumentierte Vorfälle, zerlegt in Techniken der Matrix. Jede Kette zeigt, welche Produkteigenschaft den Angriff möglich gemacht hat.</p></div>
   <div class="chains">{"".join(cards)}</div>
   <p class="note">Zuordnung zu den Techniken: unsere Einschätzung auf Basis der verlinkten Quellen.</p>
  </div>
@@ -573,8 +583,8 @@ def build_index():
 
 <section id="cra" class="band" aria-labelledby="c-h">
  <div class="in">
-  <h2 id="c-h">Von der CRA-Anforderung zum Angriff</h2>
-  <p class="lead2">Jede Anforderung aus Anhang I der Verordnung (EU) 2024/2847 – und die Techniken, gegen die sie schützt. Der Balken zeigt die Zahl der Techniken.</p>
+  <div class="sechead"><p class="kick">04 · Nachweisen</p><h2 id="c-h">Jede CRA-Anforderung, jeder Nachweis.</h2>
+  <p class="lead2">Jede Anforderung aus Anhang I der Verordnung (EU) 2024/2847 – und die Techniken, gegen die sie schützt. Der Balken zeigt die Zahl der Techniken.</p></div>
   <p class="pflag" id="cra-flag" hidden></p>
   <h3 class="grp">Teil I – Cybersicherheitsanforderungen an die Produkteigenschaften</h3>
   <ul class="reqs">{req_rows("I")}</ul>
@@ -583,10 +593,12 @@ def build_index():
  </div>
 </section>
 
-<section id="methode" class="band" aria-labelledby="m-h">
+<section id="methode" class="band alt" aria-labelledby="m-h">
+ <div class="in">
+  <div class="sechead"><p class="kick">05 · Methode</p><h2 id="m-h">Methode und Grenzen.</h2></div>
+ </div>
  <div class="in method">
   <div>
-   <h2 id="m-h">Methode und Grenzen</h2>
    <p>Die Matrix beschreibt Angriffe aus Sicht des <b>Herstellers</b>: Welche Eigenschaft des Produkts macht einen Angriff möglich – und welche Anforderung aus dem CRA schließt sie? Die Taktiken lehnen sich an MITRE ATT&amp;CK® for ICS an, die Bedrohungen an MITRE EMB3D™. Die Controls stammen aus IEC 62443-4-2, die Prozesse aus IEC 62443-4-1.</p>
    <p>Alle Zuordnungen sind fachliche Einschätzungen von CYKEN. Sie ersetzen weder Ihre Risikobewertung noch harmonisierte Normen oder eine Rechtsberatung. CRA-Texte auf dieser Seite sind sinngemäß zusammengefasst; verbindlich ist der {ext(M['cra_url'], 'Volltext auf EUR-Lex')}.</p>
    <p>Die Praxisfälle stützen sich auf öffentliche Quellen und beschreiben den Stand zum Zeitpunkt der Veröffentlichung. Sie zeigen Muster, keine Bewertung aktueller Produkte. Zu den meisten genannten Schwachstellen haben die Hersteller inzwischen Updates oder Empfehlungen veröffentlicht.</p>
