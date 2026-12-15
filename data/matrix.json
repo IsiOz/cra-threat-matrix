@@ -1,0 +1,4107 @@
+{
+ "meta": {
+  "name": "CRA Threat Matrix",
+  "tagline": "Angriffe auf industrielle Produkte – gemappt auf den Cyber Resilience Act",
+  "version": "0.2",
+  "updated": "2026-12-14",
+  "publisher": "CYKEN GmbH",
+  "publisher_url": "https://www.cyken.de",
+  "site_url": "https://matrix.cyken.de/",
+  "repo_url": "https://github.com/IsiOz/cra-threat-matrix",
+  "contact": "info@cyken.de",
+  "booking_url": "https://calendly.com/ioz/quick-chat",
+  "impressum_url": "https://www.cyken.de/impressum.html",
+  "privacy_url": "https://www.cyken.de/datenschutz.html",
+  "license_data": "CC BY 4.0",
+  "license_data_url": "https://creativecommons.org/licenses/by/4.0/deed.de",
+  "license_code": "MIT",
+  "cra_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847"
+ },
+ "components": [
+  {
+   "id": "sps",
+   "name": "SPS & Controller"
+  },
+  {
+   "id": "gateway",
+   "name": "Gateway & Router"
+  },
+  {
+   "id": "hmi",
+   "name": "HMI & Panel"
+  },
+  {
+   "id": "eng",
+   "name": "Engineering-Software"
+  },
+  {
+   "id": "backend",
+   "name": "Backend & Cloud"
+  }
+ ],
+ "tactics": [
+  {
+   "id": "TA01",
+   "name": "Aufklärung",
+   "en": "Reconnaissance",
+   "goal": "Der Angreifer lernt das Produkt kennen: Schnittstellen, Versionen, Schwachstellen."
+  },
+  {
+   "id": "TA02",
+   "name": "Erstzugriff: Netz",
+   "en": "Initial Access: Network",
+   "goal": "Der Angreifer kommt über eine Netzwerkschnittstelle ins Gerät."
+  },
+  {
+   "id": "TA03",
+   "name": "Erstzugriff: Physisch & Lieferkette",
+   "en": "Initial Access: Physical & Supply Chain",
+   "goal": "Zugang über Hardware, Datenträger oder die Lieferkette."
+  },
+  {
+   "id": "TA04",
+   "name": "Ausführung",
+   "en": "Execution",
+   "goal": "Der Angreifer bringt eigenen Code oder eigene Logik zur Ausführung."
+  },
+  {
+   "id": "TA05",
+   "name": "Persistenz",
+   "en": "Persistence",
+   "goal": "Der Angreifer bleibt – auch nach Neustart und Update."
+  },
+  {
+   "id": "TA06",
+   "name": "Rechteausweitung",
+   "en": "Privilege Escalation",
+   "goal": "Aus einem eingeschränkten Zugang wird Vollzugriff."
+  },
+  {
+   "id": "TA07",
+   "name": "Tarnung",
+   "en": "Evasion",
+   "goal": "Der Angreifer verwischt Spuren und umgeht Schutzmechanismen."
+  },
+  {
+   "id": "TA08",
+   "name": "Zugangsdaten & Schlüssel",
+   "en": "Credential Access",
+   "goal": "Der Angreifer erbeutet Passwörter, Schlüssel und Zertifikate."
+  },
+  {
+   "id": "TA09",
+   "name": "Seitwärtsbewegung",
+   "en": "Lateral Movement",
+   "goal": "Vom kompromittierten Gerät zum nächsten System."
+  },
+  {
+   "id": "TA10",
+   "name": "Datenabfluss",
+   "en": "Collection & Exfiltration",
+   "goal": "Know-how, Prozess- und Konfigurationsdaten verlassen das Gerät."
+  },
+  {
+   "id": "TA11",
+   "name": "Manipulation",
+   "en": "Impair Process Control",
+   "goal": "Prozess, Anzeige oder Schutzfunktion verhalten sich falsch."
+  },
+  {
+   "id": "TA12",
+   "name": "Ausfall",
+   "en": "Impact: Availability",
+   "goal": "Das Gerät oder andere Systeme fallen aus."
+  }
+ ],
+ "cra": [
+  {
+   "id": "I.2.a",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. a",
+   "short": "Keine bekannten ausnutzbaren Schwachstellen",
+   "plain": "Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.",
+   "evidence": "SBOM-Abgleich gegen CVE-Datenbanken, Schwachstellenscan und Pentest des Release-Stands – dokumentiert pro Version."
+  },
+  {
+   "id": "I.2.b",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. b",
+   "short": "Sicher ab Werk",
+   "plain": "Das Produkt startet mit einer sicheren Standardkonfiguration und lässt sich in den Ursprungszustand zurücksetzen.",
+   "evidence": "Prüfprotokoll des Werkszustands: offene Dienste, Standardkonten, aktive Protokolle – plus Test des Zurücksetzens."
+  },
+  {
+   "id": "I.2.c",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. c",
+   "short": "Updatefähigkeit",
+   "plain": "Schwachstellen lassen sich mit Sicherheitsupdates beheben – wo sinnvoll automatisch, mit einfacher Opt-out-Möglichkeit.",
+   "evidence": "Test des Update-Pfads: Signaturprüfung, Rollback-Schutz und Wiederherstellung nach Abbruch, dazu die Beschreibung des Update-Prozesses."
+  },
+  {
+   "id": "I.2.d",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. d",
+   "short": "Schutz vor unbefugtem Zugriff",
+   "plain": "Authentisierung, Identitäts- und Zugriffsverwaltung schützen das Produkt; mögliche unbefugte Zugriffe werden gemeldet.",
+   "evidence": "Rollen- und Rechtematrix je Schnittstelle, Pentest der Authentisierung und Nachweis, dass unbefugte Zugriffe protokolliert werden."
+  },
+  {
+   "id": "I.2.e",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. e",
+   "short": "Vertraulichkeit",
+   "plain": "Gespeicherte, übertragene und verarbeitete Daten sind nach dem Stand der Technik geschützt, etwa durch Verschlüsselung.",
+   "evidence": "Krypto-Inventar (Algorithmen, Schlüssel, Speicherorte), Prüfung der TLS-Konfiguration und Firmware-Analyse auf Klartext-Geheimnisse."
+  },
+  {
+   "id": "I.2.f",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. f",
+   "short": "Integrität",
+   "plain": "Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.",
+   "evidence": "Integritätstests für Firmware, Programme, Konfiguration und Steuerbefehle – inklusive Manipulations- und Replay-Tests."
+  },
+  {
+   "id": "I.2.g",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. g",
+   "short": "Datenminimierung",
+   "plain": "Das Produkt verarbeitet nur Daten, die für seinen Zweck angemessen und erheblich sind.",
+   "evidence": "Datenflussanalyse mit einer Zweckbegründung je Datenkategorie."
+  },
+  {
+   "id": "I.2.h",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. h",
+   "short": "Verfügbarkeit",
+   "plain": "Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service.",
+   "evidence": "Robustheits- und Lasttests (Fuzzing, Paketflut) sowie Wiederanlauf- und Recovery-Tests."
+  },
+  {
+   "id": "I.2.i",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. i",
+   "short": "Keine Schäden für Dritte",
+   "plain": "Das Produkt minimiert negative Auswirkungen auf die Dienste anderer Geräte und Netze.",
+   "evidence": "Nachweis, dass das Gerät keinen Fremdverkehr weiterleitet und ausgehende Verbindungen begrenzt."
+  },
+  {
+   "id": "I.2.j",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. j",
+   "short": "Angriffsfläche begrenzen",
+   "plain": "Das Produkt hat eine begrenzte Angriffsfläche, inklusive externer Schnittstellen.",
+   "evidence": "Schnittstelleninventar (Netz, USB, Debug, Funk) mit Begründung, dazu Port-Scan und Hardware-Analyse."
+  },
+  {
+   "id": "I.2.k",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. k",
+   "short": "Auswirkungen begrenzen",
+   "plain": "Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.",
+   "evidence": "Härtungsnachweis der Binaries (Stack-Schutz, NX, ASLR), Rechtetrennung der Dienste und Sandbox-Konzept."
+  },
+  {
+   "id": "I.2.l",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. l",
+   "short": "Protokollierung",
+   "plain": "Das Produkt zeichnet sicherheitsrelevante interne Aktivität auf und überwacht sie – mit Opt-out für Nutzer.",
+   "evidence": "Ereigniskatalog sicherheitsrelevanter Aktivitäten sowie Tests der Protokollierung und des Log-Schutzes."
+  },
+  {
+   "id": "I.2.m",
+   "part": "I",
+   "ref": "Anhang I Teil I Nr. 2 Buchst. m",
+   "short": "Sicher löschen",
+   "plain": "Nutzer können alle Daten und Einstellungen dauerhaft, sicher und einfach entfernen; Datenübertragungen laufen sicher.",
+   "evidence": "Test des Werksresets mit forensischer Nachkontrolle des Speichers."
+  },
+  {
+   "id": "II.1",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 1",
+   "short": "SBOM und Schwachstellen dokumentieren",
+   "plain": "Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.",
+   "evidence": "SBOM in einem gängigen Format (z. B. CycloneDX oder SPDX) für jedes Release."
+  },
+  {
+   "id": "II.2",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 2",
+   "short": "Schwachstellen unverzüglich beheben",
+   "plain": "Schwachstellen werden ohne Verzögerung behoben, wo möglich mit Sicherheitsupdates getrennt von Funktionsupdates.",
+   "evidence": "Prozessnachweis von der Meldung bis zum Patch, mit Fristen und Beispielen."
+  },
+  {
+   "id": "II.3",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 3",
+   "short": "Regelmäßig testen",
+   "plain": "Der Hersteller testet und überprüft die Sicherheit des Produkts wirksam und regelmäßig.",
+   "evidence": "Testplan mit regelmäßigen Pentests, Fuzzing und Reviews – und deren Ergebnisse."
+  },
+  {
+   "id": "II.4",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 4",
+   "short": "Behobene Schwachstellen offenlegen",
+   "plain": "Nach einem Update veröffentlicht der Hersteller Informationen zu den behobenen Schwachstellen.",
+   "evidence": "Security Advisories mit betroffenen Versionen, Schweregrad und Abhilfe."
+  },
+  {
+   "id": "II.5",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 5",
+   "short": "CVD-Richtlinie",
+   "plain": "Eine Richtlinie zur koordinierten Offenlegung von Schwachstellen ist festgelegt und wird umgesetzt.",
+   "evidence": "Veröffentlichte CVD-Richtlinie, z. B. auf der Webseite und in einer security.txt (RFC 9116)."
+  },
+  {
+   "id": "II.6",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 6",
+   "short": "Meldewege für Schwachstellen",
+   "plain": "Hinweise auf Schwachstellen – auch in Drittkomponenten – erreichen den Hersteller über eine Kontaktadresse.",
+   "evidence": "Erreichbare Kontaktadresse für Schwachstellenmeldungen und ein Prozess für Hinweise zu Drittkomponenten."
+  },
+  {
+   "id": "II.7",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 7",
+   "short": "Sichere Update-Verteilung",
+   "plain": "Mechanismen verteilen Updates sicher und zeitnah, bei Sicherheitsupdates wo anwendbar automatisch.",
+   "evidence": "Beschreibung und Test der signierten Update-Verteilung."
+  },
+  {
+   "id": "II.8",
+   "part": "II",
+   "ref": "Anhang I Teil II Nr. 8",
+   "short": "Updates unverzüglich und kostenlos",
+   "plain": "Sicherheitsupdates stehen unverzüglich und grundsätzlich kostenlos bereit, mit Hinweisen für die Nutzer.",
+   "evidence": "Nachweis, dass Updates unverzüglich, kostenlos und mit Hinweisen bereitstehen."
+  }
+ ],
+ "iec62443_4_2": {
+  "CR 1.1": "Identifizierung und Authentisierung menschlicher Benutzer",
+  "CR 1.2": "Identifizierung und Authentisierung von Software-Prozessen und Geräten",
+  "CR 1.3": "Kontenverwaltung",
+  "CR 1.5": "Verwaltung von Authentisierungsmerkmalen",
+  "CR 1.7": "Stärke passwortbasierter Authentisierung",
+  "CR 1.8": "PKI-Zertifikate",
+  "CR 1.9": "Stärke Public-Key-basierter Authentisierung",
+  "CR 1.11": "Erfolglose Anmeldeversuche",
+  "NDR 1.13": "Zugriff über nicht vertrauenswürdige Netze",
+  "CR 2.1": "Durchsetzung der Autorisierung",
+  "EDR 2.4": "Mobiler Code",
+  "CR 2.6": "Beenden von Remote-Sitzungen",
+  "CR 2.8": "Auditierbare Ereignisse",
+  "CR 2.9": "Speicherkapazität für Audit-Daten",
+  "CR 2.11": "Zeitstempel",
+  "EDR 2.13": "Nutzung physischer Diagnose- und Testschnittstellen",
+  "CR 3.1": "Kommunikationsintegrität",
+  "EDR 3.2": "Schutz vor Schadcode",
+  "CR 3.3": "Verifikation der Sicherheitsfunktionen",
+  "CR 3.4": "Software- und Informationsintegrität",
+  "CR 3.5": "Eingabevalidierung",
+  "CR 3.8": "Sitzungsintegrität",
+  "CR 3.9": "Schutz von Audit-Informationen",
+  "EDR 3.10": "Unterstützung von Updates",
+  "EDR 3.11": "Physische Manipulationsresistenz und -erkennung",
+  "EDR 3.12": "Bereitstellung von Vertrauensankern des Herstellers",
+  "EDR 3.13": "Bereitstellung von Vertrauensankern des Betreibers",
+  "EDR 3.14": "Integrität des Boot-Prozesses",
+  "CR 4.1": "Vertraulichkeit von Informationen",
+  "CR 4.2": "Persistenz von Informationen (sicheres Löschen)",
+  "CR 4.3": "Einsatz von Kryptografie",
+  "CR 5.1": "Netzsegmentierung",
+  "NDR 5.2": "Schutz der Zonengrenzen",
+  "CR 6.1": "Zugänglichkeit von Audit-Logs",
+  "CR 7.1": "Schutz vor Denial of Service",
+  "CR 7.2": "Ressourcenverwaltung",
+  "CR 7.3": "Sicherung (Backup)",
+  "CR 7.4": "Wiederherstellung",
+  "CR 7.7": "Minimale Funktionalität",
+  "CR 7.8": "Komponenteninventar",
+  "CR 1.6": "Verwaltung des Funkzugangs",
+  "CR 2.2": "Kontrolle der Funknutzung"
+ },
+ "iec62443_4_1": {
+  "SR-2": "Bedrohungsmodell",
+  "SM-9": "Sicherheitsanforderungen an zugelieferte Komponenten",
+  "SM-10": "Von Dritten entwickelte Komponenten",
+  "SI-2": "Sichere Programmierstandards",
+  "SVV-3": "Schwachstellentests (u. a. Fuzzing)",
+  "SVV-4": "Penetrationstests",
+  "DM": "Umgang mit sicherheitsrelevanten Meldungen (DM-1 bis DM-5)",
+  "SUM-4": "Auslieferung von Sicherheitsupdates",
+  "SUM-5": "Rechtzeitige Bereitstellung von Sicherheitspatches",
+  "SG-3": "Härtungsrichtlinien",
+  "SG-4": "Richtlinien zur sicheren Entsorgung"
+ },
+ "attack_ics": {
+  "T0800": "Activate Firmware Update Mode",
+  "T0809": "Data Destruction",
+  "T0814": "Denial of Service",
+  "T0815": "Denial of View",
+  "T0816": "Device Restart/Shutdown",
+  "T0819": "Exploit Public-Facing Application",
+  "T0820": "Exploitation for Evasion",
+  "T0821": "Modify Controller Tasking",
+  "T0822": "External Remote Services",
+  "T0826": "Loss of Availability",
+  "T0830": "Adversary-in-the-Middle",
+  "T0831": "Manipulation of Control",
+  "T0832": "Manipulation of View",
+  "T0836": "Modify Parameter",
+  "T0837": "Loss of Protection",
+  "T0838": "Modify Alarm Settings",
+  "T0842": "Network Sniffing",
+  "T0843": "Program Download",
+  "T0845": "Program Upload",
+  "T0846": "Remote System Discovery",
+  "T0847": "Replication Through Removable Media",
+  "T0851": "Rootkit",
+  "T0858": "Change Operating Mode",
+  "T0859": "Valid Accounts",
+  "T0862": "Supply Chain Compromise",
+  "T0864": "Transient Cyber Asset",
+  "T0866": "Exploitation of Remote Services",
+  "T0871": "Execution through API",
+  "T0872": "Indicator Removal on Host",
+  "T0873": "Project File Infection",
+  "T0878": "Alarm Suppression",
+  "T0880": "Loss of Safety",
+  "T0881": "Service Stop",
+  "T0882": "Theft of Operational Information",
+  "T0883": "Internet Accessible Device",
+  "T0884": "Connection Proxy",
+  "T0886": "Remote Services",
+  "T0887": "Wireless Sniffing",
+  "T0888": "Remote System Information Discovery",
+  "T0889": "Modify Program",
+  "T0890": "Exploitation for Privilege Escalation",
+  "T0892": "Change Credential",
+  "T0893": "Data from Local System",
+  "T0895": "Autorun Image",
+  "T1692.001": "Unauthorized Message: Command Message",
+  "T1692.002": "Unauthorized Message: Reporting Message",
+  "T1693.001": "Modify Firmware: System Firmware",
+  "T1693.002": "Modify Firmware: Module Firmware",
+  "T1694.001": "Insecure Credentials: Default Credentials",
+  "T1694.002": "Insecure Credentials: Hardcoded Credentials",
+  "T1701.003": "Command and Scripting Interpreter: Unix Shell",
+  "T1701.005": "Command and Scripting Interpreter: Python",
+  "T1701.006": "Command and Scripting Interpreter: JavaScript",
+  "T1498": "Network Denial of Service (Enterprise)",
+  "T0860": "Wireless Compromise"
+ },
+ "emb3d": {
+  "TID-101": "Power Consumption Analysis Side Channel",
+  "TID-102": "Electromagnetic Analysis Side Channel",
+  "TID-105": "Hardware Fault Injection – Control Flow Modification",
+  "TID-106": "Data Bus Interception",
+  "TID-108": "ROM/NVRAM Data Extraction or Modification",
+  "TID-109": "RAM Chip Contents Readout",
+  "TID-110": "Hardware Fault Injection – Data Manipulation",
+  "TID-111": "Untrusted External Storage",
+  "TID-115": "Firmware/Data Extraction via Hardware Interface",
+  "TID-116": "Latent Privileged Access Port",
+  "TID-119": "Latent Hardware Debug Port Allows Memory/Code Manipulation",
+  "TID-201": "Inadequate Bootloader Protection and Verification",
+  "TID-202": "Exploitable System Network Stack Component",
+  "TID-203": "Malicious OS Kernel Driver/Module Installable",
+  "TID-204": "Untrusted Programs Can Access Privileged OS Functions",
+  "TID-206": "Memory Management Protections Subverted",
+  "TID-210": "Device Vulnerabilities Unpatchable",
+  "TID-211": "Device Allows Unauthenticated Firmware Installation",
+  "TID-212": "FW/SW Update Integrity Shared Secrets Extraction",
+  "TID-213": "Faulty FW/SW Update Integrity Verification",
+  "TID-214": "Secrets Extracted from Device Root of Trust",
+  "TID-216": "Firmware Update Rollbacks Allowed",
+  "TID-217": "Remotely Initiated Updates Can Cause DoS",
+  "TID-218": "Operating System Susceptible to Rootkit",
+  "TID-219": "OS/Kernel Privilege Escalation",
+  "TID-220": "Unpatchable Hardware Root of Trust",
+  "TID-221": "Authentication Bypass By Message Replay",
+  "TID-222": "Critical System Service May Be Disabled",
+  "TID-224": "Excessive Access via Software Diagnostic Features",
+  "TID-225": "Logs can be manipulated on the device",
+  "TID-226": "Device leaks security information in logs",
+  "TID-301": "Applications Binaries Modified",
+  "TID-302": "Install Untrusted Application",
+  "TID-303": "Excessive Trust in Offboard Management/IDE Software",
+  "TID-304": "Manipulate Runtime Environment",
+  "TID-305": "Program Executes Dangerous System Calls",
+  "TID-306": "Sandboxed Environments Escaped",
+  "TID-307": "Device Code Representations Inconsistent",
+  "TID-308": "Code Overwritten to Avoid Detection",
+  "TID-309": "Device Exploits Engineering Workstation",
+  "TID-310": "Remotely Accessible Unauthenticated Services",
+  "TID-311": "Default Credentials",
+  "TID-312": "Credential Change Mechanism Can Be Abused",
+  "TID-313": "Unauthenticated Session Changes Credential",
+  "TID-314": "Passwords Can Be Guessed Using Brute-Force Attempts",
+  "TID-316": "Incorrect Certificate Verification Allows Authentication Bypass",
+  "TID-317": "Predictable Cryptographic Key",
+  "TID-319": "Cross Site Scripting (XSS)",
+  "TID-320": "SQL Injection",
+  "TID-321": "HTTP Application Session Hijacking",
+  "TID-322": "Cross Site Request Forgery (CSRF)",
+  "TID-323": "Path Traversal",
+  "TID-324": "HTTP Direct Object Reference",
+  "TID-327": "Out of Bounds Memory Access",
+  "TID-328": "Hardcoded Credentials",
+  "TID-330": "Cryptographic Timing Side-Channel",
+  "TID-401": "Undocumented Protocol Features",
+  "TID-404": "Remotely Triggerable Deadlock/DoS",
+  "TID-405": "Network Stack Resource Exhaustion",
+  "TID-406": "Unauthorized Messages or Connections",
+  "TID-407": "Missing Message Replay Protection",
+  "TID-408": "Unencrypted Sensitive Data Communication",
+  "TID-411": "Weak/Insecure Cryptographic Protocol",
+  "TID-412": "Network Routing Capability Abuse"
+ },
+ "cwe": {
+  "CWE-22": "Path Traversal",
+  "CWE-78": "OS Command Injection",
+  "CWE-79": "Cross-site Scripting",
+  "CWE-121": "Stack-based Buffer Overflow",
+  "CWE-200": "Exposure of Sensitive Information to an Unauthorized Actor",
+  "CWE-212": "Improper Removal of Sensitive Information Before Storage or Transfer",
+  "CWE-250": "Execution with Unnecessary Privileges",
+  "CWE-284": "Improper Access Control",
+  "CWE-287": "Improper Authentication",
+  "CWE-294": "Authentication Bypass by Capture-replay",
+  "CWE-295": "Improper Certificate Validation",
+  "CWE-300": "Channel Accessible by Non-Endpoint",
+  "CWE-306": "Missing Authentication for Critical Function",
+  "CWE-307": "Improper Restriction of Excessive Authentication Attempts",
+  "CWE-311": "Missing Encryption of Sensitive Data",
+  "CWE-319": "Cleartext Transmission of Sensitive Information",
+  "CWE-321": "Use of Hard-coded Cryptographic Key",
+  "CWE-347": "Improper Verification of Cryptographic Signature",
+  "CWE-352": "Cross-Site Request Forgery",
+  "CWE-400": "Uncontrolled Resource Consumption",
+  "CWE-494": "Download of Code Without Integrity Check",
+  "CWE-778": "Insufficient Logging",
+  "CWE-787": "Out-of-bounds Write",
+  "CWE-798": "Use of Hard-coded Credentials",
+  "CWE-912": "Hidden Functionality",
+  "CWE-1104": "Use of Unmaintained Third Party Components",
+  "CWE-1188": "Initialization of a Resource with an Insecure Default",
+  "CWE-1191": "On-Chip Debug and Test Interface With Improper Access Control",
+  "CWE-1300": "Improper Protection of Physical Side Channels",
+  "CWE-1326": "Missing Immutable Root of Trust in Hardware",
+  "CWE-1328": "Security Version Number Mutable to Older Versions",
+  "CWE-1332": "Improper Handling of Faults that Lead to Instruction Skips",
+  "CWE-1357": "Reliance on Insufficiently Trustworthy Component",
+  "CWE-1392": "Use of Default Credentials",
+  "CWE-1390": "Weak Authentication"
+ },
+ "techniques": [
+  {
+   "id": "CTM-T001",
+   "tactic": "TA01",
+   "name": "Internet-Exponierung finden",
+   "en": "Internet-accessible device discovery",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Internet",
+   "effort": "niedrig",
+   "summary": "Suchmaschinen wie Shodan und Censys listen Steuerungen, Gateways und HMIs, die direkt aus dem Internet erreichbar sind.",
+   "how": "Angreifer scannen das Internet nach typischen Industrie-Ports wie Modbus/TCP 502, S7comm 102 oder EtherNet/IP 44818 und nach Web-Oberflächen. Banner verraten Hersteller, Modell und Firmware-Version. Öffnet ein Produkt ab Werk Dienste auf allen Schnittstellen, steht es schnell auf einer Zielliste.",
+   "examples": [
+    {
+     "t": "Unitronics (2023): Vision-Steuerungen waren über TCP 20256 aus dem Internet erreichbar und wurden mit dem Standardpasswort übernommen (CISA AA23-335A).",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
+    }
+   ],
+   "cra": [
+    "I.2.b",
+    "I.2.j"
+   ],
+   "iec": [
+    "CR 7.7",
+    "NDR 1.13",
+    "CR 5.1"
+   ],
+   "iec41": [
+    "SG-3"
+   ],
+   "attack": [
+    "T0883",
+    "T0846"
+   ],
+   "emb3d": [
+    "TID-310"
+   ],
+   "cwe": [
+    "CWE-1188"
+   ],
+   "mit": [
+    "Ab Werk nur die nötigen Dienste aktivieren; Fernzugang standardmäßig aus.",
+    "Dienste an definierte Schnittstellen binden, z. B. nur an das Maschinennetz.",
+    "Härtungsleitfaden mit Netzplan und Portliste mitliefern."
+   ],
+   "tests": [
+    "Port- und Dienst-Scan des Werkszustands auf allen Schnittstellen.",
+    "Prüfen, welche Banner Version und Modell preisgeben.",
+    "Abgleich des Ergebnisses mit dem Härtungsleitfaden."
+   ],
+   "rule": {
+    "when": "inet|rem|lte & eth|wlan|lte",
+    "not": "",
+    "imp": 1,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t001"
+  },
+  {
+   "id": "CTM-T002",
+   "tactic": "TA01",
+   "name": "Firmware analysieren",
+   "en": "Firmware acquisition and analysis",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Internet",
+   "effort": "niedrig",
+   "summary": "Angreifer laden die Firmware von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.",
+   "how": "Werkzeuge wie binwalk oder EMBA entpacken ein Image in Minuten. Darin finden sich oft veraltete Bibliotheken, fest codierte Passwörter, private Schlüssel und Debug-Funktionen. Die Analyse hinterlässt beim Hersteller keine Spuren.",
+   "examples": [
+    {
+     "t": "Siemens S7-1500 (2022): Claroty las die verschlüsselte Firmware über direkten Speicherzugriff aus, kartierte ihre Funktionen und fand so einen globalen privaten Schlüssel (CVE-2022-38465).",
+     "url": "https://claroty.com/team82/research/the-race-to-native-code-execution-in-plcs-using-rce-to-uncover-siemens-simatic-s7-1200-1500-hardcoded-cryptographic-keys"
+    }
+   ],
+   "cra": [
+    "II.1",
+    "I.2.e",
+    "I.2.a",
+    "II.5",
+    "II.6"
+   ],
+   "iec": [
+    "CR 4.1",
+    "CR 7.8"
+   ],
+   "iec41": [
+    "SVV-3",
+    "SM-9"
+   ],
+   "attack": [],
+   "emb3d": [
+    "TID-115",
+    "TID-212"
+   ],
+   "cwe": [
+    "CWE-200"
+   ],
+   "mit": [
+    "Keine Geheimnisse im Firmware-Image: Schlüssel pro Gerät, abgelegt im Secure Element.",
+    "SBOM pflegen und laufend gegen CVE-Feeds abgleichen.",
+    "Firmware-Images zusätzlich verschlüsseln – als Ergänzung, nie als einziger Schutz."
+   ],
+   "tests": [
+    "Die eigene Firmware wie ein Angreifer analysieren: entpacken, nach Secrets suchen, Binär-SCA.",
+    "SBOM gegen CVE-Datenbanken abgleichen.",
+    "Prüfen, ob Debug-Builds oder Testschlüssel ausgeliefert werden."
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 1,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t002"
+  },
+  {
+   "id": "CTM-T003",
+   "tactic": "TA01",
+   "name": "Fingerprinting und Infolecks",
+   "en": "Device fingerprinting",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ohne Anmeldung verraten viele Geräte über Industrieprotokolle Modell, Seriennummer, Firmware-Stand und Projektnamen.",
+   "how": "Abfragen wie Modbus Read Device Identification, das Lesen der S7-Systemzustandsliste, EtherNet/IP List Identity oder SNMP mit Standard-Community liefern ein genaues Profil. Mit der Firmware-Version sucht der Angreifer passende Exploits.",
+   "examples": [
+    {
+     "t": "Öffentliche Nmap-Skripte wie s7-info, modbus-discover und enip-info automatisieren diese Abfragen."
+    }
+   ],
+   "cra": [
+    "I.2.j",
+    "I.2.e"
+   ],
+   "iec": [
+    "CR 7.7",
+    "CR 2.1",
+    "CR 4.1"
+   ],
+   "attack": [
+    "T0888",
+    "T0846"
+   ],
+   "emb3d": [
+    "TID-310"
+   ],
+   "cwe": [
+    "CWE-200"
+   ],
+   "mit": [
+    "Detailinformationen nur nach Authentisierung ausgeben.",
+    "SNMPv1/v2c ab Werk aus, stattdessen SNMPv3.",
+    "Banner ohne Versionsnummer."
+   ],
+   "tests": [
+    "Unauthentisierte Abfragen über alle unterstützten Protokolle.",
+    "Prüfung von SNMP-Communities und Bannern.",
+    "Bewerten, welche Angaben Version und Patchstand verraten."
+   ],
+   "rule": {
+    "when": "eth|wlan|lte|fbus",
+    "not": "",
+    "imp": 1,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t003"
+  },
+  {
+   "id": "CTM-T004",
+   "tactic": "TA02",
+   "name": "Standard-Passwörter",
+   "en": "Default credentials",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Das Gerät kommt mit einem bekannten Werkspasswort, das im Betrieb oft nie geändert wird.",
+   "how": "Standardpasswörter stehen in Handbüchern und Foren. Der Angreifer meldet sich einfach an – ein Exploit ist nicht nötig. Zusammen mit Internet-Exponierung reicht ein Skript für tausende Geräte.",
+   "examples": [
+    {
+     "t": "Unitronics Vision und Samba (2023): Standardpasswort „1111“, ausgenutzt gegen Wasserversorger (CVE-2023-6448).",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-6448"
+    },
+    {
+     "t": "Mirai (2016): Das Botnetz probierte eine Liste von 62 Standard-Zugangsdaten durch (CISA TA16-288A).",
+     "url": "https://www.cisa.gov/ncas/alerts/TA16-288A"
+    }
+   ],
+   "cra": [
+    "I.2.b",
+    "I.2.d"
+   ],
+   "iec": [
+    "CR 1.5",
+    "CR 1.7",
+    "CR 1.1"
+   ],
+   "attack": [
+    "T1694.001",
+    "T0883"
+   ],
+   "emb3d": [
+    "TID-311"
+   ],
+   "cwe": [
+    "CWE-1392",
+    "CWE-1188"
+   ],
+   "mit": [
+    "Individuelles Passwort pro Gerät oder Zwang zur Änderung bei der Inbetriebnahme.",
+    "Kein Netzwerkdienst ist mit Werkspasswort erreichbar.",
+    "Ersteinrichtung nur lokal oder mit einem Einmal-Token."
+   ],
+   "tests": [
+    "Werkszustand auf allen Schnittstellen gegen bekannte Zugangsdaten testen.",
+    "Prüfen, ob nach einem Reset wieder ein Standardpasswort gilt.",
+    "Zugangsdaten aus Handbuch und Firmware gegentesten."
+   ],
+   "rule": {
+    "when": "user|web|rem",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t004"
+  },
+  {
+   "id": "CTM-T005",
+   "tactic": "TA02",
+   "name": "Dienste ohne Authentisierung",
+   "en": "Unauthenticated services and protocols",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Klassische Industrieprotokolle wie Modbus/TCP prüfen nicht, wer einen Befehl sendet. Jeder im Netz darf lesen und schreiben.",
+   "how": "Wer das Gerät im Netz erreicht, sendet Schreib-, Start/Stopp- oder Download-Befehle wie ein legitimer Engineering-PC. Sichere Varianten wie OPC UA mit SignAndEncrypt, CIP Security oder Modbus/TCP Security gibt es – oft sind sie aber nicht implementiert oder nicht aktiv.",
+   "examples": [
+    {
+     "t": "FrostyGoop (2024): Modbus/TCP-Befehle an Heizungs-Controller in Lviv führten zu fast zwei Tagen Heizungsausfall für über 600 Wohnhäuser (Dragos).",
+     "url": "https://hub.dragos.com/hubfs/Reports/Dragos-FrostyGoop-ICS-Malware-Intel-Brief-0724_.pdf"
+    },
+    {
+     "t": "OT:ICEFALL (2022): Unsichere Engineering-Protokolle sind eine von vier Fehlerklassen in 56 Schwachstellen bei 10 OT-Herstellern (Forescout).",
+     "url": "https://www.forescout.com/research-labs/ot-icefall/"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.f",
+    "I.2.j"
+   ],
+   "iec": [
+    "CR 1.2",
+    "CR 2.1",
+    "CR 3.1"
+   ],
+   "attack": [
+    "T1692.001",
+    "T0886"
+   ],
+   "emb3d": [
+    "TID-310",
+    "TID-406"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "mit": [
+    "Authentisierte Protokollvarianten implementieren und ab Werk aktivieren.",
+    "Rechte nach Rolle trennen: Lesen, Schreiben, Programmieren.",
+    "Unsichere Altprotokolle abschaltbar machen und im Härtungsleitfaden dokumentieren."
+   ],
+   "tests": [
+    "Schreib- und Steuerbefehle ohne Anmeldung senden.",
+    "Rollenmatrix je Protokoll prüfen (Lesen, Schreiben, Download).",
+    "Prüfen, ob die sichere Protokollvariante der Standard ist."
+   ],
+   "rule": {
+    "when": "ics|fbus",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t005"
+  },
+  {
+   "id": "CTM-T006",
+   "tactic": "TA02",
+   "name": "Schwachstelle im Web-Interface",
+   "en": "Web interface vulnerability",
+   "comps": [
+    "gateway",
+    "hmi",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Eingebaute Web-Oberflächen für Konfiguration und Diagnose sind oft das schwächste Glied – mit klassischen Web-Fehlern.",
+   "how": "Fehlende Eingabeprüfung, schwaches Session-Handling, CSRF oder Pfadtraversal öffnen Konfiguration und Dateisystem. Läuft der Webserver mit root-Rechten, gehört dem Angreifer das ganze Gerät.",
+   "examples": [
+    {
+     "t": "Die EMB3D-Wissensbasis von MITRE führt XSS, SQL Injection, CSRF und Pfadtraversal als eigene Bedrohungen für Embedded-Geräte.",
+     "url": "https://emb3d.mitre.org/threats/"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.j",
+    "II.3"
+   ],
+   "iec": [
+    "CR 3.5",
+    "CR 3.8",
+    "CR 2.1"
+   ],
+   "iec41": [
+    "SVV-3",
+    "SVV-4"
+   ],
+   "attack": [
+    "T0819",
+    "T0866"
+   ],
+   "emb3d": [
+    "TID-319",
+    "TID-320",
+    "TID-321",
+    "TID-322",
+    "TID-323",
+    "TID-324"
+   ],
+   "cwe": [
+    "CWE-79",
+    "CWE-352",
+    "CWE-22"
+   ],
+   "mit": [
+    "Web-Oberfläche nur im Wartungsnetz anbieten oder abschaltbar machen.",
+    "Etablierte Frameworks, CSRF-Schutz und strikte Eingabeprüfung nutzen.",
+    "Webserver ohne root-Rechte betreiben."
+   ],
+   "tests": [
+    "Web-Pentest nach OWASP WSTG gegen alle Endpunkte, auch undokumentierte.",
+    "Authentisierung und Session-Handling prüfen.",
+    "Parameter fuzzen."
+   ],
+   "rule": {
+    "when": "web",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t006"
+  },
+  {
+   "id": "CTM-T007",
+   "tactic": "TA02",
+   "name": "Fernwartung und VPN ausnutzen",
+   "en": "Remote access abuse",
+   "comps": [
+    "gateway",
+    "backend"
+   ],
+   "access": "Internet",
+   "effort": "mittel",
+   "summary": "Fernwartungszugänge und VPN-Gateways verbinden das Internet direkt mit der Anlage – und werden gezielt angegriffen.",
+   "how": "Angreifer nutzen erbeutete Zugangsdaten oder Schwachstellen in VPN-Produkten. Fehlen Mehrfaktor-Authentisierung und eine Freigabe durch den Betreiber, steht der Weg ins Maschinennetz offen.",
+   "examples": [
+    {
+     "t": "Ukraine (2015): Die Angreifer bedienten Leitsysteme über VPN-Zugänge mit zuvor erbeuteten Zugangsdaten (MITRE ATT&CK C0028).",
+     "url": "https://attack.mitre.org/campaigns/C0028/"
+    },
+    {
+     "t": "Viasat KA-SAT (2022): Einstieg über eine falsch konfigurierte VPN-Appliance ins Management-Segment (Viasat).",
+     "url": "https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.a",
+    "I.2.j"
+   ],
+   "iec": [
+    "NDR 1.13",
+    "CR 1.1",
+    "CR 2.6"
+   ],
+   "attack": [
+    "T0822",
+    "T0886"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-287"
+   ],
+   "mit": [
+    "Fernzugang ab Werk aus; nur der Betreiber schaltet ihn lokal frei.",
+    "Mehrfaktor-Authentisierung und zeitlich begrenzte Sitzungen.",
+    "Nur ausgehende Verbindungen, keine offenen Ports zum Internet."
+   ],
+   "tests": [
+    "Architektur-Review des Fernwartungskonzepts.",
+    "Pentest des VPN- bzw. Remote-Endpunkts inklusive Brute-Force-Schutz.",
+    "Prüfen, ob der Betreiber jede Sitzung freigeben und beenden kann."
+   ],
+   "rule": {
+    "when": "rem",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t007"
+  },
+  {
+   "id": "CTM-T008",
+   "tactic": "TA02",
+   "name": "N-Day in Drittkomponente",
+   "en": "Known vulnerability in third-party component",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi",
+    "eng"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.",
+   "how": "Oft stammt der Großteil des Codes in einem Embedded-Produkt von Dritten. Wird dort eine Lücke bekannt, sind alle Produkte mit dieser Komponente betroffen – oft ohne Wissen des Herstellers. Angreifer gleichen Versionsnummern mit CVE-Datenbanken ab.",
+   "examples": [
+    {
+     "t": "URGENT/11 (2019): Stack Overflow beim Parsen von IP-Optionen im VxWorks-Stack, CVSS 9.8 (CVE-2019-12256).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-19-211-01"
+    },
+    {
+     "t": "CODESYS V3 (2023): Microsoft meldete 15 Schwachstellen im SDK, auf dem Steuerungen vieler Hersteller aufbauen.",
+     "url": "https://www.microsoft.com/en-us/security/blog/2023/08/10/multiple-high-severity-vulnerabilities-in-codesys-v3-sdk-could-lead-to-rce-or-dos/"
+    },
+    {
+     "t": "Log4Shell (CVE-2021-44228) traf auch Industrieprodukte, die die Bibliothek mitbrachten.",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "II.1",
+    "II.2",
+    "II.8",
+    "II.4",
+    "II.6"
+   ],
+   "iec": [
+    "CR 7.8",
+    "EDR 3.10"
+   ],
+   "iec41": [
+    "SM-9",
+    "SVV-3",
+    "DM"
+   ],
+   "attack": [
+    "T0866",
+    "T0819"
+   ],
+   "emb3d": [
+    "TID-202"
+   ],
+   "cwe": [
+    "CWE-1104"
+   ],
+   "note": "Art. 13 Abs. 5 und 6 CRA: Sorgfalt beim Einbau von Drittkomponenten und Meldung gefundener Schwachstellen an den Maintainer.",
+   "mit": [
+    "SBOM bei jedem Release erzeugen und pflegen.",
+    "Komponenten kontinuierlich gegen neue CVEs überwachen.",
+    "Fremdkomponenten vor dem Einbau bewerten und Patch-Fähigkeit sicherstellen."
+   ],
+   "tests": [
+    "Binär-SCA der ausgelieferten Firmware.",
+    "Abgleich der SBOM mit dem tatsächlichen Inhalt.",
+    "Prozess-Audit: Wie schnell wird aus einer CVE ein Update?"
+   ],
+   "rule": {
+    "when": "oss|lin",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "slug": "ctm-t008"
+  },
+  {
+   "id": "CTM-T009",
+   "tactic": "TA02",
+   "name": "Gerät ohne Updates",
+   "en": "Unpatched or end-of-support device",
+   "comps": [
+    "gateway",
+    "sps",
+    "hmi"
+   ],
+   "access": "Internet",
+   "effort": "niedrig",
+   "summary": "Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.",
+   "how": "Angreifer bauen gezielt Botnetze aus Geräten, deren Support ausgelaufen ist. Die Exploits sind öffentlich, ein Patch kommt nie. Industriegeräte laufen oft 15 Jahre und länger.",
+   "examples": [
+    {
+     "t": "KV-Botnetz (2024 zerschlagen): Laut US-Justizministerium bestand es überwiegend aus End-of-Life-Routern von Cisco und Netgear, die Volt Typhoon als Tarnnetz nutzte.",
+     "url": "https://www.justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
+    }
+   ],
+   "cra": [
+    "I.2.c",
+    "II.2",
+    "II.8",
+    "II.4"
+   ],
+   "iec": [
+    "EDR 3.10"
+   ],
+   "iec41": [
+    "SUM-4",
+    "SUM-5"
+   ],
+   "attack": [
+    "T0866",
+    "T0819"
+   ],
+   "emb3d": [
+    "TID-210",
+    "TID-220"
+   ],
+   "cwe": [
+    "CWE-1104"
+   ],
+   "note": "Art. 13 Abs. 8 CRA: Der Supportzeitraum beträgt mindestens fünf Jahre, außer die erwartete Nutzungsdauer ist kürzer.",
+   "mit": [
+    "Supportzeitraum festlegen und am Produkt klar kommunizieren.",
+    "Update-Fähigkeit für die ganze Nutzungsdauer einplanen: Speicher, Schlüssel, Bootloader.",
+    "End-of-Support-Prozess mit rechtzeitiger Kundeninformation."
+   ],
+   "tests": [
+    "Prüfen, ob Update-Mechanismus und Schlüsselmaterial den ganzen Supportzeitraum tragen.",
+    "Review des Lifecycle- und End-of-Support-Prozesses."
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "upd",
+    "adj": false,
+    "wmin": 1
+   },
+   "slug": "ctm-t009"
+  },
+  {
+   "id": "CTM-T010",
+   "tactic": "TA03",
+   "name": "Debug-Schnittstelle (UART, JTAG)",
+   "en": "Hardware debug interface",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Physisch",
+   "effort": "niedrig",
+   "summary": "Offene Debug- und Konsolen-Schnittstellen auf der Platine geben direkten Zugriff auf Speicher, Bootloader oder eine root-Shell.",
+   "how": "Der Angreifer öffnet das Gehäuse, findet Testpunkte und schließt einen günstigen Adapter an. Ist JTAG oder SWD nicht gesperrt, liest er Speicher und ändert Code. Eine UART-Konsole liefert oft direkt eine Shell. Was an einem Gerät gelingt, gilt für die ganze Serie.",
+   "examples": [
+    {
+     "t": "EMB3D führt offene und latente Debug-Ports als eigene Bedrohungen (TID-116, TID-119).",
+     "url": "https://emb3d.mitre.org/threats/TID-119.html"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.j"
+   ],
+   "iec": [
+    "EDR 2.13",
+    "EDR 3.11"
+   ],
+   "attack": [],
+   "emb3d": [
+    "TID-115",
+    "TID-116",
+    "TID-119"
+   ],
+   "cwe": [
+    "CWE-1191"
+   ],
+   "mit": [
+    "Debug-Schnittstellen in der Serie per Fuse oder Lock deaktivieren.",
+    "Konsole mit Authentisierung schützen oder ganz abschalten.",
+    "Gehäuse- und Platinenschutz passend zur Risikobewertung."
+   ],
+   "tests": [
+    "Hardware-Pentest: Testpunkte identifizieren und Zugriff versuchen.",
+    "Lock-Status von JTAG und SWD prüfen.",
+    "Boot-Konsole auf Unterbrechbarkeit testen."
+   ],
+   "rule": {
+    "when": "dbg",
+    "not": "sw",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t010"
+  },
+  {
+   "id": "CTM-T011",
+   "tactic": "TA03",
+   "name": "Wechseldatenträger und Service-Laptop",
+   "en": "Removable media and transient assets",
+   "comps": [
+    "sps",
+    "hmi",
+    "eng"
+   ],
+   "access": "Physisch",
+   "effort": "niedrig",
+   "summary": "Ein USB-Stick, eine SD-Karte oder ein Service-Laptop bringt Schadcode, Projekte oder Konfigurationen ins Gerät.",
+   "how": "Viele Geräte laden Updates, Rezepte oder Projekte automatisch von Wechselmedien. Ohne Integritätsprüfung führt das Gerät aus, was auf dem Medium liegt. Der Service-Laptop ist oft das Einfallstor ins Maschinennetz.",
+   "examples": [
+    {
+     "t": "Stuxnet (2010) verbreitete sich über USB-Sticks mit einer Windows-Schwachstelle in LNK-Dateien (CVE-2010-2568).",
+     "url": "https://attack.mitre.org/software/S0603"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.j",
+    "I.2.d"
+   ],
+   "iec": [
+    "EDR 3.2",
+    "CR 3.4",
+    "CR 7.7"
+   ],
+   "attack": [
+    "T0847",
+    "T0864",
+    "T0895"
+   ],
+   "emb3d": [
+    "TID-111"
+   ],
+   "cwe": [
+    "CWE-494"
+   ],
+   "mit": [
+    "Autostart von Wechselmedien abschalten.",
+    "Updates und Projekte nur signiert übernehmen.",
+    "USB-Schnittstelle per Konfiguration sperrbar machen."
+   ],
+   "tests": [
+    "Präparierte Medien einspielen: Update, Rezept, Projekt.",
+    "Parser für Dateien von Wechselmedien fuzzen."
+   ],
+   "rule": {
+    "when": "usb|prog",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t011"
+  },
+  {
+   "id": "CTM-T012",
+   "tactic": "TA03",
+   "name": "Kompromittierte Lieferkette",
+   "en": "Supply chain compromise",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi",
+    "eng",
+    "backend"
+   ],
+   "access": "Lieferkette",
+   "effort": "hoch",
+   "summary": "Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.",
+   "how": "Statt das Gerät direkt anzugreifen, manipuliert der Angreifer eine Stelle davor: ein Paket, einen Build-Server oder die Download-Seite. Der Hersteller liefert den Schadcode dann selbst aus – signiert und vertrauenswürdig.",
+   "examples": [
+    {
+     "t": "Havex (2014): Auf den Webseiten von drei ICS-Herstellern lagen trojanisierte Software-Installer (CISA ICS-ALERT-14-176-02).",
+     "url": "https://www.cisa.gov/news-events/ics-alerts/ics-alert-14-176-02"
+    },
+    {
+     "t": "XZ Utils (2024): Hintertür in einer weit verbreiteten Open-Source-Bibliothek (CVE-2024-3094).",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "II.1",
+    "II.7"
+   ],
+   "iec": [
+    "CR 3.4",
+    "EDR 3.12"
+   ],
+   "iec41": [
+    "SM-9",
+    "SM-10",
+    "SUM-4"
+   ],
+   "attack": [
+    "T0862"
+   ],
+   "emb3d": [
+    "TID-301"
+   ],
+   "cwe": [
+    "CWE-1357",
+    "CWE-494"
+   ],
+   "note": "Art. 13 Abs. 5 CRA: Hersteller müssen beim Einbau von Komponenten Dritter mit gebührender Sorgfalt vorgehen.",
+   "mit": [
+    "Abhängigkeiten festschreiben und prüfen (Signaturen, Hashes).",
+    "Build-Umgebung absichern; reproduzierbare Builds anstreben.",
+    "Signaturschlüssel im HSM, Freigabe nach dem Vier-Augen-Prinzip."
+   ],
+   "tests": [
+    "Review der Build- und Signatur-Pipeline.",
+    "SBOM-Vergleich zwischen Quellstand und Auslieferung.",
+    "Download- und Update-Kanäle auf Integrität prüfen."
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "slug": "ctm-t012"
+  },
+  {
+   "id": "CTM-T013",
+   "tactic": "TA04",
+   "name": "Command Injection",
+   "en": "OS command injection",
+   "comps": [
+    "gateway",
+    "hmi",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Eine Eingabe, etwa ein Hostname im Diagnose-Ping, landet ungeprüft in einem Shell-Befehl.",
+   "how": "Funktionen wie Ping, Traceroute, NTP oder Zertifikatsimport rufen intern Systembefehle auf. Ein eingeschleustes Semikolon genügt, und der Angreifer führt eigene Befehle aus – meist mit den Rechten des Webservers.",
+   "examples": [
+    {
+     "t": "OS Command Injection (CWE-78) steht seit Jahren in den CWE Top 25 der gefährlichsten Schwachstellen.",
+     "url": "https://cwe.mitre.org/top25/"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 3.5"
+   ],
+   "iec41": [
+    "SI-2",
+    "SVV-3"
+   ],
+   "attack": [
+    "T1701.003",
+    "T0866"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-78"
+   ],
+   "mit": [
+    "Keine Shell-Aufrufe mit Nutzereingaben – Bibliotheksfunktionen statt system().",
+    "Eingaben strikt per Allowlist prüfen.",
+    "Dienste mit minimalen Rechten betreiben."
+   ],
+   "tests": [
+    "Injection-Tests gegen alle Diagnose- und Importfunktionen.",
+    "Code-Review auf system()- und popen()-Aufrufe.",
+    "Web- und CLI-Parameter fuzzen."
+   ],
+   "rule": {
+    "when": "web|rem|cld & lin",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t013"
+  },
+  {
+   "id": "CTM-T014",
+   "tactic": "TA04",
+   "name": "Speicherfehler mit Codeausführung",
+   "en": "Memory corruption to code execution",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "hoch",
+   "summary": "Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.",
+   "how": "Embedded-Code in C oder C++ verarbeitet Netzwerkpakete oft ohne Längenprüfung. Fehlen Stack Canaries, nicht ausführbarer Speicher (NX) und ASLR, wird aus einem Absturz schnell eine Übernahme.",
+   "examples": [
+    {
+     "t": "URGENT/11 (2019): Ein präpariertes IPv4-Paket genügte für eine Codeausführung in VxWorks, ohne Anmeldung (CVE-2019-12256).",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-12256"
+    },
+    {
+     "t": "ModiPwn (2021): Ein Authentisierungs-Bypass machte ältere UMAS-Speicherbefehle für Codeausführung auf Modicon-Steuerungen wieder nutzbar (Armis).",
+     "url": "https://www.armis.com/research/modipwn/"
+    }
+   ],
+   "cra": [
+    "I.2.k",
+    "I.2.a",
+    "I.2.h"
+   ],
+   "iec": [
+    "CR 3.5"
+   ],
+   "iec41": [
+    "SI-2",
+    "SVV-3"
+   ],
+   "attack": [
+    "T0866"
+   ],
+   "emb3d": [
+    "TID-327",
+    "TID-202",
+    "TID-206"
+   ],
+   "cwe": [
+    "CWE-787",
+    "CWE-121"
+   ],
+   "mit": [
+    "Compiler-Härtung aktivieren: Stack-Schutz, NX, ASLR, FORTIFY_SOURCE.",
+    "Für Parser speichersichere Sprachen prüfen.",
+    "Fuzzing in die CI-Pipeline integrieren."
+   ],
+   "tests": [
+    "Protokoll-Fuzzing aller Netzwerkdienste.",
+    "Härtungsflags der Binaries prüfen, z. B. mit checksec.",
+    "Abstürze auf Ausnutzbarkeit analysieren."
+   ],
+   "rule": {
+    "when": "eth|wlan|lte|ble|fbus|usb",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t014"
+  },
+  {
+   "id": "CTM-T015",
+   "tactic": "TA04",
+   "name": "Logik-Download auf die Steuerung",
+   "en": "Program download",
+   "comps": [
+    "sps",
+    "eng"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Der Angreifer lädt ein eigenes oder verändertes Steuerungsprogramm auf die SPS.",
+   "how": "Engineering-Protokolle erlauben Download, Online-Änderung und Start/Stopp von Programmen. Fehlen Authentisierung, Rollen oder Integritätsprüfung, läuft fremde Logik mit vollem Zugriff auf Ein- und Ausgänge.",
+   "examples": [
+    {
+     "t": "Stuxnet (2010) veränderte Programmbausteine auf Siemens-Steuerungen.",
+     "url": "https://attack.mitre.org/software/S0603"
+    },
+    {
+     "t": "Triton (2017) lud über das TriStation-Protokoll Code auf Triconex-Sicherheitssteuerungen (MITRE ATT&CK S1009).",
+     "url": "https://attack.mitre.org/software/S1009"
+    },
+    {
+     "t": "INCONTROLLER/Pipedream (2022): Werkzeugkasten mit Modulen gegen Steuerungen von Schneider Electric und Omron (CISA AA22-103A).",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-103a"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.f",
+    "I.2.l"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 3.4",
+    "CR 2.8"
+   ],
+   "attack": [
+    "T0843",
+    "T0821",
+    "T0889"
+   ],
+   "emb3d": [
+    "TID-310",
+    "TID-301"
+   ],
+   "cwe": [
+    "CWE-306",
+    "CWE-494"
+   ],
+   "mit": [
+    "Download und Online-Änderung nur mit Authentisierung und passender Rolle.",
+    "Steuerungsprogramme mit Integritätsschutz oder Signatur versehen.",
+    "Jede Programmänderung protokollieren und am Gerät anzeigen."
+   ],
+   "tests": [
+    "Unautorisierten Download und Online-Edit versuchen.",
+    "Prüfen, ob Programmänderungen erkannt und protokolliert werden.",
+    "Mitgeschnittenen Download erneut einspielen (Replay)."
+   ],
+   "rule": {
+    "when": "prog & ctrl",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t015"
+  },
+  {
+   "id": "CTM-T016",
+   "tactic": "TA04",
+   "name": "Skripte und Apps ohne Kontrolle",
+   "en": "Untrusted scripts and apps",
+   "comps": [
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.",
+   "how": "Laufzeitumgebungen wie Python, Node-RED oder Container-Engines sind mächtige Werkzeuge im Feld. Ohne Authentisierung und Signaturprüfung werden sie zur Hintertür mit Systemrechten.",
+   "examples": [
+    {
+     "t": "Node-RED: Laut Dokumentation ist der Editor standardmäßig nicht gesichert – wer die IP erreicht, kann Änderungen ausrollen.",
+     "url": "https://nodered.org/docs/user-guide/runtime/securing-node-red"
+    }
+   ],
+   "cra": [
+    "I.2.b",
+    "I.2.f",
+    "I.2.k"
+   ],
+   "iec": [
+    "EDR 2.4",
+    "CR 3.4",
+    "CR 2.1"
+   ],
+   "attack": [
+    "T1701.005",
+    "T1701.006"
+   ],
+   "emb3d": [
+    "TID-302",
+    "TID-304",
+    "TID-306"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "mit": [
+    "Apps und Skripte nur signiert und rollenbasiert installieren.",
+    "Laufzeitumgebungen isolieren: Container oder Sandbox ohne root.",
+    "Editor- und Management-Oberflächen ab Werk schützen."
+   ],
+   "tests": [
+    "Installation unsignierter Apps oder Flows versuchen.",
+    "Ausbruch aus Sandbox oder Container prüfen.",
+    "Rechte der Laufzeitumgebung analysieren."
+   ],
+   "rule": {
+    "when": "prog & lin",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t016"
+  },
+  {
+   "id": "CTM-T017",
+   "tactic": "TA04",
+   "name": "Versteckte Service-Funktionen",
+   "en": "Hidden service and diagnostic functions",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Undokumentierte Herstellerbefehle, Service-Menüs oder Diagnosedienste umgehen die normale Zugriffskontrolle.",
+   "how": "Für Support und Fertigung bauen Hersteller Sonderfunktionen ein: Speicher lesen und schreiben, Passwort zurücksetzen, Shell öffnen. Angreifer finden sie in der Firmware oder per Protokollanalyse.",
+   "examples": [
+    {
+     "t": "ModiPwn (2021): Über undokumentierte UMAS-Befehle ließ sich ein Passwort-Hash aus dem Speicher lesen (Armis).",
+     "url": "https://www.armis.com/research/modipwn/"
+    },
+    {
+     "t": "OT:ICEFALL (2022): Codeausführung über native Gerätefunktionen ist eine der vier Fehlerklassen (Forescout).",
+     "url": "https://www.forescout.com/research-labs/ot-icefall/"
+    }
+   ],
+   "cra": [
+    "I.2.j",
+    "I.2.d",
+    "I.2.b"
+   ],
+   "iec": [
+    "CR 7.7",
+    "CR 2.1"
+   ],
+   "attack": [
+    "T0871"
+   ],
+   "emb3d": [
+    "TID-224",
+    "TID-401"
+   ],
+   "cwe": [
+    "CWE-912"
+   ],
+   "mit": [
+    "Service-Funktionen inventarisieren; in der Serie entfernen oder authentisieren.",
+    "Keine Universal-Resets oder Master-Passwörter.",
+    "Herstellerzugang nur mit Freigabe des Betreibers."
+   ],
+   "tests": [
+    "Protokoll-Reverse-Engineering auf undokumentierte Befehle.",
+    "Firmware auf versteckte Endpunkte analysieren.",
+    "Reset- und Recovery-Pfade testen."
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t017"
+  },
+  {
+   "id": "CTM-T018",
+   "tactic": "TA05",
+   "name": "Manipuliertes Firmware-Update",
+   "en": "Malicious firmware update",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein.",
+   "how": "Prüft das Gerät die Signatur eines Updates nicht oder falsch, nimmt es jedes Image an. Die Schadfirmware überlebt Neustarts, arbeitet unterhalb der Applikationsebene und kann das Gerät dauerhaft unbrauchbar machen.",
+   "examples": [
+    {
+     "t": "Ukraine (2015): Bösartige Firmware machte Seriell-Ethernet-Wandler in Umspannwerken unbrauchbar (MITRE ATT&CK C0028).",
+     "url": "https://attack.mitre.org/campaigns/C0028/"
+    },
+    {
+     "t": "OT:ICEFALL (2022): Unsichere Firmware-Updates sind eine der vier Fehlerklassen (Forescout).",
+     "url": "https://www.forescout.com/research-labs/ot-icefall/"
+    }
+   ],
+   "cra": [
+    "I.2.c",
+    "I.2.f",
+    "II.7"
+   ],
+   "iec": [
+    "EDR 3.10",
+    "CR 3.4",
+    "EDR 3.12"
+   ],
+   "attack": [
+    "T1693.001",
+    "T1693.002",
+    "T0800"
+   ],
+   "emb3d": [
+    "TID-211",
+    "TID-213",
+    "TID-212"
+   ],
+   "cwe": [
+    "CWE-494",
+    "CWE-347"
+   ],
+   "mit": [
+    "Updates kryptografisch signieren und vor der Installation im Gerät prüfen.",
+    "Die Prüfung im Bootloader verankern (Secure Boot).",
+    "Signaturschlüssel im HSM halten, nie im Gerät."
+   ],
+   "tests": [
+    "Veränderte, unsignierte und falsch signierte Images einspielen.",
+    "Signaturprüfung auf Umgehung testen, z. B. per Header-Manipulation.",
+    "Alle Update-Wege prüfen: Netzwerk, USB, Web."
+   ],
+   "rule": {
+    "when": "upd",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t018"
+  },
+  {
+   "id": "CTM-T019",
+   "tactic": "TA05",
+   "name": "Secure Boot umgehen",
+   "en": "Secure boot bypass",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Physisch",
+   "effort": "hoch",
+   "summary": "Der Bootvorgang prüft nicht lückenlos, was er lädt – oder lässt sich unterbrechen und verändern.",
+   "how": "Fehlt eine Vertrauenskette vom unveränderlichen Boot-ROM bis zur Anwendung, ersetzt der Angreifer Kernel oder Dateisystem. Offene Bootloader-Konsolen, ungeprüfte Boot-Parameter oder Glitching im Prüfmoment hebeln die Kette aus.",
+   "examples": [
+    {
+     "t": "Typisches Muster: Eine erreichbare Bootloader-Konsole erlaubt geänderte Kernel-Parameter und damit eine Shell vor dem Systemstart."
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.k"
+   ],
+   "iec": [
+    "EDR 3.14",
+    "EDR 3.12"
+   ],
+   "attack": [
+    "T1693.001"
+   ],
+   "emb3d": [
+    "TID-201",
+    "TID-105"
+   ],
+   "cwe": [
+    "CWE-1326"
+   ],
+   "mit": [
+    "Vertrauenskette ab einem Hardware-Root-of-Trust.",
+    "Bootloader-Konsole in der Serie abschalten.",
+    "Boot-Parameter und Dateisystem signieren oder verifizieren, z. B. mit dm-verity."
+   ],
+   "tests": [
+    "Boot-Unterbrechung und Parameter-Manipulation versuchen.",
+    "Prüfen, ob jede Stufe die nächste verifiziert.",
+    "Bei hohem Schutzbedarf: Fault Injection im Labor."
+   ],
+   "rule": {
+    "when": "",
+    "not": "sw",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t019"
+  },
+  {
+   "id": "CTM-T020",
+   "tactic": "TA05",
+   "name": "Hintertür-Konto anlegen",
+   "en": "Backdoor account",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Nach dem Einbruch legt der Angreifer ein eigenes Konto oder einen SSH-Schlüssel an – oder ändert Passwörter und sperrt den Betreiber aus.",
+   "how": "Kontoänderungen ohne erneute Authentisierung und ohne Protokollierung bleiben unbemerkt. Der Angreifer kommt jederzeit zurück, auch wenn die ursprüngliche Lücke geschlossen ist.",
+   "examples": [],
+   "cra": [
+    "I.2.d",
+    "I.2.l"
+   ],
+   "iec": [
+    "CR 1.3",
+    "CR 2.8",
+    "CR 6.1"
+   ],
+   "attack": [
+    "T0859",
+    "T0892"
+   ],
+   "emb3d": [
+    "TID-312",
+    "TID-313"
+   ],
+   "cwe": [
+    "CWE-284"
+   ],
+   "mit": [
+    "Kontoänderungen nur mit erneuter Authentisierung.",
+    "Kontoänderungen protokollieren und an eine zentrale Stelle melden.",
+    "Wiederherstellungsweg für den Betreiber, der den Angreifer aussperrt."
+   ],
+   "tests": [
+    "Kontoänderung aus einer übernommenen Sitzung versuchen.",
+    "Prüfen, ob Änderungen protokolliert und exportiert werden."
+   ],
+   "rule": {
+    "when": "user|lin",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": true,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t020"
+  },
+  {
+   "id": "CTM-T021",
+   "tactic": "TA05",
+   "name": "Projektdatei-Infektion",
+   "en": "Project file infection",
+   "comps": [
+    "eng",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "hoch",
+   "summary": "Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung.",
+   "how": "Engineering-Werkzeuge vertrauen ihren eigenen Projektdateien. Fehlt eine Integritätsprüfung, wird manipulierte Logik bei jeder Übertragung mit ausgerollt – auch nach dem Tausch der Steuerung.",
+   "examples": [
+    {
+     "t": "Stuxnet (2010) infizierte STEP-7-Projektdateien (ATT&CK T0873.001).",
+     "url": "https://attack.mitre.org/techniques/T0873/001/"
+    }
+   ],
+   "cra": [
+    "I.2.f"
+   ],
+   "iec": [
+    "CR 3.4",
+    "CR 3.5"
+   ],
+   "attack": [
+    "T0873"
+   ],
+   "emb3d": [
+    "TID-303"
+   ],
+   "cwe": [
+    "CWE-494"
+   ],
+   "mit": [
+    "Projektdateien signieren oder mit Prüfsummen versehen.",
+    "Engineering-Software prüft Projektinhalte beim Laden.",
+    "Unterschiede zwischen Projekt und Gerät sichtbar machen."
+   ],
+   "tests": [
+    "Manipulierte Projektdateien laden.",
+    "Prüfen, ob Abweichungen erkannt und angezeigt werden."
+   ],
+   "rule": {
+    "when": "prog & sps|hmi|sw",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t021"
+  },
+  {
+   "id": "CTM-T022",
+   "tactic": "TA06",
+   "name": "Kernel- und Firmware-Exploit",
+   "en": "Kernel or firmware privilege escalation",
+   "comps": [
+    "gateway",
+    "hmi",
+    "sps"
+   ],
+   "access": "Lokal",
+   "effort": "mittel",
+   "summary": "Eine bekannte oder neue Lücke im Kernel macht aus einem eingeschränkten Prozess den Herrn über das Gerät.",
+   "how": "Embedded-Systeme laufen oft jahrelang mit altem Kernel. Öffentliche Exploits funktionieren dann zuverlässig, und jede kleine Lücke wird zur Vollübernahme.",
+   "examples": [
+    {
+     "t": "Dirty Pipe (CVE-2022-0847): Rechteausweitung in Linux-Kerneln ab Version 5.8.",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0847"
+    },
+    {
+     "t": "Triton (2017) nutzte eine Zero-Day-Lücke in der Tricon-Firmware, um Rechte auszuweiten und ein Implantat zu laden (MITRE ATT&CK S1009).",
+     "url": "https://attack.mitre.org/software/S1009"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.k",
+    "II.2"
+   ],
+   "iec": [
+    "CR 2.1"
+   ],
+   "iec41": [
+    "SVV-3"
+   ],
+   "attack": [
+    "T0890"
+   ],
+   "emb3d": [
+    "TID-219",
+    "TID-203"
+   ],
+   "cwe": [
+    "CWE-1104"
+   ],
+   "mit": [
+    "Kernel aktuell halten; eine LTS-Linie mit Sicherheitsfixes wählen.",
+    "Kernel härten, z. B. Lockdown-Modus, keine ungenutzten Module.",
+    "Unnötige Treiber und Systemaufrufe entfernen."
+   ],
+   "tests": [
+    "Kernel-Version per SBOM gegen bekannte CVEs prüfen.",
+    "Tests auf lokale Rechteausweitung.",
+    "Kernel-Konfiguration prüfen."
+   ],
+   "rule": {
+    "when": "lin",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": true,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t022"
+  },
+  {
+   "id": "CTM-T023",
+   "tactic": "TA06",
+   "name": "Alles läuft als root",
+   "en": "Missing privilege separation",
+   "comps": [
+    "gateway",
+    "hmi",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Webserver, Protokolldienste und Apps laufen mit vollen Rechten. Jeder Fehler wird zur Vollübernahme.",
+   "how": "Ohne Rechtetrennung braucht der Angreifer keine Rechteausweitung mehr. Eine Lücke im Webserver öffnet direkt Dateisystem, Schlüssel und Steuerfunktionen.",
+   "examples": [],
+   "cra": [
+    "I.2.k",
+    "I.2.j"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 7.7"
+   ],
+   "attack": [
+    "T0890"
+   ],
+   "emb3d": [
+    "TID-204",
+    "TID-305"
+   ],
+   "cwe": [
+    "CWE-250"
+   ],
+   "mit": [
+    "Jeder Dienst mit eigenem, minimal berechtigtem Benutzer.",
+    "Isolation per Namespaces, Seccomp oder SELinux/AppArmor.",
+    "Schlüssel nur für die Prozesse lesbar, die sie brauchen."
+   ],
+   "tests": [
+    "Prozess- und Rechte-Review aller laufenden Dienste.",
+    "Dateirechte auf Schlüssel und Konfiguration prüfen."
+   ],
+   "rule": {
+    "when": "lin",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": true,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t023"
+  },
+  {
+   "id": "CTM-T024",
+   "tactic": "TA06",
+   "name": "Authentisierung umgehen",
+   "en": "Authentication bypass",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Ein Logikfehler, ein Replay oder ein ungeprüftes Zertifikat genügt, um ohne gültige Anmeldung Admin-Rechte zu erhalten.",
+   "how": "Typische Ursachen sind Prüfungen nur im Client, wiederverwendbare Session-Token, fehlende Zertifikatsprüfung oder direkte Objektzugriffe ohne Rollenprüfung. Die Rollenmatrix ist dann nur Dekoration.",
+   "examples": [
+    {
+     "t": "ModiPwn (2021): Ein ausgelesener Hash reichte, um die Authentisierung von Modicon M340 und M580 zu umgehen (CVE-2021-22779).",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22779"
+    }
+   ],
+   "cra": [
+    "I.2.d"
+   ],
+   "iec": [
+    "CR 1.1",
+    "CR 2.1",
+    "CR 3.8",
+    "CR 1.8"
+   ],
+   "attack": [
+    "T0866"
+   ],
+   "emb3d": [
+    "TID-221",
+    "TID-316",
+    "TID-324"
+   ],
+   "cwe": [
+    "CWE-287",
+    "CWE-294",
+    "CWE-295"
+   ],
+   "mit": [
+    "Authentisierung und Autorisierung im Gerät durchsetzen, nicht im Client.",
+    "Replay-Schutz: Nonces, Zeitstempel, Sitzungsbindung.",
+    "Zertifikate vollständig prüfen."
+   ],
+   "tests": [
+    "Rollenmatrix je Schnittstelle durchtesten.",
+    "Replay- und Session-Fixation-Tests.",
+    "Zertifikatsprüfung mit manipulierten Zertifikaten testen."
+   ],
+   "rule": {
+    "when": "user|web|rem|cld|app",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t024"
+  },
+  {
+   "id": "CTM-T025",
+   "tactic": "TA07",
+   "name": "Firmware-Downgrade",
+   "en": "Firmware rollback",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Der Angreifer installiert eine ältere, korrekt signierte Firmware mit bekannter Lücke.",
+   "how": "Eine Signaturprüfung allein schützt nicht vor alten Versionen – sie sind ja echt signiert. Ohne Anti-Rollback-Zähler holt sich der Angreifer jede bereits geschlossene Lücke zurück.",
+   "examples": [],
+   "cra": [
+    "I.2.c",
+    "I.2.f"
+   ],
+   "iec": [
+    "EDR 3.10",
+    "CR 3.4"
+   ],
+   "attack": [
+    "T1693.001"
+   ],
+   "emb3d": [
+    "TID-216"
+   ],
+   "cwe": [
+    "CWE-1328"
+   ],
+   "mit": [
+    "Monotonen Sicherheitszähler (Security Version Number) in OTP oder Secure Element führen.",
+    "Downgrade nur mit ausdrücklicher, protokollierter Freigabe.",
+    "Bekannt verwundbare Versionen sperren."
+   ],
+   "tests": [
+    "Ältere, signierte Firmware einspielen.",
+    "Prüfen, ob sich der Sicherheitszähler manipulieren lässt."
+   ],
+   "rule": {
+    "when": "upd",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t025"
+  },
+  {
+   "id": "CTM-T026",
+   "tactic": "TA07",
+   "name": "Logs löschen oder fälschen",
+   "en": "Log tampering",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ohne geschützte Protokolle verschwinden die Spuren eines Angriffs mit einem Befehl.",
+   "how": "Lokale Logs in beschreibbaren Dateien oder Ringpuffern lassen sich löschen, überschreiben oder fluten. Ohne Weiterleitung an ein externes System hat der Betreiber nach dem Vorfall nichts in der Hand.",
+   "examples": [],
+   "cra": [
+    "I.2.l",
+    "I.2.f"
+   ],
+   "iec": [
+    "CR 3.9",
+    "CR 6.1",
+    "CR 2.9",
+    "CR 2.11"
+   ],
+   "attack": [
+    "T0872"
+   ],
+   "emb3d": [
+    "TID-225"
+   ],
+   "cwe": [
+    "CWE-778"
+   ],
+   "mit": [
+    "Sicherheitsereignisse mit Zeitstempel und manipulationsgeschützt speichern.",
+    "Weiterleitung per Syslog über TLS oder an ein SIEM.",
+    "Auch das Löschen von Logs protokollieren."
+   ],
+   "tests": [
+    "Log-Manipulation und Log-Flooding versuchen.",
+    "Prüfen, ob alle Ereignisse aus dem Ereigniskatalog erfasst werden."
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 1,
+    "proc": false,
+    "pre": true,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t026"
+  },
+  {
+   "id": "CTM-T027",
+   "tactic": "TA07",
+   "name": "Rootkit und versteckte Logik",
+   "en": "Rootkit and hidden logic",
+   "comps": [
+    "sps",
+    "eng",
+    "gateway"
+   ],
+   "access": "Lokal",
+   "effort": "hoch",
+   "summary": "Manipulierte Firmware oder Logik zeigt dem Betreiber den Originalzustand, während im Hintergrund etwas anderes läuft.",
+   "how": "Das Rootkit fängt Leseanfragen ab und liefert unveränderte Daten zurück. Engineering-Tool und Bediener sehen ein sauberes System. Ohne unabhängige Integritätsprüfung fällt die Manipulation nicht auf.",
+   "examples": [
+    {
+     "t": "Stuxnet (2010) verbarg seine Programmbausteine vor STEP 7, indem es die Kommunikation zur Steuerung abfing.",
+     "url": "https://attack.mitre.org/software/S0603"
+    },
+    {
+     "t": "Triton (2017) legte ein Implantat im Firmware-Speicher ab und deaktivierte eine RAM/ROM-Konsistenzprüfung (MITRE ATT&CK S1009).",
+     "url": "https://attack.mitre.org/software/S1009"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.l"
+   ],
+   "iec": [
+    "CR 3.3",
+    "CR 3.4",
+    "EDR 3.14"
+   ],
+   "attack": [
+    "T0851",
+    "T0820"
+   ],
+   "emb3d": [
+    "TID-218",
+    "TID-307",
+    "TID-308"
+   ],
+   "cwe": [
+    "CWE-494"
+   ],
+   "mit": [
+    "Integrität von Firmware und Logik messbar machen: Attestierung, signierte Hashes.",
+    "Gegen eine Referenz prüfen, unabhängig vom Gerät selbst.",
+    "Systempartitionen schreibgeschützt betreiben."
+   ],
+   "tests": [
+    "Geräteinhalt über einen unabhängigen Kanal mit der Referenz vergleichen.",
+    "Prüfen, ob Integritätsverletzungen gemeldet werden."
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": true,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t027"
+  },
+  {
+   "id": "CTM-T028",
+   "tactic": "TA07",
+   "name": "Betriebsart umschalten",
+   "en": "Change operating mode",
+   "comps": [
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ein Befehl schaltet die Steuerung von RUN in PROGRAM oder STOP – und öffnet sie damit für Änderungen.",
+   "how": "Viele Steuerungen erlauben Programmänderungen nur in bestimmten Betriebsarten. Lässt sich die Betriebsart ohne Authentisierung per Netzwerk wechseln, ist dieser Schutz wertlos. Ein physischer Schlüsselschalter hilft nur, wenn er auch genutzt wird.",
+   "examples": [
+    {
+     "t": "Triton (2017): Der Schlüsselschalter der Sicherheitssteuerung stand auf PROGRAM – das machte den Angriff erst möglich.",
+     "url": "https://attack.mitre.org/software/S1009"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.f"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 2.8"
+   ],
+   "attack": [
+    "T0858"
+   ],
+   "emb3d": [
+    "TID-406"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "mit": [
+    "Betriebsartwechsel nur authentisiert und rollenbasiert.",
+    "Physischen Schlüsselschalter vorsehen und seinen Zustand melden.",
+    "Jeden Wechsel protokollieren und am HMI anzeigen."
+   ],
+   "tests": [
+    "Betriebsartwechsel ohne Anmeldung über alle Protokolle versuchen.",
+    "Prüfen, ob Wechsel protokolliert und gemeldet werden."
+   ],
+   "rule": {
+    "when": "ctrl & ics|prog",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t028"
+  },
+  {
+   "id": "CTM-T029",
+   "tactic": "TA08",
+   "name": "Fest codierte Passwörter und Schlüssel",
+   "en": "Hardcoded credentials and keys",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi",
+    "eng"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Passwörter oder kryptografische Schlüssel sind fest in der Firmware eingebaut – identisch auf allen Geräten einer Serie.",
+   "how": "Einmal extrahiert, öffnet das Geheimnis jedes Gerät der Baureihe. Der Betreiber kann es nicht ändern und weiß oft nicht einmal davon. Ein Fix braucht ein neues Schlüsselkonzept, nicht nur ein Update.",
+   "examples": [
+    {
+     "t": "Siemens S7-1200/1500 (2022): ein globaler privater Schlüssel für die ganze Produktlinie, unzureichend geschützt (CVE-2022-38465, SSA-568427).",
+     "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-568427.pdf"
+    },
+    {
+     "t": "Rockwell Logix (2021): unzureichend geschützter Schlüssel ermöglichte Zugriff auf Steuerungen (CVE-2021-22681).",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22681"
+    },
+    {
+     "t": "OT:ICEFALL (2022): 22 der 56 Funde betrafen kaputte Authentisierung, darunter fest codierte und Klartext-Zugangsdaten.",
+     "url": "https://www.forescout.com/research-labs/ot-icefall/"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.e",
+    "I.2.b"
+   ],
+   "iec": [
+    "CR 1.5",
+    "CR 1.9",
+    "CR 4.3",
+    "EDR 3.13"
+   ],
+   "attack": [
+    "T1694.002"
+   ],
+   "emb3d": [
+    "TID-328",
+    "TID-317"
+   ],
+   "cwe": [
+    "CWE-798",
+    "CWE-321"
+   ],
+   "mit": [
+    "Schlüssel pro Gerät, in der Fertigung erzeugt oder eingebracht.",
+    "Betreiber kann eigene Vertrauensanker einbringen.",
+    "Keine Wartungs- oder Master-Passwörter."
+   ],
+   "tests": [
+    "Firmware auf Schlüssel, Zertifikate und Passwort-Hashes analysieren.",
+    "Zwei Geräte vergleichen: identische Geheimnisse?"
+   ],
+   "rule": {
+    "when": "",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t029"
+  },
+  {
+   "id": "CTM-T030",
+   "tactic": "TA08",
+   "name": "Speicher auslesen",
+   "en": "Flash and RAM extraction",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Physisch",
+   "effort": "mittel",
+   "summary": "Der Angreifer liest den Flash-Baustein oder den Arbeitsspeicher direkt aus und kommt an Firmware, Konfiguration und Geheimnisse.",
+   "how": "Ein ausgelöteter oder per Klemme gelesener Flash-Baustein liefert alle Daten im Klartext, wenn sie nicht verschlüsselt sind. Externe Busse zwischen Prozessor und Speicher lassen sich mitschneiden.",
+   "examples": [
+    {
+     "t": "EMB3D beschreibt das Auslesen von ROM/NVRAM und RAM als eigene Hardware-Bedrohungen (TID-108, TID-109).",
+     "url": "https://emb3d.mitre.org/threats/TID-108.html"
+    }
+   ],
+   "cra": [
+    "I.2.e",
+    "I.2.f"
+   ],
+   "iec": [
+    "EDR 3.11",
+    "CR 4.1"
+   ],
+   "attack": [
+    "T0893"
+   ],
+   "emb3d": [
+    "TID-108",
+    "TID-109",
+    "TID-106",
+    "TID-214"
+   ],
+   "cwe": [
+    "CWE-311"
+   ],
+   "mit": [
+    "Sensible Daten im Flash verschlüsseln, Schlüssel im Secure Element.",
+    "Geheimnisse nicht dauerhaft im Klartext im RAM halten.",
+    "Manipulationsschutz am Gehäuse passend zum Risiko."
+   ],
+   "tests": [
+    "Flash per Chip-off oder In-Circuit auslesen.",
+    "Speicherabbild auf Klartext-Geheimnisse analysieren."
+   ],
+   "rule": {
+    "when": "",
+    "not": "sw",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t030"
+  },
+  {
+   "id": "CTM-T031",
+   "tactic": "TA08",
+   "name": "Passwörter durchprobieren",
+   "en": "Brute force",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ohne Sperre oder Verzögerung testet der Angreifer automatisiert tausende Passwörter.",
+   "how": "Kurze PINs und unbegrenzte Fehlversuche machen jedes Passwort knackbar. Besonders anfällig sind Protokolle, bei denen der Angreifer einen Hash offline prüfen kann.",
+   "examples": [
+    {
+     "t": "INCONTROLLER/Pipedream (2022): Ein Modul probierte Passwörter von Schneider-Steuerungen über CODESYS, UDP-Port 1740, durch (CISA AA22-103A).",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-103a"
+    }
+   ],
+   "cra": [
+    "I.2.d"
+   ],
+   "iec": [
+    "CR 1.11",
+    "CR 1.7"
+   ],
+   "attack": [
+    "T0859"
+   ],
+   "emb3d": [
+    "TID-314"
+   ],
+   "cwe": [
+    "CWE-307"
+   ],
+   "mit": [
+    "Fehlversuche begrenzen und verzögern, ohne Bediener auszusperren.",
+    "Mindestlänge und Komplexität durchsetzen.",
+    "Fehlversuche protokollieren und melden."
+   ],
+   "tests": [
+    "Automatisierte Anmeldeversuche über alle Schnittstellen.",
+    "Sperr- und Verzögerungslogik prüfen."
+   ],
+   "rule": {
+    "when": "user|web|rem",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t031"
+  },
+  {
+   "id": "CTM-T032",
+   "tactic": "TA08",
+   "name": "Klartext mitschneiden",
+   "en": "Cleartext sniffing",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi",
+    "eng"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Passwörter, Programme und Prozessdaten laufen unverschlüsselt durchs Netz.",
+   "how": "Telnet, FTP, HTTP und viele Industrieprotokolle übertragen alles im Klartext. Wer im selben Netz mithört – über einen übernommenen Switch oder per WLAN – sammelt Zugangsdaten ein.",
+   "examples": [
+    {
+     "t": "OT:ICEFALL (2022): Zu den Funden zählten Zugangsdaten im Klartext (Forescout).",
+     "url": "https://www.forescout.com/research-labs/ot-icefall/"
+    }
+   ],
+   "cra": [
+    "I.2.e"
+   ],
+   "iec": [
+    "CR 4.1",
+    "CR 4.3",
+    "CR 3.1"
+   ],
+   "attack": [
+    "T0842",
+    "T0887"
+   ],
+   "emb3d": [
+    "TID-408",
+    "TID-411"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "mit": [
+    "Verschlüsselte Protokolle ab Werk: TLS 1.2 oder höher, SSH.",
+    "Klartextdienste abschaltbar und standardmäßig aus.",
+    "Zugangsdaten nie im Klartext übertragen."
+   ],
+   "tests": [
+    "Alle Kommunikationsbeziehungen mitschneiden und auswerten.",
+    "TLS-Konfiguration und Zertifikate prüfen."
+   ],
+   "rule": {
+    "when": "eth|wlan|lte|fbus|ble",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": true,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t032"
+  },
+  {
+   "id": "CTM-T033",
+   "tactic": "TA08",
+   "name": "Seitenkanal und Fault Injection",
+   "en": "Side channel and fault injection",
+   "comps": [
+    "sps",
+    "gateway"
+   ],
+   "access": "Physisch",
+   "effort": "hoch",
+   "summary": "Stromverbrauch, elektromagnetische Abstrahlung oder gezielte Störimpulse verraten Schlüssel oder überspringen Sicherheitsprüfungen.",
+   "how": "Im Labor misst der Angreifer, wie sich der Chip bei einer Kryptooperation verhält. Ein kurzer Spannungs- oder EM-Impuls im richtigen Moment lässt eine Signaturprüfung „erfolgreich“ ausgehen. Für Produkte mit hohem Schutzbedarf ist das realistisch.",
+   "examples": [
+    {
+     "t": "Offene Werkzeuge wie ChipWhisperer machen solche Angriffe für wenige hundert Euro zugänglich."
+    }
+   ],
+   "cra": [
+    "I.2.e",
+    "I.2.f"
+   ],
+   "iec": [
+    "EDR 3.11",
+    "CR 4.3"
+   ],
+   "attack": [],
+   "emb3d": [
+    "TID-101",
+    "TID-102",
+    "TID-105",
+    "TID-110",
+    "TID-330"
+   ],
+   "cwe": [
+    "CWE-1300",
+    "CWE-1332"
+   ],
+   "mit": [
+    "Seitenkanalresistente Krypto-Implementierungen oder ein Secure Element.",
+    "Doppelte Prüfungen und Glitch-Erkennung an kritischen Stellen.",
+    "Aufwand an die Risikobewertung koppeln, z. B. an die Produktklasse nach CRA Anhang III oder IV."
+   ],
+   "tests": [
+    "Laboranalyse mit Strom- und EM-Messung.",
+    "Glitching-Kampagne gegen Secure Boot und Authentisierung."
+   ],
+   "rule": {
+    "when": "keys",
+    "not": "sw",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t033"
+  },
+  {
+   "id": "CTM-T034",
+   "tactic": "TA08",
+   "name": "Ausgemusterte Geräte auslesen",
+   "en": "Data on decommissioned devices",
+   "comps": [
+    "gateway",
+    "sps",
+    "hmi"
+   ],
+   "access": "Physisch",
+   "effort": "niedrig",
+   "summary": "Gebrauchte Geräte aus dem Zweitmarkt enthalten noch VPN-Zugänge, Zertifikate und Netzpläne des Vorbesitzers.",
+   "how": "Fehlt eine einfache, sichere Löschfunktion, bleiben Konfiguration und Geheimnisse beim Weiterverkauf erhalten. Der Käufer erhält damit einen Schlüssel zum Netz des Vorbesitzers.",
+   "examples": [
+    {
+     "t": "ESET (2023): 9 von 16 auswertbaren gebrauchten Unternehmens-Routern enthielten noch sensible Daten, darunter Zugangsdaten und VPN-Details.",
+     "url": "https://www.welivesecurity.com/2023/04/18/discarded-not-destroyed-old-routers-reveal-corporate-secrets/"
+    }
+   ],
+   "cra": [
+    "I.2.m",
+    "I.2.e"
+   ],
+   "iec": [
+    "CR 4.2"
+   ],
+   "iec41": [
+    "SG-4"
+   ],
+   "attack": [
+    "T0893"
+   ],
+   "emb3d": [
+    "TID-108"
+   ],
+   "cwe": [
+    "CWE-212"
+   ],
+   "mit": [
+    "Werksreset löscht Daten und Schlüssel kryptografisch (Crypto-Erase).",
+    "Löschfunktion einfach erreichbar und dokumentiert.",
+    "Entsorgungsleitfaden für Betreiber mitliefern."
+   ],
+   "tests": [
+    "Werksreset ausführen, danach den Flash forensisch analysieren.",
+    "Prüfen, ob Schlüssel und Zertifikate unwiederbringlich entfernt sind."
+   ],
+   "rule": {
+    "when": "keys|user|rem|cld",
+    "not": "sw",
+    "imp": 1,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t034"
+  },
+  {
+   "id": "CTM-T035",
+   "tactic": "TA09",
+   "name": "Gateway als Brücke",
+   "en": "Gateway as pivot",
+   "comps": [
+    "gateway"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.",
+   "how": "Gateways sitzen per Definition zwischen Zonen. Leiten sie Pakete weiter, statt nur definierte Daten zu übersetzen, wird das Gerät zum Router für den Angreifer. Dasselbe gilt für Geräte, die als Proxy für fremden Verkehr dienen.",
+   "examples": [
+    {
+     "t": "FrostyGoop (2024): Laut Dragos war der kompromittierte Router nicht ausreichend vom Steuerungsnetz getrennt.",
+     "url": "https://hub.dragos.com/hubfs/Reports/Dragos-FrostyGoop-ICS-Malware-Intel-Brief-0724_.pdf"
+    },
+    {
+     "t": "KV-Botnetz (2024 zerschlagen): Übernommene Router dienten als verdeckte Relais für weitere Angriffe.",
+     "url": "https://www.justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
+    }
+   ],
+   "cra": [
+    "I.2.i",
+    "I.2.j",
+    "I.2.k"
+   ],
+   "iec": [
+    "NDR 5.2",
+    "CR 5.1"
+   ],
+   "attack": [
+    "T0884",
+    "T0886"
+   ],
+   "emb3d": [
+    "TID-412"
+   ],
+   "cwe": [
+    "CWE-284"
+   ],
+   "mit": [
+    "IP-Forwarding ab Werk aus; nur definierte Protokollumsetzung.",
+    "Zonengrenzen mit Default-Deny-Regeln.",
+    "Management-Zugang nur aus dem Management-Netz."
+   ],
+   "tests": [
+    "Segmentierung durch das Gerät hindurch testen.",
+    "Routing, NAT und Proxy-Funktionen im Werkszustand prüfen."
+   ],
+   "rule": {
+    "when": "gw ; eth & fbus ; rem & eth",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t035"
+  },
+  {
+   "id": "CTM-T036",
+   "tactic": "TA09",
+   "name": "Hersteller-Backend kapern",
+   "en": "Compromised vendor backend",
+   "comps": [
+    "backend",
+    "gateway"
+   ],
+   "access": "Internet",
+   "effort": "hoch",
+   "summary": "Wer das Update- oder Management-Backend übernimmt, steuert die ganze Geräteflotte auf einmal.",
+   "how": "Viele Produkte vertrauen ihrem Hersteller-Backend blind: Befehle, Konfiguration und Updates kommen ohne zusätzliche Prüfung an. Ein einziger Einbruch beim Hersteller wird zum Massenangriff.",
+   "examples": [
+    {
+     "t": "Viasat KA-SAT (2022): Aus dem Management-Segment schickten Angreifer Befehle, die Daten im Flash zehntausender Modems überschrieben (Viasat, SentinelOne).",
+     "url": "https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe/"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.i",
+    "II.7"
+   ],
+   "iec": [
+    "CR 3.1",
+    "CR 3.4",
+    "CR 1.2"
+   ],
+   "iec41": [
+    "SUM-4"
+   ],
+   "attack": [
+    "T0886",
+    "T1693.001"
+   ],
+   "emb3d": [
+    "TID-303",
+    "TID-217"
+   ],
+   "cwe": [
+    "CWE-494"
+   ],
+   "note": "Art. 3 Nr. 2 CRA: Datenfernverarbeitung, ohne die das Produkt eine Funktion nicht erfüllen kann, gehört zum Produkt.",
+   "mit": [
+    "Updates und kritische Befehle Ende-zu-Ende signieren – unabhängig vom Server.",
+    "Mandantentrennung und Limits für Massenbefehle.",
+    "Backend in Bedrohungsmodell und Pentest einschließen."
+   ],
+   "tests": [
+    "Pentest der Backend-APIs und der Mandantentrennung.",
+    "Prüfen, ob das Gerät Befehle eines kompromittierten Servers erkennt."
+   ],
+   "rule": {
+    "when": "cld",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "slug": "ctm-t036"
+  },
+  {
+   "id": "CTM-T037",
+   "tactic": "TA09",
+   "name": "Angriff auf die Engineering-Workstation",
+   "en": "Device exploits engineering workstation",
+   "comps": [
+    "eng",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "hoch",
+   "summary": "Eine manipulierte Steuerung liefert präparierte Daten zurück und greift so den PC des Engineers an.",
+   "how": "Engineering-Software vertraut den Daten, die sie von der Steuerung lädt. Ein Parser-Fehler genügt, und der Angreifer springt beim nächsten Upload auf den Engineering-PC – und von dort zu weiteren Anlagen.",
+   "examples": [
+    {
+     "t": "Evil PLC (Claroty, 2022): Proof-of-Concept-Angriffe gegen Engineering-Software von sieben Herstellern.",
+     "url": "https://claroty.com/team82/blog/evil-plc-attack-using-a-controller-as-predator-rather-than-prey"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.f"
+   ],
+   "iec": [
+    "CR 3.5"
+   ],
+   "attack": [],
+   "emb3d": [
+    "TID-309"
+   ],
+   "cwe": [
+    "CWE-22"
+   ],
+   "mit": [
+    "Engineering-Software behandelt Gerätedaten als nicht vertrauenswürdig.",
+    "Parser härten und fuzzen.",
+    "Engineering-Software mit minimalen Rechten betreiben."
+   ],
+   "tests": [
+    "Upload- und Parser-Pfade der Engineering-Software fuzzen.",
+    "Präparierte Projektdaten von einer manipulierten Steuerung zurückliefern."
+   ],
+   "rule": {
+    "when": "prog ; sw",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t037"
+  },
+  {
+   "id": "CTM-T038",
+   "tactic": "TA09",
+   "name": "Adversary-in-the-Middle",
+   "en": "Adversary-in-the-middle",
+   "comps": [
+    "sps",
+    "hmi",
+    "eng",
+    "gateway"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.",
+   "how": "ARP-Spoofing oder ein übernommener Switch reichen aus. Ohne gegenseitige Authentisierung und Integritätsschutz merkt keiner der Partner, dass Befehle unterwegs verändert werden.",
+   "examples": [
+    {
+     "t": "Rogue7 (2019): Forscher gaben sich gegenüber S7-Steuerungen als TIA Portal aus und konnten Logik laden sowie Start und Stopp auslösen (Black Hat USA).",
+     "url": "https://cert-portal.siemens.com/news/2019/08/13/blackhat-talk-rogue-7/"
+    }
+   ],
+   "cra": [
+    "I.2.e",
+    "I.2.f",
+    "I.2.d"
+   ],
+   "iec": [
+    "CR 3.1",
+    "CR 1.2",
+    "CR 3.8"
+   ],
+   "attack": [
+    "T0830"
+   ],
+   "emb3d": [
+    "TID-407",
+    "TID-411",
+    "TID-316"
+   ],
+   "cwe": [
+    "CWE-300"
+   ],
+   "mit": [
+    "Gegenseitige Authentisierung mit Zertifikaten.",
+    "Integritäts- und Replay-Schutz für Steuerbefehle.",
+    "Zertifikatsverwaltung für Betreiber praktikabel machen."
+   ],
+   "tests": [
+    "AitM-Test mit ARP-Spoofing und Proxy.",
+    "Prüfen, ob manipulierte oder wiederholte Pakete abgewiesen werden."
+   ],
+   "rule": {
+    "when": "eth|wlan|lte|fbus|ble",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": true,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t038"
+  },
+  {
+   "id": "CTM-T039",
+   "tactic": "TA10",
+   "name": "Programm und Know-how auslesen",
+   "en": "Program upload and IP theft",
+   "comps": [
+    "sps",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Steuerungsprogramme, Rezepturen und Parameter lassen sich ohne Berechtigung vom Gerät herunterladen.",
+   "how": "Das Programm einer Maschine ist geballtes Prozess-Know-how. Fehlt ein Leseschutz oder ist der Know-how-Schutz schwach, landet es beim Wettbewerber – oder dient als Bauplan für eine gezielte Sabotage.",
+   "examples": [],
+   "cra": [
+    "I.2.e",
+    "I.2.d"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 4.1"
+   ],
+   "attack": [
+    "T0845",
+    "T0882"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-306"
+   ],
+   "mit": [
+    "Upload nur mit Berechtigung.",
+    "Know-how-Schutz mit gerätespezifischen Schlüsseln und starker Kryptografie.",
+    "Zugriffe auf Programme protokollieren."
+   ],
+   "tests": [
+    "Unautorisierten Upload über alle Protokolle versuchen.",
+    "Stärke des Know-how-Schutzes prüfen."
+   ],
+   "rule": {
+    "when": "prog ; ctrl & ics",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t039"
+  },
+  {
+   "id": "CTM-T040",
+   "tactic": "TA10",
+   "name": "Zu viele Daten sammeln",
+   "en": "Excessive data collection",
+   "comps": [
+    "gateway",
+    "backend",
+    "hmi"
+   ],
+   "access": "Internet",
+   "effort": "mittel",
+   "summary": "Das Produkt sammelt und sendet mehr Daten als nötig – ein lohnendes Ziel für Angreifer und ein Compliance-Risiko.",
+   "how": "Telemetrie mit Netzplänen, Benutzernamen oder Prozessdaten landet in Clouds und Logs. Je mehr gesammelt wird, desto größer der Schaden bei einem Einbruch beim Hersteller oder Betreiber.",
+   "examples": [],
+   "cra": [
+    "I.2.g",
+    "I.2.e"
+   ],
+   "iec": [
+    "CR 4.1"
+   ],
+   "attack": [
+    "T0882"
+   ],
+   "emb3d": [
+    "TID-226"
+   ],
+   "cwe": [
+    "CWE-200"
+   ],
+   "mit": [
+    "Datenflüsse dokumentieren und auf den Zweck begrenzen.",
+    "Telemetrie transparent und abschaltbar machen.",
+    "Logs ohne Geheimnisse und ohne unnötige personenbezogene Daten."
+   ],
+   "tests": [
+    "Alle ausgehenden Datenflüsse analysieren.",
+    "Log- und Telemetrie-Inhalte auf Geheimnisse prüfen."
+   ],
+   "rule": {
+    "when": "cld|app",
+    "not": "",
+    "imp": 1,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t040"
+  },
+  {
+   "id": "CTM-T041",
+   "tactic": "TA11",
+   "name": "Parameter und Befehle manipulieren",
+   "en": "Modify parameters and commands",
+   "comps": [
+    "sps",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Der Angreifer ändert Sollwerte, Grenzwerte oder Ausgänge. Der Prozess läuft weiter – aber falsch.",
+   "how": "Über Protokollbefehle oder die HMI schreibt der Angreifer neue Werte. Ohne Plausibilitätsgrenzen im Gerät und ohne Protokollierung fällt das erst auf, wenn ein Schaden entsteht.",
+   "examples": [
+    {
+     "t": "Ukraine (2015): Angreifer öffneten über die Leitsysteme Leistungsschalter in Umspannwerken (MITRE ATT&CK C0028).",
+     "url": "https://attack.mitre.org/campaigns/C0028/"
+    },
+    {
+     "t": "FrostyGoop (2024): Modbus-Befehle an die Heizungs-Controller führten zu falschen Messwerten und Fehlfunktionen.",
+     "url": "https://hub.dragos.com/hubfs/Reports/Dragos-FrostyGoop-ICS-Malware-Intel-Brief-0724_.pdf"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.f",
+    "I.2.l"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 3.1",
+    "CR 3.5",
+    "CR 2.8"
+   ],
+   "attack": [
+    "T0836",
+    "T1692.001",
+    "T0831"
+   ],
+   "emb3d": [
+    "TID-406"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "mit": [
+    "Schreibrechte rollenbasiert und pro Variable vergeben.",
+    "Plausibilitäts- und Grenzwertprüfung im Gerät.",
+    "Änderungen mit Benutzer und Zeitstempel protokollieren."
+   ],
+   "tests": [
+    "Unautorisierte Schreibzugriffe über alle Protokolle.",
+    "Grenzwerttests mit unplausiblen Werten."
+   ],
+   "rule": {
+    "when": "ctrl & eth|fbus|wlan|lte|ble",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t041"
+  },
+  {
+   "id": "CTM-T042",
+   "tactic": "TA11",
+   "name": "Anzeige fälschen",
+   "en": "Manipulation of view",
+   "comps": [
+    "hmi",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Bediener sehen falsche Werte oder gar nichts – und reagieren falsch oder zu spät.",
+   "how": "Der Angreifer verändert übertragene Prozesswerte oder die HMI-Projektierung. Spielt er aufgezeichnete Werte erneut ein, wirkt alles normal, während der Prozess entgleist.",
+   "examples": [
+    {
+     "t": "Stuxnet (2010) zeigte den Bedienern zuvor aufgezeichnete Normalwerte.",
+     "url": "https://attack.mitre.org/software/S0603"
+    },
+    {
+     "t": "Unitronics (2023): Angreifer überschrieben HMI-Anzeigen mit einer eigenen Botschaft (CISA AA23-335A).",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
+    }
+   ],
+   "cra": [
+    "I.2.f"
+   ],
+   "iec": [
+    "CR 3.1",
+    "CR 3.4"
+   ],
+   "attack": [
+    "T0832",
+    "T1692.002",
+    "T0815"
+   ],
+   "emb3d": [
+    "TID-406",
+    "TID-407"
+   ],
+   "cwe": [
+    "CWE-294"
+   ],
+   "mit": [
+    "Prozessdaten bis zur Anzeige gegen Manipulation schützen.",
+    "Replay-Schutz und Zeitstempel für Messwerte.",
+    "HMI-Projektierung signieren und schreibschützen."
+   ],
+   "tests": [
+    "Prozesswerte manipulieren und erneut einspielen.",
+    "Prüfen, ob die HMI veraltete Daten erkennt."
+   ],
+   "rule": {
+    "when": "hmi ; ctrl & web|app",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t042"
+  },
+  {
+   "id": "CTM-T043",
+   "tactic": "TA11",
+   "name": "Schutzfunktionen aushebeln",
+   "en": "Suppress alarms and safety functions",
+   "comps": [
+    "sps",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "hoch",
+   "summary": "Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.",
+   "how": "Der Angreifer ändert Alarmgrenzen, unterdrückt Meldungen oder manipuliert die Sicherheitssteuerung. Wo Safety und Security sich treffen, wirken Lücken unmittelbar physisch.",
+   "examples": [
+    {
+     "t": "Triton (2017) zielte auf Triconex-Sicherheitssteuerungen einer petrochemischen Anlage; ein Fehler des Angreifers löste die Sicherheitsabschaltung aus (MITRE ATT&CK S1009).",
+     "url": "https://attack.mitre.org/software/S1009"
+    }
+   ],
+   "cra": [
+    "I.2.h",
+    "I.2.f",
+    "I.2.d"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 3.4",
+    "CR 2.8"
+   ],
+   "attack": [
+    "T0878",
+    "T0838",
+    "T0837",
+    "T0880"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-284"
+   ],
+   "mit": [
+    "Safety-Funktionen von Kommunikationsfunktionen trennen.",
+    "Änderungen an Alarm- und Schutzparametern nur mit besonderer Freigabe.",
+    "Rückwirkungsfreiheit der Security auf die Safety nachweisen."
+   ],
+   "tests": [
+    "Versuch, Alarmgrenzen und Safety-Parameter zu ändern.",
+    "Trennung zwischen Safety- und Kommunikationsteil prüfen."
+   ],
+   "rule": {
+    "when": "safe",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 2
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t043"
+  },
+  {
+   "id": "CTM-T044",
+   "tactic": "TA12",
+   "name": "Protokoll-Stack lahmlegen",
+   "en": "Denial of service",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Präparierte oder massenhaft gesendete Pakete bringen das Gerät zum Absturz oder Hängen.",
+   "how": "Bei schwachen Stacks reicht ein Paket mit unerwarteten Werten oder eine Paketflut. Kritisch wird es, wenn nicht nur die Kommunikation, sondern auch die Steuerungsfunktion stehen bleibt.",
+   "examples": [
+    {
+     "t": "Industroyer (2016) nutzte CVE-2015-5374, um SIPROTEC-Schutzgeräte von Siemens lahmzulegen; ein manueller Neustart war nötig.",
+     "url": "https://attack.mitre.org/software/S0604"
+    },
+    {
+     "t": "INCONTROLLER (2022) enthielt ein „Packet of Death“, das Steuerungen bis zum Aus- und Einschalten abstürzen ließ (CISA AA22-103A).",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-103a"
+    }
+   ],
+   "cra": [
+    "I.2.h",
+    "I.2.i"
+   ],
+   "iec": [
+    "CR 7.1",
+    "CR 7.2"
+   ],
+   "iec41": [
+    "SVV-3"
+   ],
+   "attack": [
+    "T0814"
+   ],
+   "emb3d": [
+    "TID-404",
+    "TID-405"
+   ],
+   "cwe": [
+    "CWE-400"
+   ],
+   "mit": [
+    "Kommunikation und Steuerungsfunktion entkoppeln: Priorisierung, Ressourcenbudget.",
+    "Rate-Limits und robuste Parser.",
+    "Definierter sicherer Zustand bei Überlast."
+   ],
+   "tests": [
+    "Robustheitstests: Fuzzing, Paketflut, fehlerhafte Pakete.",
+    "Prüfen, ob die Steuerungsfunktion unter Kommunikationslast weiterläuft."
+   ],
+   "rule": {
+    "when": "eth|wlan|lte|fbus|ble",
+    "not": "",
+    "imp": 2,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t044"
+  },
+  {
+   "id": "CTM-T045",
+   "tactic": "TA12",
+   "name": "STOP oder Neustart per Befehl",
+   "en": "Remote stop or restart",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ein einziger Protokollbefehl stoppt die Steuerung oder startet das Gerät neu.",
+   "how": "Start/Stopp- und Neustart-Funktionen sind für Engineering und Wartung gedacht. Sind sie ohne Authentisierung erreichbar, kann jeder im Netz die Produktion anhalten – beliebig oft.",
+   "examples": [
+    {
+     "t": "Rogue7 (2019): Forscher zeigten Start und Stopp auch bei aktuellen S7-1500-Steuerungen über eine gefälschte Engineering-Station.",
+     "url": "https://cert-portal.siemens.com/news/2019/08/13/blackhat-talk-rogue-7/"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.h"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 7.1"
+   ],
+   "attack": [
+    "T0816",
+    "T0881",
+    "T0858"
+   ],
+   "emb3d": [
+    "TID-222",
+    "TID-406"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "mit": [
+    "Stopp, Neustart und Reset nur authentisiert und rollenbasiert.",
+    "Physische Freigabe für kritische Betriebsartwechsel.",
+    "Diese Ereignisse protokollieren."
+   ],
+   "tests": [
+    "Stopp- und Neustartbefehle ohne Anmeldung senden.",
+    "Rollen- und Freigabelogik prüfen."
+   ],
+   "rule": {
+    "when": "ics|web|rem|prog",
+    "not": "",
+    "imp": 2,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t045"
+  },
+  {
+   "id": "CTM-T046",
+   "tactic": "TA12",
+   "name": "Gerät unbrauchbar machen",
+   "en": "Bricking",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.",
+   "how": "Schreibzugriff auf Bootloader oder Flash genügt. Ohne geschützten Wiederherstellungspfad muss jedes Gerät vor Ort getauscht werden. Bei einer Flotte wird daraus ein Ausfall über Wochen.",
+   "examples": [
+    {
+     "t": "Viasat KA-SAT (2022): Viasat verschickte fast 30.000 Ersatzmodems; in Deutschland verloren 5.800 Windkraftanlagen die Fernüberwachung (Viasat, SentinelOne).",
+     "url": "https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/"
+    },
+    {
+     "t": "Ukraine (2015): Seriell-Ethernet-Wandler waren nach einem bösartigen Firmware-Update unbrauchbar (MITRE ATT&CK C0028).",
+     "url": "https://attack.mitre.org/campaigns/C0028/"
+    }
+   ],
+   "cra": [
+    "I.2.h",
+    "I.2.f",
+    "I.2.c"
+   ],
+   "iec": [
+    "CR 7.3",
+    "CR 7.4",
+    "EDR 3.14"
+   ],
+   "attack": [
+    "T0809",
+    "T1693.001",
+    "T0826"
+   ],
+   "emb3d": [
+    "TID-217",
+    "TID-213"
+   ],
+   "cwe": [
+    "CWE-494"
+   ],
+   "mit": [
+    "Geschützte Wiederherstellung: Recovery-Partition, A/B-Update, Fallback im Boot-ROM.",
+    "Bootloader und kritische Bereiche schreibschützen.",
+    "Massenbefehle aus dem Backend begrenzen."
+   ],
+   "tests": [
+    "Update abbrechen und manipulieren.",
+    "Recovery-Test nach beschädigtem Flash."
+   ],
+   "rule": {
+    "when": "upd|prog|lin",
+    "not": "sw",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t046"
+  },
+  {
+   "id": "CTM-T047",
+   "tactic": "TA12",
+   "name": "Andere Netze stören",
+   "en": "Botnet abuse",
+   "comps": [
+    "gateway",
+    "hmi",
+    "sps"
+   ],
+   "access": "Internet",
+   "effort": "niedrig",
+   "summary": "Übernommene Geräte greifen Dritte an, etwa mit DDoS-Angriffen auf Internetdienste.",
+   "how": "Tausende schlecht geschützte Geräte ergeben ein mächtiges Botnetz. Der Schaden trifft Dritte. Genau dafür verlangt der CRA, negative Auswirkungen auf andere Geräte und Netze zu minimieren.",
+   "examples": [
+    {
+     "t": "Mirai (2016): Ein Botnetz aus IoT-Geräten griff unter anderem die Seite von Brian Krebs mit über 620 Gbit/s an (CISA TA16-288A).",
+     "url": "https://www.cisa.gov/ncas/alerts/TA16-288A"
+    }
+   ],
+   "cra": [
+    "I.2.i",
+    "I.2.b"
+   ],
+   "iec": [
+    "CR 7.7"
+   ],
+   "attack": [
+    "T1498"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-1188"
+   ],
+   "mit": [
+    "Ausgehende Verbindungen auf das Nötige begrenzen.",
+    "Sicher ab Werk – keine Standardpasswörter, keine unnötige Exponierung.",
+    "Anomale ausgehende Last erkennen und begrenzen."
+   ],
+   "tests": [
+    "Regeln für ausgehende Kommunikation prüfen.",
+    "Missbrauchsszenarien im Labor nachstellen."
+   ],
+   "rule": {
+    "when": "inet|cld|rem|lte",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "iec41": [],
+   "note": "",
+   "slug": "ctm-t047"
+  },
+  {
+   "id": "CTM-T048",
+   "tactic": "TA02",
+   "name": "Funkzugang ohne starke Kopplung",
+   "en": "Weak wireless access and pairing",
+   "comps": [
+    "gateway",
+    "hmi",
+    "sps"
+   ],
+   "access": "Funk",
+   "effort": "niedrig",
+   "summary": "Ein offener Inbetriebnahme-Hotspot, ein Standardschlüssel oder Bluetooth-Kopplung ohne Bestätigung: Wer in Funkreichweite ist, ist im Gerät.",
+   "how": "Viele Geräte öffnen für die Inbetriebnahme ein WLAN oder eine Bluetooth-Verbindung. Ist der Schlüssel auf allen Geräten gleich, steht er auf dem Typenschild oder koppelt Bluetooth per „Just Works“ ohne Bestätigung, verbindet sich jeder in Reichweite – auch vom Parkplatz aus. Dazu kommen Schwachstellen im Funk-Stack selbst.",
+   "examples": [
+    {
+     "t": "SweynTooth (2020): Zwölf Schwachstellen in BLE-SDKs mehrerer Chiphersteller. Angreifer in Funkreichweite konnten Geräte zum Absturz bringen oder Funktionen ohne Berechtigung nutzen (CISA ICS-ALERT-20-063-01).",
+     "url": "https://us-cert.cisa.gov/ics/alerts/ics-alert-20-063-01"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.b",
+    "I.2.j",
+    "I.2.e"
+   ],
+   "iec": [
+    "CR 1.6",
+    "CR 2.2",
+    "CR 1.2",
+    "CR 4.3"
+   ],
+   "iec41": [
+    "SG-3"
+   ],
+   "attack": [
+    "T0860",
+    "T0887"
+   ],
+   "emb3d": [
+    "TID-311",
+    "TID-406",
+    "TID-411"
+   ],
+   "cwe": [
+    "CWE-1390",
+    "CWE-1392"
+   ],
+   "mit": [
+    "Funk ab Werk aus – oder nur zeitlich begrenzt für die Inbetriebnahme aktiv.",
+    "Individuelle Schlüssel je Gerät; Bluetooth-Kopplung mit Bestätigung (Passkey oder Out-of-Band) statt „Just Works“.",
+    "Funk-Stack aktuell halten und die Funkschnittstellen im Härtungsleitfaden dokumentieren."
+   ],
+   "tests": [
+    "Funkscan im Werkszustand: aktive WLANs, Bluetooth-Advertising, Kopplungsmodus.",
+    "Kopplung und Schlüssel prüfen: Standardschlüssel, „Just Works“, Wiederholung abgefangener Pakete.",
+    "Fuzzing des WLAN- und Bluetooth-Stacks."
+   ],
+   "note": "Internetfähige Funkprodukte müssen seit 1.8.2025 die delegierte Verordnung (EU) 2022/30 zur Funkanlagenrichtlinie erfüllen (Normenreihe EN 18031). Sie wird aufgehoben, sobald der CRA voll gilt (Delegierte Verordnung (EU) 2026/339).",
+   "rule": {
+    "when": "wlan|ble",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "slug": "ctm-t048"
+  }
+ ],
+ "chains": [
+  {
+   "id": "kette-stuxnet-2010",
+   "name": "Stuxnet",
+   "year": 2010,
+   "summary": "Sabotage von Uran-Zentrifugen über manipulierte Siemens-Steuerungen.",
+   "source": {
+    "label": "MITRE ATT&CK S0603",
+    "url": "https://attack.mitre.org/software/S0603"
+   },
+   "steps": [
+    {
+     "t": "CTM-T011",
+     "n": "Verbreitung per USB-Stick über eine LNK-Lücke in Windows."
+    },
+    {
+     "t": "CTM-T021",
+     "n": "Infektion von STEP-7-Projektdateien."
+    },
+    {
+     "t": "CTM-T015",
+     "n": "Veränderte Programmbausteine auf den Steuerungen."
+    },
+    {
+     "t": "CTM-T027",
+     "n": "Ein Rootkit verbarg die Bausteine vor STEP 7."
+    },
+    {
+     "t": "CTM-T042",
+     "n": "Bediener sahen aufgezeichnete Normalwerte."
+    },
+    {
+     "t": "CTM-T041",
+     "n": "Die Drehzahl der Zentrifugen wurde manipuliert."
+    }
+   ]
+  },
+  {
+   "id": "kette-ukraine-2015",
+   "name": "Stromnetz Ukraine",
+   "year": 2015,
+   "summary": "Angriff auf Verteilnetzbetreiber im Dezember 2015: Umspannwerke vom Netz, Kommunikation zerstört.",
+   "source": {
+    "label": "MITRE ATT&CK C0028",
+    "url": "https://attack.mitre.org/campaigns/C0028/"
+   },
+   "steps": [
+    {
+     "t": "CTM-T007",
+     "n": "Zugriff über VPN mit erbeuteten Zugangsdaten."
+    },
+    {
+     "t": "CTM-T041",
+     "n": "Leistungsschalter über die Leitsysteme geöffnet."
+    },
+    {
+     "t": "CTM-T018",
+     "n": "Bösartige Firmware für Seriell-Ethernet-Wandler."
+    },
+    {
+     "t": "CTM-T046",
+     "n": "Die Wandler waren danach unbrauchbar."
+    }
+   ]
+  },
+  {
+   "id": "kette-triton-2017",
+   "name": "Triton",
+   "year": 2017,
+   "summary": "Angriff auf Triconex-Sicherheitssteuerungen einer petrochemischen Anlage.",
+   "source": {
+    "label": "MITRE ATT&CK S1009",
+    "url": "https://attack.mitre.org/software/S1009"
+   },
+   "steps": [
+    {
+     "t": "CTM-T028",
+     "n": "Der Schlüsselschalter stand auf PROGRAM."
+    },
+    {
+     "t": "CTM-T015",
+     "n": "Code per TriStation-Protokoll geladen."
+    },
+    {
+     "t": "CTM-T022",
+     "n": "Zero-Day in der Firmware zur Rechteausweitung."
+    },
+    {
+     "t": "CTM-T027",
+     "n": "Implantat im Firmware-Speicher, Konsistenzprüfung aus."
+    },
+    {
+     "t": "CTM-T043",
+     "n": "Ziel war die Sicherheitsfunktion; ein Fehler löste die Abschaltung aus."
+    }
+   ]
+  },
+  {
+   "id": "kette-viasat-2022",
+   "name": "Viasat KA-SAT",
+   "year": 2022,
+   "summary": "Am 24. Februar 2022 verloren zehntausende Satellitenmodems die Verbindung.",
+   "source": {
+    "label": "Viasat",
+    "url": "https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/"
+   },
+   "steps": [
+    {
+     "t": "CTM-T007",
+     "n": "Einstieg über eine falsch konfigurierte VPN-Appliance."
+    },
+    {
+     "t": "CTM-T036",
+     "n": "Zugriff auf das vertrauenswürdige Management-Segment."
+    },
+    {
+     "t": "CTM-T046",
+     "n": "Legitime Management-Befehle überschrieben Daten im Flash."
+    }
+   ]
+  },
+  {
+   "id": "kette-unitronics-2023",
+   "name": "Unitronics-Defacement",
+   "year": 2023,
+   "summary": "Angriffe auf Steuerungen, unter anderem bei US-Wasserversorgern.",
+   "source": {
+    "label": "CISA AA23-335A",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
+   },
+   "steps": [
+    {
+     "t": "CTM-T001",
+     "n": "Steuerungen aus dem Internet erreichbar (TCP 20256)."
+    },
+    {
+     "t": "CTM-T004",
+     "n": "Das Standardpasswort war nicht geändert."
+    },
+    {
+     "t": "CTM-T042",
+     "n": "Die HMI-Anzeige wurde überschrieben."
+    }
+   ]
+  },
+  {
+   "id": "kette-frostygoop-2024",
+   "name": "FrostyGoop",
+   "year": 2024,
+   "summary": "Über 600 Wohnhäuser in Lviv fast zwei Tage ohne Heizung.",
+   "source": {
+    "label": "Dragos",
+    "url": "https://hub.dragos.com/hubfs/Reports/Dragos-FrostyGoop-ICS-Malware-Intel-Brief-0724_.pdf"
+   },
+   "steps": [
+    {
+     "t": "CTM-T035",
+     "n": "Router nicht ausreichend vom Steuerungsnetz getrennt."
+    },
+    {
+     "t": "CTM-T005",
+     "n": "Modbus/TCP ohne Authentisierung."
+    },
+    {
+     "t": "CTM-T041",
+     "n": "Modbus-Befehle an die Heizungs-Controller."
+    }
+   ]
+  },
+  {
+   "id": "kette-mirai-2016",
+   "name": "Mirai",
+   "year": 2016,
+   "summary": "Ein IoT-Botnetz für DDoS-Angriffe mit Rekordbandbreiten.",
+   "source": {
+    "label": "CISA TA16-288A",
+    "url": "https://www.cisa.gov/ncas/alerts/TA16-288A"
+   },
+   "steps": [
+    {
+     "t": "CTM-T001",
+     "n": "Scan nach erreichbaren Geräten im Internet."
+    },
+    {
+     "t": "CTM-T004",
+     "n": "Anmeldung mit 62 bekannten Standard-Zugangsdaten."
+    },
+    {
+     "t": "CTM-T047",
+     "n": "DDoS-Angriffe auf Dritte."
+    }
+   ]
+  },
+  {
+   "id": "kette-kv-botnetz",
+   "name": "KV-Botnetz",
+   "year": 2024,
+   "summary": "End-of-Life-Router als Tarnnetz für staatliche Angreifer.",
+   "source": {
+    "label": "US-Justizministerium",
+    "url": "https://www.justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
+   },
+   "steps": [
+    {
+     "t": "CTM-T009",
+     "n": "Router ohne Sicherheitsupdates (End-of-Life)."
+    },
+    {
+     "t": "CTM-T035",
+     "n": "Geräte als verdeckte Relais missbraucht."
+    }
+   ]
+  }
+ ],
+ "profile": {
+  "groups": [
+   {
+    "id": "type",
+    "label": "Produktart",
+    "one": true,
+    "opts": [
+     "sps",
+     "gw",
+     "hmi",
+     "fd",
+     "sw"
+    ]
+   },
+   {
+    "id": "reach",
+    "label": "Erreichbarkeit",
+    "one": true,
+    "opts": [
+     "ot",
+     "it",
+     "inet"
+    ],
+    "hint": "Wählen Sie den schlimmsten realistischen Fall. Die Risikobewertung umfasst auch die vernünftigerweise vorhersehbare Verwendung (Art. 13 Abs. 3 CRA)."
+   },
+   {
+    "id": "if",
+    "label": "Schnittstellen",
+    "opts": [
+     "eth",
+     "fbus",
+     "wlan",
+     "ble",
+     "lte",
+     "usb",
+     "dbg",
+     "pub"
+    ]
+   },
+   {
+    "id": "fn",
+    "label": "Funktionen",
+    "opts": [
+     "web",
+     "user",
+     "rem",
+     "cld",
+     "app",
+     "upd",
+     "prog",
+     "ctrl",
+     "safe"
+    ]
+   },
+   {
+    "id": "tech",
+    "label": "Technik",
+    "opts": [
+     "lin",
+     "oss",
+     "ics",
+     "keys"
+    ]
+   }
+  ],
+  "opts": {
+   "sps": {
+    "label": "Steuerung / SPS",
+    "short": "Steuerung"
+   },
+   "gw": {
+    "label": "Gateway / Router",
+    "short": "Gateway"
+   },
+   "hmi": {
+    "label": "HMI / Panel",
+    "short": "HMI"
+   },
+   "fd": {
+    "label": "Feldgerät / Antrieb",
+    "short": "Feldgerät"
+   },
+   "sw": {
+    "label": "Engineering- / Leitsoftware",
+    "short": "Software"
+   },
+   "ot": {
+    "label": "Nur im abgeschotteten Maschinennetz",
+    "short": "Maschinennetz"
+   },
+   "it": {
+    "label": "Im Firmennetz oder an der IT/OT-Grenze",
+    "short": "Firmennetz"
+   },
+   "inet": {
+    "label": "Aus dem Internet erreichbar",
+    "short": "Internet"
+   },
+   "eth": {
+    "label": "Ethernet / IP",
+    "short": "Ethernet"
+   },
+   "fbus": {
+    "label": "Feldbus / seriell",
+    "short": "Feldbus"
+   },
+   "wlan": {
+    "label": "WLAN",
+    "short": "WLAN"
+   },
+   "ble": {
+    "label": "Bluetooth",
+    "short": "Bluetooth"
+   },
+   "lte": {
+    "label": "Mobilfunk",
+    "short": "Mobilfunk"
+   },
+   "usb": {
+    "label": "USB / SD-Karte",
+    "short": "USB/SD"
+   },
+   "dbg": {
+    "label": "Debug-Port auf der Platine",
+    "short": "Debug-Port"
+   },
+   "pub": {
+    "label": "Für Fremde physisch erreichbar",
+    "short": "physisch erreichbar"
+   },
+   "web": {
+    "label": "Web-Oberfläche",
+    "short": "Web-Oberfläche"
+   },
+   "user": {
+    "label": "Benutzerkonten / Passwörter",
+    "short": "Benutzerkonten"
+   },
+   "rem": {
+    "label": "Fernwartung",
+    "short": "Fernwartung"
+   },
+   "cld": {
+    "label": "Cloud / Hersteller-Backend",
+    "short": "Cloud"
+   },
+   "app": {
+    "label": "Mobile App",
+    "short": "App"
+   },
+   "upd": {
+    "label": "Firmware-Update im Feld",
+    "short": "Updates im Feld"
+   },
+   "prog": {
+    "label": "Programmierbar (Logik, Skripte, Apps)",
+    "short": "programmierbar"
+   },
+   "ctrl": {
+    "label": "Steuert Maschinen oder Prozesse",
+    "short": "steuert Prozesse"
+   },
+   "safe": {
+    "label": "Alarm- oder Schutzfunktionen",
+    "short": "Schutzfunktionen"
+   },
+   "lin": {
+    "label": "Linux / Standard-Betriebssystem",
+    "short": "Linux"
+   },
+   "oss": {
+    "label": "Open-Source- oder Drittkomponenten",
+    "short": "Drittkomponenten"
+   },
+   "ics": {
+    "label": "Klassische Industrieprotokolle (Modbus, PROFINET …)",
+    "short": "Industrieprotokolle"
+   },
+   "keys": {
+    "label": "Schlüssel oder Zertifikate im Gerät",
+    "short": "Schlüssel im Gerät"
+   }
+  },
+  "presets": {
+   "sps": [
+    "it",
+    "eth",
+    "fbus",
+    "usb",
+    "dbg",
+    "web",
+    "user",
+    "upd",
+    "prog",
+    "ctrl",
+    "safe",
+    "oss",
+    "ics",
+    "keys"
+   ],
+   "gw": [
+    "inet",
+    "eth",
+    "fbus",
+    "wlan",
+    "lte",
+    "usb",
+    "dbg",
+    "web",
+    "user",
+    "rem",
+    "cld",
+    "upd",
+    "lin",
+    "oss",
+    "ics",
+    "keys"
+   ],
+   "hmi": [
+    "it",
+    "eth",
+    "usb",
+    "dbg",
+    "web",
+    "user",
+    "upd",
+    "prog",
+    "ctrl",
+    "safe",
+    "lin",
+    "oss",
+    "ics",
+    "keys"
+   ],
+   "fd": [
+    "ot",
+    "eth",
+    "fbus",
+    "ble",
+    "dbg",
+    "web",
+    "upd",
+    "ctrl",
+    "oss",
+    "ics"
+   ],
+   "sw": [
+    "it",
+    "eth",
+    "user",
+    "upd",
+    "prog",
+    "oss",
+    "ics",
+    "keys"
+   ]
+  },
+  "exposure": {
+   "Netzwerk": {
+    "ot": 1,
+    "it": 2,
+    "inet": 3
+   },
+   "Internet": 3,
+   "Funk": 2,
+   "Physisch": {
+    "pub": 2,
+    "": 1
+   },
+   "Lokal": 1,
+   "Lieferkette": 2
+  },
+  "effort": {
+   "niedrig": 1,
+   "mittel": 0,
+   "hoch": -1
+  },
+  "levels": [
+   {
+    "id": "k",
+    "min": 9,
+    "name": "kritisch"
+   },
+   {
+    "id": "h",
+    "min": 6,
+    "name": "hoch"
+   },
+   {
+    "id": "m",
+    "min": 3,
+    "name": "mittel"
+   },
+   {
+    "id": "n",
+    "min": 1,
+    "name": "niedrig"
+   }
+  ]
+ }
+}

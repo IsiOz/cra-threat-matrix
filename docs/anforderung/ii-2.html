@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CRA II.2: Schwachstellen unverzüglich beheben | CRA Threat Matrix</title>
+
+<meta name="description" content="Schwachstellen werden ohne Verzögerung behoben, wo möglich mit Sicherheitsupdates getrennt von Funktionsupdates. 3 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<link rel="canonical" href="https://matrix.cyken.de/anforderung/ii-2.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="CRA II.2: Schwachstellen unverzüglich beheben | CRA Threat Matrix">
+<meta property="og:description" content="Schwachstellen werden ohne Verzögerung behoben, wo möglich mit Sicherheitsupdates getrennt von Funktionsupdates. 3 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:url" content="https://matrix.cyken.de/anforderung/ii-2.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil II Nr. 2: Schwachstellen unverzüglich beheben", "description": "Schwachstellen werden ohne Verzögerung behoben, wo möglich mit Sicherheitsupdates getrennt von Funktionsupdates.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/ii-2.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#cra">CRA-Anforderungen</a> › <span>II.2</span></nav>
+  <article class="req">
+   <p class="tmeta"><span class="chip">II.2</span><span>CRA Anhang I Teil II Nr. 2</span></p>
+   <h1>Schwachstellen unverzüglich beheben</h1>
+   <p class="sum">Schwachstellen werden ohne Verzögerung behoben, wo möglich mit Sicherheitsupdates getrennt von Funktionsupdates.</p>
+   <section><h2>Was ein Prüfer sehen will</h2><p>Prozessnachweis von der Meldung bis zum Patch, mit Fristen und Beispielen.</p></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (3)</h2><ul class="tlist"><li><a href="../t/ctm-t008.html"><span class="tid">CTM-T008</span> N-Day in Drittkomponente</a><span class="ttac">Erstzugriff: Netz</span><p>Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.</p></li><li><a href="../t/ctm-t009.html"><span class="tid">CTM-T009</span> Gerät ohne Updates</a><span class="ttac">Erstzugriff: Netz</span><p>Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.</p></li><li><a href="../t/ctm-t022.html"><span class="tid">CTM-T022</span> Kernel- und Firmware-Exploit</a><span class="ttac">Rechteausweitung</span><p>Eine bekannte oder neue Lücke im Kernel macht aus einem eingeschränkten Prozess den Herrn über das Gerät.</p></li></ul></section>
+   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li><li><span class="code">CR 7.8</span> Komponenteninventar</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li></ul></section>
+   <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
+  </article>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

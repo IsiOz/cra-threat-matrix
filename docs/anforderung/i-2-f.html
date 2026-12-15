@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CRA I.2.f: Integrität | CRA Threat Matrix</title>
+
+<meta name="description" content="Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet. 21 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<link rel="canonical" href="https://matrix.cyken.de/anforderung/i-2-f.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="CRA I.2.f: Integrität | CRA Threat Matrix">
+<meta property="og:description" content="Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet. 21 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:url" content="https://matrix.cyken.de/anforderung/i-2-f.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. f: Integrität", "description": "Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-f.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#cra">CRA-Anforderungen</a> › <span>I.2.f</span></nav>
+  <article class="req">
+   <p class="tmeta"><span class="chip">I.2.f</span><span>CRA Anhang I Teil I Nr. 2 Buchst. f</span></p>
+   <h1>Integrität</h1>
+   <p class="sum">Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</p>
+   <section><h2>Was ein Prüfer sehen will</h2><p>Integritätstests für Firmware, Programme, Konfiguration und Steuerbefehle – inklusive Manipulations- und Replay-Tests.</p></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (21)</h2><ul class="tlist"><li><a href="../t/ctm-t005.html"><span class="tid">CTM-T005</span> Dienste ohne Authentisierung</a><span class="ttac">Erstzugriff: Netz</span><p>Klassische Industrieprotokolle wie Modbus/TCP prüfen nicht, wer einen Befehl sendet. Jeder im Netz darf lesen und schreiben.</p></li><li><a href="../t/ctm-t011.html"><span class="tid">CTM-T011</span> Wechseldatenträger und Service-Laptop</a><span class="ttac">Erstzugriff: Physisch &amp; Lieferkette</span><p>Ein USB-Stick, eine SD-Karte oder ein Service-Laptop bringt Schadcode, Projekte oder Konfigurationen ins Gerät.</p></li><li><a href="../t/ctm-t012.html"><span class="tid">CTM-T012</span> Kompromittierte Lieferkette</a><span class="ttac">Erstzugriff: Physisch &amp; Lieferkette</span><p>Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.</p></li><li><a href="../t/ctm-t015.html"><span class="tid">CTM-T015</span> Logik-Download auf die Steuerung</a><span class="ttac">Ausführung</span><p>Der Angreifer lädt ein eigenes oder verändertes Steuerungsprogramm auf die SPS.</p></li><li><a href="../t/ctm-t016.html"><span class="tid">CTM-T016</span> Skripte und Apps ohne Kontrolle</a><span class="ttac">Ausführung</span><p>Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.</p></li><li><a href="../t/ctm-t018.html"><span class="tid">CTM-T018</span> Manipuliertes Firmware-Update</a><span class="ttac">Persistenz</span><p>Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein.</p></li><li><a href="../t/ctm-t019.html"><span class="tid">CTM-T019</span> Secure Boot umgehen</a><span class="ttac">Persistenz</span><p>Der Bootvorgang prüft nicht lückenlos, was er lädt – oder lässt sich unterbrechen und verändern.</p></li><li><a href="../t/ctm-t021.html"><span class="tid">CTM-T021</span> Projektdatei-Infektion</a><span class="ttac">Persistenz</span><p>Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung.</p></li><li><a href="../t/ctm-t025.html"><span class="tid">CTM-T025</span> Firmware-Downgrade</a><span class="ttac">Tarnung</span><p>Der Angreifer installiert eine ältere, korrekt signierte Firmware mit bekannter Lücke.</p></li><li><a href="../t/ctm-t026.html"><span class="tid">CTM-T026</span> Logs löschen oder fälschen</a><span class="ttac">Tarnung</span><p>Ohne geschützte Protokolle verschwinden die Spuren eines Angriffs mit einem Befehl.</p></li><li><a href="../t/ctm-t027.html"><span class="tid">CTM-T027</span> Rootkit und versteckte Logik</a><span class="ttac">Tarnung</span><p>Manipulierte Firmware oder Logik zeigt dem Betreiber den Originalzustand, während im Hintergrund etwas anderes läuft.</p></li><li><a href="../t/ctm-t028.html"><span class="tid">CTM-T028</span> Betriebsart umschalten</a><span class="ttac">Tarnung</span><p>Ein Befehl schaltet die Steuerung von RUN in PROGRAM oder STOP – und öffnet sie damit für Änderungen.</p></li><li><a href="../t/ctm-t030.html"><span class="tid">CTM-T030</span> Speicher auslesen</a><span class="ttac">Zugangsdaten &amp; Schlüssel</span><p>Der Angreifer liest den Flash-Baustein oder den Arbeitsspeicher direkt aus und kommt an Firmware, Konfiguration und Geheimnisse.</p></li><li><a href="../t/ctm-t033.html"><span class="tid">CTM-T033</span> Seitenkanal und Fault Injection</a><span class="ttac">Zugangsdaten &amp; Schlüssel</span><p>Stromverbrauch, elektromagnetische Abstrahlung oder gezielte Störimpulse verraten Schlüssel oder überspringen Sicherheitsprüfungen.</p></li><li><a href="../t/ctm-t036.html"><span class="tid">CTM-T036</span> Hersteller-Backend kapern</a><span class="ttac">Seitwärtsbewegung</span><p>Wer das Update- oder Management-Backend übernimmt, steuert die ganze Geräteflotte auf einmal.</p></li><li><a href="../t/ctm-t037.html"><span class="tid">CTM-T037</span> Angriff auf die Engineering-Workstation</a><span class="ttac">Seitwärtsbewegung</span><p>Eine manipulierte Steuerung liefert präparierte Daten zurück und greift so den PC des Engineers an.</p></li><li><a href="../t/ctm-t038.html"><span class="tid">CTM-T038</span> Adversary-in-the-Middle</a><span class="ttac">Seitwärtsbewegung</span><p>Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.</p></li><li><a href="../t/ctm-t041.html"><span class="tid">CTM-T041</span> Parameter und Befehle manipulieren</a><span class="ttac">Manipulation</span><p>Der Angreifer ändert Sollwerte, Grenzwerte oder Ausgänge. Der Prozess läuft weiter – aber falsch.</p></li><li><a href="../t/ctm-t042.html"><span class="tid">CTM-T042</span> Anzeige fälschen</a><span class="ttac">Manipulation</span><p>Bediener sehen falsche Werte oder gar nichts – und reagieren falsch oder zu spät.</p></li><li><a href="../t/ctm-t043.html"><span class="tid">CTM-T043</span> Schutzfunktionen aushebeln</a><span class="ttac">Manipulation</span><p>Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.</p></li><li><a href="../t/ctm-t046.html"><span class="tid">CTM-T046</span> Gerät unbrauchbar machen</a><span class="ttac">Ausfall</span><p>Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.</p></li></ul></section>
+   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 3.1</span> Kommunikationsintegrität</li><li><span class="code">CR 2.8</span> Auditierbare Ereignisse</li><li><span class="code">CR 1.2</span> Identifizierung und Authentisierung von Software-Prozessen und Geräten</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li></ul></section>
+   <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
+  </article>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

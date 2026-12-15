@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Gerät ohne Updates (CTM-T009) – CRA Threat Matrix</title>
+
+<meta name="description" content="Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen. Mapping auf CRA Anhang I (I.2.c, II.2, II.8, II.4), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<link rel="canonical" href="https://matrix.cyken.de/t/ctm-t009.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="Gerät ohne Updates (CTM-T009) – CRA Threat Matrix">
+<meta property="og:description" content="Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen. Mapping auf CRA Anhang I (I.2.c, II.2, II.8, II.4), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:url" content="https://matrix.cyken.de/t/ctm-t009.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Gerät ohne Updates (CTM-T009)", "description": "Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t009.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Unpatched or end-of-support device, T0866, T0819, TID-210, TID-220"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Erstzugriff: Netz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Gerät ohne Updates", "item": "https://matrix.cyken.de/t/ctm-t009.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#matrix">Matrix</a> › <span>Erstzugriff: Netz</span></nav>
+  <article class="tech" data-id="CTM-T009">
+ <header class="thead">
+  <p class="tmeta"><span class="tid">CTM-T009</span><span>Erstzugriff: Netz</span></p>
+  <h1 class="tname" id="h-ctm-t009">Gerät ohne Updates</h1>
+  <p class="ten" lang="en">Unpatched or end-of-support device</p>
+  <ul class="tags"><li>Gateway &amp; Router</li><li>SPS &amp; Controller</li><li>HMI &amp; Panel</li><li class="acc">Zugang: Internet</li><li class="eff">Angreiferaufwand: niedrig</li></ul>
+ </header>
+ <p class="sum">Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.</p>
+ <section><h2>So läuft der Angriff</h2><p>Angreifer bauen gezielt Botnetze aus Geräten, deren Support ausgelaufen ist. Die Exploits sind öffentlich, ein Patch kommt nie. Industriegeräte laufen oft 15 Jahre und länger.</p></section>
+ <section><h2>Aus der Praxis</h2><ul class="ex"><li>KV-Botnetz (2024 zerschlagen): Laut US-Justizministerium bestand es überwiegend aus End-of-Life-Routern von Cisco und Netgear, die Volt Typhoon als Tarnnetz nutzte. <a href="https://www.justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical" rel="noopener">Quelle</a></li></ul></section>
+ <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-c.html">I.2.c</a> <span><b>Updatefähigkeit</b> – Schwachstellen lassen sich mit Sicherheitsupdates beheben – wo sinnvoll automatisch, mit einfacher Opt-out-Möglichkeit.</span></li><li><a class="chip" href="../anforderung/ii-2.html">II.2</a> <span><b>Schwachstellen unverzüglich beheben</b> – Schwachstellen werden ohne Verzögerung behoben, wo möglich mit Sicherheitsupdates getrennt von Funktionsupdates.</span></li><li><a class="chip" href="../anforderung/ii-8.html">II.8</a> <span><b>Updates unverzüglich und kostenlos</b> – Sicherheitsupdates stehen unverzüglich und grundsätzlich kostenlos bereit, mit Hinweisen für die Nutzer.</span></li><li><a class="chip" href="../anforderung/ii-4.html">II.4</a> <span><b>Behobene Schwachstellen offenlegen</b> – Nach einem Update veröffentlicht der Hersteller Informationen zu den behobenen Schwachstellen.</span></li></ul><p class="note">Art. 13 Abs. 8 CRA: Der Supportzeitraum beträgt mindestens fünf Jahre, außer die erwartete Nutzungsdauer ist kürzer.</p></section>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Supportzeitraum festlegen und am Produkt klar kommunizieren.</li><li>Update-Fähigkeit für die ganze Nutzungsdauer einplanen: Speicher, Schlüssel, Bootloader.</li><li>End-of-Support-Prozess mit rechtzeitiger Kundeninformation.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Prüfen, ob Update-Mechanismus und Schlüsselmaterial den ganzen Supportzeitraum tragen.</li><li>Review des Lifecycle- und End-of-Support-Prozesses.</li></ul>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Diesen Nachweis anfragen</a></p>
+ </section>
+ <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SUM-4</span> Auslieferung von Sicherheitsupdates</li><li><span class="code">SUM-5</span> Rechtzeitige Bereitstellung von Sicherheitspatches</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0866/" rel="noopener">T0866</a> Exploitation of Remote Services</li><li><a class="code" href="https://attack.mitre.org/techniques/T0819/" rel="noopener">T0819</a> Exploit Public-Facing Application</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-210.html" rel="noopener">TID-210</a> Device Vulnerabilities Unpatchable</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-220.html" rel="noopener">TID-220</a> Unpatchable Hardware Root of Trust</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/1104.html" rel="noopener">CWE-1104</a> Use of Unmaintained Third Party Components</li></ul></dd></dl></section>
+</article>
+  <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t009.html">Link kopieren</button> · <a href="../index.html#ctm-t009">In der Matrix zeigen</a></p>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t008.html">← CTM-T008 N-Day in Drittkomponente</a><a href="../t/ctm-t048.html">CTM-T048 Funkzugang ohne starke Kopplung →</a></nav>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

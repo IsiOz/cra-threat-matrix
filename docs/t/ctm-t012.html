@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kompromittierte Lieferkette (CTM-T012) – CRA Threat Matrix</title>
+
+<meta name="description" content="Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt. Mapping auf CRA Anhang I (I.2.f, II.1, II.7), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<link rel="canonical" href="https://matrix.cyken.de/t/ctm-t012.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="Kompromittierte Lieferkette (CTM-T012) – CRA Threat Matrix">
+<meta property="og:description" content="Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt. Mapping auf CRA Anhang I (I.2.f, II.1, II.7), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:url" content="https://matrix.cyken.de/t/ctm-t012.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Kompromittierte Lieferkette (CTM-T012)", "description": "Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t012.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Supply chain compromise, T0862, TID-301"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Erstzugriff: Physisch & Lieferkette", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Kompromittierte Lieferkette", "item": "https://matrix.cyken.de/t/ctm-t012.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#matrix">Matrix</a> › <span>Erstzugriff: Physisch &amp; Lieferkette</span></nav>
+  <article class="tech" data-id="CTM-T012">
+ <header class="thead">
+  <p class="tmeta"><span class="tid">CTM-T012</span><span>Erstzugriff: Physisch &amp; Lieferkette</span></p>
+  <h1 class="tname" id="h-ctm-t012">Kompromittierte Lieferkette</h1>
+  <p class="ten" lang="en">Supply chain compromise</p>
+  <ul class="tags"><li>SPS &amp; Controller</li><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li>Engineering-Software</li><li>Backend &amp; Cloud</li><li class="acc">Zugang: Lieferkette</li><li class="eff">Angreiferaufwand: hoch</li></ul>
+ </header>
+ <p class="sum">Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.</p>
+ <section><h2>So läuft der Angriff</h2><p>Statt das Gerät direkt anzugreifen, manipuliert der Angreifer eine Stelle davor: ein Paket, einen Build-Server oder die Download-Seite. Der Hersteller liefert den Schadcode dann selbst aus – signiert und vertrauenswürdig.</p></section>
+ <section><h2>Aus der Praxis</h2><ul class="ex"><li>Havex (2014): Auf den Webseiten von drei ICS-Herstellern lagen trojanisierte Software-Installer (CISA ICS-ALERT-14-176-02). <a href="https://www.cisa.gov/news-events/ics-alerts/ics-alert-14-176-02" rel="noopener">Quelle</a></li><li>XZ Utils (2024): Hintertür in einer weit verbreiteten Open-Source-Bibliothek (CVE-2024-3094). <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" rel="noopener">Quelle</a></li></ul></section>
+ <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-f.html">I.2.f</a> <span><b>Integrität</b> – Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</span></li><li><a class="chip" href="../anforderung/ii-1.html">II.1</a> <span><b>SBOM und Schwachstellen dokumentieren</b> – Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.</span></li><li><a class="chip" href="../anforderung/ii-7.html">II.7</a> <span><b>Sichere Update-Verteilung</b> – Mechanismen verteilen Updates sicher und zeitnah, bei Sicherheitsupdates wo anwendbar automatisch.</span></li></ul><p class="note">Art. 13 Abs. 5 CRA: Hersteller müssen beim Einbau von Komponenten Dritter mit gebührender Sorgfalt vorgehen.</p></section>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Abhängigkeiten festschreiben und prüfen (Signaturen, Hashes).</li><li>Build-Umgebung absichern; reproduzierbare Builds anstreben.</li><li>Signaturschlüssel im HSM, Freigabe nach dem Vier-Augen-Prinzip.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Review der Build- und Signatur-Pipeline.</li><li>SBOM-Vergleich zwischen Quellstand und Auslieferung.</li><li>Download- und Update-Kanäle auf Integrität prüfen.</li></ul>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Diesen Nachweis anfragen</a></p>
+ </section>
+ <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SM-9</span> Sicherheitsanforderungen an zugelieferte Komponenten</li><li><span class="code">SM-10</span> Von Dritten entwickelte Komponenten</li><li><span class="code">SUM-4</span> Auslieferung von Sicherheitsupdates</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0862/" rel="noopener">T0862</a> Supply Chain Compromise</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-301.html" rel="noopener">TID-301</a> Applications Binaries Modified</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/1357.html" rel="noopener">CWE-1357</a> Reliance on Insufficiently Trustworthy Component</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/494.html" rel="noopener">CWE-494</a> Download of Code Without Integrity Check</li></ul></dd></dl></section>
+</article>
+  <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t012.html">Link kopieren</button> · <a href="../index.html#ctm-t012">In der Matrix zeigen</a></p>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t011.html">← CTM-T011 Wechseldatenträger und Service-Laptop</a><a href="../t/ctm-t013.html">CTM-T013 Command Injection →</a></nav>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

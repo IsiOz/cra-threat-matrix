@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CRA I.2.b: Sicher ab Werk | CRA Threat Matrix</title>
+
+<meta name="description" content="Das Produkt startet mit einer sicheren Standardkonfiguration und lässt sich in den Ursprungszustand zurücksetzen. 7 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<link rel="canonical" href="https://matrix.cyken.de/anforderung/i-2-b.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="CRA I.2.b: Sicher ab Werk | CRA Threat Matrix">
+<meta property="og:description" content="Das Produkt startet mit einer sicheren Standardkonfiguration und lässt sich in den Ursprungszustand zurücksetzen. 7 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:url" content="https://matrix.cyken.de/anforderung/i-2-b.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. b: Sicher ab Werk", "description": "Das Produkt startet mit einer sicheren Standardkonfiguration und lässt sich in den Ursprungszustand zurücksetzen.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-b.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#cra">CRA-Anforderungen</a> › <span>I.2.b</span></nav>
+  <article class="req">
+   <p class="tmeta"><span class="chip">I.2.b</span><span>CRA Anhang I Teil I Nr. 2 Buchst. b</span></p>
+   <h1>Sicher ab Werk</h1>
+   <p class="sum">Das Produkt startet mit einer sicheren Standardkonfiguration und lässt sich in den Ursprungszustand zurücksetzen.</p>
+   <section><h2>Was ein Prüfer sehen will</h2><p>Prüfprotokoll des Werkszustands: offene Dienste, Standardkonten, aktive Protokolle – plus Test des Zurücksetzens.</p></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (7)</h2><ul class="tlist"><li><a href="../t/ctm-t001.html"><span class="tid">CTM-T001</span> Internet-Exponierung finden</a><span class="ttac">Aufklärung</span><p>Suchmaschinen wie Shodan und Censys listen Steuerungen, Gateways und HMIs, die direkt aus dem Internet erreichbar sind.</p></li><li><a href="../t/ctm-t004.html"><span class="tid">CTM-T004</span> Standard-Passwörter</a><span class="ttac">Erstzugriff: Netz</span><p>Das Gerät kommt mit einem bekannten Werkspasswort, das im Betrieb oft nie geändert wird.</p></li><li><a href="../t/ctm-t016.html"><span class="tid">CTM-T016</span> Skripte und Apps ohne Kontrolle</a><span class="ttac">Ausführung</span><p>Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.</p></li><li><a href="../t/ctm-t017.html"><span class="tid">CTM-T017</span> Versteckte Service-Funktionen</a><span class="ttac">Ausführung</span><p>Undokumentierte Herstellerbefehle, Service-Menüs oder Diagnosedienste umgehen die normale Zugriffskontrolle.</p></li><li><a href="../t/ctm-t029.html"><span class="tid">CTM-T029</span> Fest codierte Passwörter und Schlüssel</a><span class="ttac">Zugangsdaten &amp; Schlüssel</span><p>Passwörter oder kryptografische Schlüssel sind fest in der Firmware eingebaut – identisch auf allen Geräten einer Serie.</p></li><li><a href="../t/ctm-t047.html"><span class="tid">CTM-T047</span> Andere Netze stören</a><span class="ttac">Ausfall</span><p>Übernommene Geräte greifen Dritte an, etwa mit DDoS-Angriffen auf Internetdienste.</p></li><li><a href="../t/ctm-t048.html"><span class="tid">CTM-T048</span> Funkzugang ohne starke Kopplung</a><span class="ttac">Erstzugriff: Netz</span><p>Ein offener Inbetriebnahme-Hotspot, ein Standardschlüssel oder Bluetooth-Kopplung ohne Bestätigung: Wer in Funkreichweite ist, ist im Gerät.</p></li></ul></section>
+   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 7.7</span> Minimale Funktionalität</li><li><span class="code">CR 1.5</span> Verwaltung von Authentisierungsmerkmalen</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 4.3</span> Einsatz von Kryptografie</li><li><span class="code">NDR 1.13</span> Zugriff über nicht vertrauenswürdige Netze</li><li><span class="code">CR 5.1</span> Netzsegmentierung</li></ul></section>
+   <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
+  </article>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

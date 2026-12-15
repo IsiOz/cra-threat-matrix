@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Adversary-in-the-Middle (CTM-T038) – CRA Threat Matrix</title>
+
+<meta name="description" content="Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht. Mapping auf CRA Anhang I (I.2.e, I.2.f, I.2.d), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<link rel="canonical" href="https://matrix.cyken.de/t/ctm-t038.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="Adversary-in-the-Middle (CTM-T038) – CRA Threat Matrix">
+<meta property="og:description" content="Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht. Mapping auf CRA Anhang I (I.2.e, I.2.f, I.2.d), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:url" content="https://matrix.cyken.de/t/ctm-t038.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Adversary-in-the-Middle (CTM-T038)", "description": "Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t038.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Adversary-in-the-middle, T0830, TID-407, TID-411, TID-316"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Seitwärtsbewegung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Adversary-in-the-Middle", "item": "https://matrix.cyken.de/t/ctm-t038.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#matrix">Matrix</a> › <span>Seitwärtsbewegung</span></nav>
+  <article class="tech" data-id="CTM-T038">
+ <header class="thead">
+  <p class="tmeta"><span class="tid">CTM-T038</span><span>Seitwärtsbewegung</span></p>
+  <h1 class="tname" id="h-ctm-t038">Adversary-in-the-Middle</h1>
+  <p class="ten" lang="en">Adversary-in-the-middle</p>
+  <ul class="tags"><li>SPS &amp; Controller</li><li>HMI &amp; Panel</li><li>Engineering-Software</li><li>Gateway &amp; Router</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: mittel</li></ul>
+ </header>
+ <p class="sum">Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.</p>
+ <section><h2>So läuft der Angriff</h2><p>ARP-Spoofing oder ein übernommener Switch reichen aus. Ohne gegenseitige Authentisierung und Integritätsschutz merkt keiner der Partner, dass Befehle unterwegs verändert werden.</p></section>
+ <section><h2>Aus der Praxis</h2><ul class="ex"><li>Rogue7 (2019): Forscher gaben sich gegenüber S7-Steuerungen als TIA Portal aus und konnten Logik laden sowie Start und Stopp auslösen (Black Hat USA). <a href="https://cert-portal.siemens.com/news/2019/08/13/blackhat-talk-rogue-7/" rel="noopener">Quelle</a></li></ul></section>
+ <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-e.html">I.2.e</a> <span><b>Vertraulichkeit</b> – Gespeicherte, übertragene und verarbeitete Daten sind nach dem Stand der Technik geschützt, etwa durch Verschlüsselung.</span></li><li><a class="chip" href="../anforderung/i-2-f.html">I.2.f</a> <span><b>Integrität</b> – Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</span></li><li><a class="chip" href="../anforderung/i-2-d.html">I.2.d</a> <span><b>Schutz vor unbefugtem Zugriff</b> – Authentisierung, Identitäts- und Zugriffsverwaltung schützen das Produkt; mögliche unbefugte Zugriffe werden gemeldet.</span></li></ul></section>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Gegenseitige Authentisierung mit Zertifikaten.</li><li>Integritäts- und Replay-Schutz für Steuerbefehle.</li><li>Zertifikatsverwaltung für Betreiber praktikabel machen.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>AitM-Test mit ARP-Spoofing und Proxy.</li><li>Prüfen, ob manipulierte oder wiederholte Pakete abgewiesen werden.</li></ul>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Diesen Nachweis anfragen</a></p>
+ </section>
+ <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 3.1</span> Kommunikationsintegrität</li><li><span class="code">CR 1.2</span> Identifizierung und Authentisierung von Software-Prozessen und Geräten</li><li><span class="code">CR 3.8</span> Sitzungsintegrität</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0830/" rel="noopener">T0830</a> Adversary-in-the-Middle</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-407.html" rel="noopener">TID-407</a> Missing Message Replay Protection</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-411.html" rel="noopener">TID-411</a> Weak/Insecure Cryptographic Protocol</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-316.html" rel="noopener">TID-316</a> Incorrect Certificate Verification Allows Authentication Bypass</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/300.html" rel="noopener">CWE-300</a> Channel Accessible by Non-Endpoint</li></ul></dd></dl></section>
+</article>
+  <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t038.html">Link kopieren</button> · <a href="../index.html#ctm-t038">In der Matrix zeigen</a></p>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t037.html">← CTM-T037 Angriff auf die Engineering-Workstation</a><a href="../t/ctm-t039.html">CTM-T039 Programm und Know-how auslesen →</a></nav>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

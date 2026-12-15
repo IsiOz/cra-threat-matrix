@@ -1,0 +1,4 @@
+Contact: mailto:info@cyken.de
+Expires: 2027-11-30T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://matrix.cyken.de/.well-known/security.txt

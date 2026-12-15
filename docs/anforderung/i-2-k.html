@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CRA I.2.k: Auswirkungen begrenzen | CRA Threat Matrix</title>
+
+<meta name="description" content="Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls. 7 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<link rel="canonical" href="https://matrix.cyken.de/anforderung/i-2-k.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="CRA I.2.k: Auswirkungen begrenzen | CRA Threat Matrix">
+<meta property="og:description" content="Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls. 7 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:url" content="https://matrix.cyken.de/anforderung/i-2-k.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. k: Auswirkungen begrenzen", "description": "Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-k.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#nutzen">Nutzung</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#cra">CRA-Anforderungen</a> › <span>I.2.k</span></nav>
+  <article class="req">
+   <p class="tmeta"><span class="chip">I.2.k</span><span>CRA Anhang I Teil I Nr. 2 Buchst. k</span></p>
+   <h1>Auswirkungen begrenzen</h1>
+   <p class="sum">Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.</p>
+   <section><h2>Was ein Prüfer sehen will</h2><p>Härtungsnachweis der Binaries (Stack-Schutz, NX, ASLR), Rechtetrennung der Dienste und Sandbox-Konzept.</p></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (7)</h2><ul class="tlist"><li><a href="../t/ctm-t013.html"><span class="tid">CTM-T013</span> Command Injection</a><span class="ttac">Ausführung</span><p>Eine Eingabe, etwa ein Hostname im Diagnose-Ping, landet ungeprüft in einem Shell-Befehl.</p></li><li><a href="../t/ctm-t014.html"><span class="tid">CTM-T014</span> Speicherfehler mit Codeausführung</a><span class="ttac">Ausführung</span><p>Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.</p></li><li><a href="../t/ctm-t016.html"><span class="tid">CTM-T016</span> Skripte und Apps ohne Kontrolle</a><span class="ttac">Ausführung</span><p>Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.</p></li><li><a href="../t/ctm-t019.html"><span class="tid">CTM-T019</span> Secure Boot umgehen</a><span class="ttac">Persistenz</span><p>Der Bootvorgang prüft nicht lückenlos, was er lädt – oder lässt sich unterbrechen und verändern.</p></li><li><a href="../t/ctm-t022.html"><span class="tid">CTM-T022</span> Kernel- und Firmware-Exploit</a><span class="ttac">Rechteausweitung</span><p>Eine bekannte oder neue Lücke im Kernel macht aus einem eingeschränkten Prozess den Herrn über das Gerät.</p></li><li><a href="../t/ctm-t023.html"><span class="tid">CTM-T023</span> Alles läuft als root</a><span class="ttac">Rechteausweitung</span><p>Webserver, Protokolldienste und Apps laufen mit vollen Rechten. Jeder Fehler wird zur Vollübernahme.</p></li><li><a href="../t/ctm-t035.html"><span class="tid">CTM-T035</span> Gateway als Brücke</a><span class="ttac">Seitwärtsbewegung</span><p>Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.</p></li></ul></section>
+   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 3.5</span> Eingabevalidierung</li><li><span class="code">EDR 2.4</span> Mobiler Code</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.14</span> Integrität des Boot-Prozesses</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li></ul></section>
+   <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
+  </article>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in footgrid">
+  <p><b>CRA Threat Matrix</b> v0.2 · Stand 14.12.2026 · herausgegeben von <a href="https://www.cyken.de">CYKEN GmbH</a>, Düsseldorf</p>
+  <p>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT · <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a></p>
+  <p class="legal"><a href="https://www.cyken.de/impressum.html">Impressum</a> · <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  <p class="tm">ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Diese Seite ist ein unabhängiges Projekt und nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
