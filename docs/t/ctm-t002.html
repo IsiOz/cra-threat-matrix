@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=4b2f401c7e">
+<link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Firmware analysieren (CTM-T002)", "description": "Angreifer laden die Firmware von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t002.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Firmware acquisition and analysis, TID-115, TID-212"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Aufklärung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Firmware analysieren", "item": "https://matrix.cyken.de/t/ctm-t002.html"}]}]}</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
    <a href="../index.html#cra">CRA-Anforderungen</a>
    <a href="../index.html#methode">Methode</a>
   </nav>
-  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
  </div>
 </header>
 <main id="main" class="band page">
@@ -56,7 +56,7 @@
  <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/ii-1.html">II.1</a> <span><b>SBOM und Schwachstellen dokumentieren</b> – Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.</span></li><li><a class="chip" href="../anforderung/i-2-e.html">I.2.e</a> <span><b>Vertraulichkeit</b> – Gespeicherte, übertragene und verarbeitete Daten sind nach dem Stand der Technik geschützt, etwa durch Verschlüsselung.</span></li><li><a class="chip" href="../anforderung/i-2-a.html">I.2.a</a> <span><b>Keine bekannten ausnutzbaren Schwachstellen</b> – Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.</span></li><li><a class="chip" href="../anforderung/ii-5.html">II.5</a> <span><b>CVD-Richtlinie</b> – Eine Richtlinie zur koordinierten Offenlegung von Schwachstellen ist festgelegt und wird umgesetzt.</span></li><li><a class="chip" href="../anforderung/ii-6.html">II.6</a> <span><b>Meldewege für Schwachstellen</b> – Hinweise auf Schwachstellen – auch in Drittkomponenten – erreichen den Hersteller über eine Kontaktadresse.</span></li></ul></section>
  <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Keine Geheimnisse im Firmware-Image: Schlüssel pro Gerät, abgelegt im Secure Element.</li><li>SBOM pflegen und laufend gegen CVE-Feeds abgleichen.</li><li>Firmware-Images zusätzlich verschlüsseln – als Ergänzung, nie als einziger Schutz.</li></ul></section>
  <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Die eigene Firmware wie ein Angreifer analysieren: entpacken, nach Secrets suchen, Binär-SCA.</li><li>SBOM gegen CVE-Datenbanken abgleichen.</li><li>Prüfen, ob Debug-Builds oder Testschlüssel ausgeliefert werden.</li></ul>
-  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Diesen Nachweis anfragen</a></p>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
  </section>
  <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 4.1</span> Vertraulichkeit von Informationen</li><li><span class="code">CR 7.8</span> Komponenteninventar</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SVV-3</span> Schwachstellentests (u. a. Fuzzing)</li><li><span class="code">SM-9</span> Sicherheitsanforderungen an zugelieferte Komponenten</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-115.html" rel="noopener">TID-115</a> Firmware/Data Extraction via Hardware Interface</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-212.html" rel="noopener">TID-212</a> FW/SW Update Integrity Shared Secrets Extraction</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/200.html" rel="noopener">CWE-200</a> Exposure of Sensitive Information to an Unauthorized Actor</li></ul></dd></dl></section>
 </article>
@@ -71,7 +71,7 @@
    <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
   </div>
   <div class="ctaact">
-   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
    <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
   </div>
  </div>
@@ -86,6 +86,7 @@
    <p>Version 0.2 · Stand 14.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
+   <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
    <a href="https://www.cyken.de/impressum.html">Impressum</a>
    <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
    <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>

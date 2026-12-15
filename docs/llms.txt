@@ -5,6 +5,8 @@
 ## Produkt-Check
 - [Startseite mit Produkt-Check](https://matrix.cyken.de/#profil): Produktart und Merkmale wählen; die Seite bewertet jede Technik mit Wahrscheinlichkeit × Auswirkung (je 1–3) und erzeugt Bericht (https://matrix.cyken.de/profil.html) und Risikoregister. Alles läuft im Browser.
 
+- [CRA-Risikobewertung: Vorlage](https://matrix.cyken.de/cra-risikobewertung.html): was Art. 13 CRA verlangt, Aufbau des Registers, FAQ.
+
 ## Daten
 - [Alle Daten als JSON](https://matrix.cyken.de/data/matrix.json)
 - [Risiko-Register als CSV](https://matrix.cyken.de/export/cra-threat-matrix.csv)

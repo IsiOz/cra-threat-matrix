@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=4b2f401c7e">
+<link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Schwachstelle im Web-Interface (CTM-T006)", "description": "Eingebaute Web-Oberflächen für Konfiguration und Diagnose sind oft das schwächste Glied – mit klassischen Web-Fehlern.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t006.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Web interface vulnerability, T0819, T0866, TID-319, TID-320, TID-321, TID-322, TID-323, TID-324"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Erstzugriff: Netz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Schwachstelle im Web-Interface", "item": "https://matrix.cyken.de/t/ctm-t006.html"}]}]}</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
    <a href="../index.html#cra">CRA-Anforderungen</a>
    <a href="../index.html#methode">Methode</a>
   </nav>
-  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
  </div>
 </header>
 <main id="main" class="band page">
@@ -56,7 +56,7 @@
  <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-a.html">I.2.a</a> <span><b>Keine bekannten ausnutzbaren Schwachstellen</b> – Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.</span></li><li><a class="chip" href="../anforderung/i-2-j.html">I.2.j</a> <span><b>Angriffsfläche begrenzen</b> – Das Produkt hat eine begrenzte Angriffsfläche, inklusive externer Schnittstellen.</span></li><li><a class="chip" href="../anforderung/ii-3.html">II.3</a> <span><b>Regelmäßig testen</b> – Der Hersteller testet und überprüft die Sicherheit des Produkts wirksam und regelmäßig.</span></li></ul></section>
  <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Web-Oberfläche nur im Wartungsnetz anbieten oder abschaltbar machen.</li><li>Etablierte Frameworks, CSRF-Schutz und strikte Eingabeprüfung nutzen.</li><li>Webserver ohne root-Rechte betreiben.</li></ul></section>
  <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Web-Pentest nach OWASP WSTG gegen alle Endpunkte, auch undokumentierte.</li><li>Authentisierung und Session-Handling prüfen.</li><li>Parameter fuzzen.</li></ul>
-  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat" rel="noopener">Diesen Nachweis anfragen</a></p>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
  </section>
  <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 3.5</span> Eingabevalidierung</li><li><span class="code">CR 3.8</span> Sitzungsintegrität</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SVV-3</span> Schwachstellentests (u. a. Fuzzing)</li><li><span class="code">SVV-4</span> Penetrationstests</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0819/" rel="noopener">T0819</a> Exploit Public-Facing Application</li><li><a class="code" href="https://attack.mitre.org/techniques/T0866/" rel="noopener">T0866</a> Exploitation of Remote Services</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-319.html" rel="noopener">TID-319</a> Cross Site Scripting (XSS)</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-320.html" rel="noopener">TID-320</a> SQL Injection</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-321.html" rel="noopener">TID-321</a> HTTP Application Session Hijacking</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-322.html" rel="noopener">TID-322</a> Cross Site Request Forgery (CSRF)</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-323.html" rel="noopener">TID-323</a> Path Traversal</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-324.html" rel="noopener">TID-324</a> HTTP Direct Object Reference</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/79.html" rel="noopener">CWE-79</a> Cross-site Scripting</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/352.html" rel="noopener">CWE-352</a> Cross-Site Request Forgery</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/22.html" rel="noopener">CWE-22</a> Path Traversal</li></ul></dd></dl></section>
 </article>
@@ -71,7 +71,7 @@
    <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
   </div>
   <div class="ctaact">
-   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat" rel="noopener">Erstgespräch buchen</a>
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
    <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
   </div>
  </div>
@@ -86,6 +86,7 @@
    <p>Version 0.2 · Stand 14.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
+   <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
    <a href="https://www.cyken.de/impressum.html">Impressum</a>
    <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
    <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>

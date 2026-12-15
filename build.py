@@ -142,6 +142,7 @@ def foot(rel, with_js=True):
    <p>Version {e(M['version'])} · Stand {UPDATED_DE}<br>Daten: <a href="{e(M['license_data_url'])}" rel="license">{e(M['license_data'])}</a> · Code: {e(M['license_code'])}<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
+   <a href="{rel}cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
    <a href="{e(M['impressum_url'])}">Impressum</a>
    <a href="{e(M['privacy_url'])}">Datenschutz</a>
    <a href="{e(M['repo_url'])}" rel="noopener">Quellcode auf GitHub</a>
@@ -532,7 +533,7 @@ def build_index():
    <h1 id="h1">Welche Angriffe treffen Ihr Produkt?</h1>
    <p class="h1sub">Der kostenlose Produkt-Check für den Cyber Resilience Act. Produktart wählen – und in einer Minute sehen, welche von {n} realen Angriffstechniken Ihr Produkt treffen. Mit Priorität, CRA-Bezug und dem Test, der den Schutz beweist.</p>
    <div class="ctarow"><a class="btn btn-cta btn-lg" href="#profil">Produkt-Check starten</a><a class="btn btn-lg" href="#matrix">Matrix ansehen</a></div>
-   <p class="ctanote">Ohne Anmeldung. Ihre Angaben verlassen den Browser nicht.</p>
+   <p class="ctanote">Ohne Anmeldung. Ihre Angaben verlassen den Browser nicht. Leere Vorlage gesucht? <a href="cra-risikobewertung.html">CRA-Risikobewertung</a></p>
    <ul class="trust"><li>Gemappt auf:</li><li>CRA Anhang I</li><li>IEC 62443-4-2</li><li>MITRE ATT&amp;CK® for ICS</li><li>MITRE EMB3D™</li></ul>
   </div>
   <figure class="heroart">
@@ -635,8 +636,8 @@ def build_index():
 <script type="application/json" id="chains-data">{chains_json}</script>
 <script type="application/json" id="profile-data">{profile_json()}</script>
 """
-    write("index.html", head("CRA Threat Matrix | CYKEN", desc, "index.html", rel, jsonld, search,
-                             og_title="CRA Threat Matrix – Angriffe auf Industrieprodukte, gemappt auf den CRA") + body + foot(rel))
+    write("index.html", head("CRA-Produkt-Check: Welche Angriffe treffen Ihr Produkt? | CYKEN", desc, "index.html", rel, jsonld, search,
+                             og_title="Kostenloser CRA-Produkt-Check: Welche Angriffe treffen Ihr Produkt?") + body + foot(rel))
 
 
 def build_profile_page():
@@ -667,6 +668,107 @@ def build_profile_page():
     write("profil.html", head(title, desc, "profil.html", rel) + body + foot(rel))
 
 
+def build_landing():
+    rel = ""
+    n = len(TECH)
+    path = "cra-risikobewertung.html"
+    title = "CRA-Risikobewertung: kostenlose Vorlage nach Art. 13 | CYKEN"
+    desc = (f"Kostenlose Vorlage für die Risikobewertung nach Art. 13 Cyber Resilience Act: {n} Angriffstechniken, "
+            "vorausgefüllt für Ihr Produkt, mit CRA Anhang I, IEC 62443-4-2 und Prüfmethoden. Als Bericht (PDF) und Register (CSV).")
+    faq = [
+        ("Was ist die Risikobewertung nach dem Cyber Resilience Act?",
+         "Hersteller müssen für jedes Produkt mit digitalen Elementen die Cybersicherheitsrisiken bewerten (Art. 13 Abs. 2 CRA). "
+         "Die Bewertung gehört in die technische Dokumentation. Sie berücksichtigt die bestimmungsgemäße und die vernünftigerweise "
+         "vorhersehbare Verwendung und zeigt, ob und wie die Anforderungen aus Anhang I Teil I zutreffen (Art. 13 Abs. 3 CRA)."),
+        ("Ab wann gilt die Pflicht?",
+         "Die Hauptpflichten des CRA gelten ab 11.12.2027. Die Meldepflicht für aktiv ausgenutzte Schwachstellen und schwere Vorfälle gilt "
+         "bereits seit 11.09.2026 (Art. 14)."),
+        ("Was enthält die Vorlage?",
+         f"Ein Register mit {n} Angriffstechniken auf industrielle Produkte. Je Technik: Taktik, Zugang, Angreiferaufwand, "
+         "betroffene CRA-Anforderungen, Controls aus IEC 62443-4-2, Gegenmaßnahmen und der Test, der den Schutz belegt. "
+         "Der Produkt-Check füllt Relevanz, Wahrscheinlichkeit und Auswirkung als Vorschlag für Ihr Produkt aus."),
+        ("Ersetzt die Vorlage meine Risikobewertung?",
+         "Nein. Sie liefert einen begründeten Entwurf. Sie prüfen jede Zeile, bestätigen oder ändern die Bewertung und ergänzen "
+         "Maßnahmen und Nachweise. Die Verantwortung für die Bewertung bleibt beim Hersteller."),
+        ("Werden meine Angaben gespeichert?",
+         "Nein. Der Produkt-Check läuft vollständig im Browser. Es gibt keine Anmeldung, keine Cookies und kein Tracking."),
+    ]
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": title, "url": SITE + path, "inLanguage": "de", "dateModified": UPDATED, "publisher": org(),
+         "description": desc},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        {"@type": "HowTo", "name": "CRA-Risikobewertung mit dem Produkt-Check erstellen", "totalTime": "PT5M", "step": [
+            {"@type": "HowToStep", "name": "Produkt beschreiben", "text": "Produktart wählen und die Annahmen zu Erreichbarkeit, Schnittstellen und Funktionen anpassen."},
+            {"@type": "HowToStep", "name": "Vorschläge prüfen", "text": "Das Register zeigt je Technik Relevanz, Wahrscheinlichkeit, Auswirkung und Begründung."},
+            {"@type": "HowToStep", "name": "Dokumentieren", "text": "Bericht und Register in die technische Dokumentation übernehmen und Nachweise ergänzen."}]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "CRA-Risikobewertung", "item": SITE + path}]}]}
+    cols = [("Relevanz", "ja oder nein – mit Begründung, warum eine Technik Ihr Produkt trifft"),
+            ("Wahrscheinlichkeit", "1 bis 3, aus Erreichbarkeit und Angreiferaufwand"),
+            ("Auswirkung", "1 bis 3, aus der Technik und ob Ihr Produkt einen Prozess steuert"),
+            ("CRA Anhang I", "die Anforderungen, die gegen die Technik schützen"),
+            ("IEC 62443-4-2", "die Controls, mit denen Sie die Anforderung umsetzen"),
+            ("Nachweis", "der Test, der die Wirksamkeit belegt – für Prüfer und Marktaufsicht"),
+            ("Ihre Spalten", "bestätigt, Begründung, Maßnahme, Nachweis-Dokument, verantwortlich, Status")]
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+    body = f"""<main id="main">
+<section class="band hero" aria-labelledby="h1">
+ <div class="in narrowl">
+  <p class="kick">CRA-Risikobewertung</p>
+  <h1 id="h1">Die Vorlage für Ihre Risikobewertung nach dem Cyber Resilience Act.</h1>
+  <p class="h1sub">Art. 13 CRA verlangt für jedes Produkt eine Bewertung der Cybersicherheitsrisiken. Statt mit einer leeren Tabelle beginnen Sie mit {n} realen Angriffstechniken – vorausgefüllt für Ihr Produkt, mit Begründung, CRA-Bezug und Nachweis.</p>
+  <div class="ctarow"><a class="btn btn-cta btn-lg" href="index.html#profil">Vorlage für mein Produkt erstellen</a><a class="btn btn-lg" href="export/cra-threat-matrix.csv" download>Leere Vorlage (CSV)</a></div>
+  <p class="ctanote">Kostenlos, ohne Anmeldung. Ihre Angaben verlassen den Browser nicht.</p>
+ </div>
+</section>
+
+<section class="band alt" aria-labelledby="s1">
+ <div class="in">
+  <div class="sechead"><p class="kick">01 · Pflicht</p><h2 id="s1">Was der CRA verlangt.</h2>
+   <p class="lead2">Hersteller bewerten die Cybersicherheitsrisiken jedes Produkts mit digitalen Elementen und legen das Ergebnis in die technische Dokumentation (Art. 13 Abs. 2). Die Bewertung berücksichtigt auch die vernünftigerweise vorhersehbare Verwendung und zeigt, welche Anforderungen aus Anhang I Teil I zutreffen (Art. 13 Abs. 3).</p></div>
+  <ul class="dates">
+   <li><span class="num">11.09.2026</span><span class="lbl">Meldepflicht für aktiv ausgenutzte Schwachstellen und schwere Vorfälle (Art. 14)</span></li>
+   <li><span class="num">24 h</span><span class="lbl">Frist für die Frühwarnung an CSIRT und ENISA</span></li>
+   <li><span class="num">11.12.2027</span><span class="lbl">Die Hauptpflichten gelten. Ohne Konformität kein CE-Zeichen.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="s2">
+ <div class="in">
+  <div class="sechead"><p class="kick">02 · Vorgehen</p><h2 id="s2">In drei Schritten zum Entwurf.</h2></div>
+  <ol class="process">
+   <li class="step"><span class="sn" aria-hidden="true">01</span><h3>Produkt beschreiben</h3><p>Produktart wählen, Annahmen zu Erreichbarkeit, Schnittstellen und Funktionen anpassen.</p></li>
+   <li class="step"><span class="sn" aria-hidden="true">02</span><h3>Vorschläge prüfen</h3><p>Je Technik: Relevanz, Wahrscheinlichkeit, Auswirkung und Begründung bestätigen oder ändern.</p></li>
+   <li class="step"><span class="sn" aria-hidden="true">03</span><h3>Dokumentieren</h3><p>Bericht und Register in die technische Dokumentation übernehmen, Nachweise ergänzen.</p></li>
+  </ol>
+  <p><a class="btn btn-cta btn-lg" href="index.html#profil">Produkt-Check starten</a></p>
+ </div>
+</section>
+
+<section class="band alt" aria-labelledby="s3">
+ <div class="in">
+  <div class="sechead"><p class="kick">03 · Inhalt</p><h2 id="s3">Was im Register steht.</h2>
+   <p class="lead2">Eine Zeile je Angriffstechnik, {n} Zeilen insgesamt – auch die Techniken, die nicht zutreffen, mit Begründung. Genau diese Begründung fragen Prüfer nach.</p></div>
+  <dl class="cols">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in cols)}</dl>
+  <p class="note">Excel öffnet die Datei direkt (Semikolon, UTF-8). Den Bericht als PDF erzeugt der Produkt-Check auf Knopfdruck.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="s4">
+ <div class="in narrowl">
+  <div class="sechead"><p class="kick">04 · Fragen</p><h2 id="s4">Häufige Fragen.</h2></div>
+  <div class="faq">{faq_html}</div>
+  <p class="note">Keine Rechtsberatung. Verbindlich ist der {ext(M['cra_url'], 'Text der Verordnung (EU) 2024/2847')}.</p>
+ </div>
+</section>
+{cta_band()}
+</main>
+"""
+    write(path, head(title, desc, path, rel, jsonld=jsonld) + body + foot(rel))
+
+
 def build_404():
     body = """<main id="main" class="band page"><div class="in narrow">
 <h1>Seite nicht gefunden</h1>
@@ -695,7 +797,7 @@ def build_csv():
 
 
 def build_meta_files():
-    urls = ["", "profil.html", *[tech_path(t) for t in TECH], *[req_path(c["id"]) for c in D["cra"]]]
+    urls = ["", "cra-risikobewertung.html", "profil.html", *[tech_path(t) for t in TECH], *[req_path(c["id"]) for c in D["cra"]]]
     sm = "".join(f"<url><loc>{e(SITE + u)}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
@@ -710,6 +812,7 @@ def build_meta_files():
              f"IEC 62443-4-2, MITRE ATT&CK for ICS und MITRE EMB3D. Stand: {UPDATED}.", "",
              "## Produkt-Check",
              f"- [Startseite mit Produkt-Check]({SITE}#profil): Produktart und Merkmale wählen; die Seite bewertet jede Technik mit Wahrscheinlichkeit × Auswirkung (je 1–3) und erzeugt Bericht ({SITE}profil.html) und Risikoregister. Alles läuft im Browser.", "",
+             f"- [CRA-Risikobewertung: Vorlage]({SITE}cra-risikobewertung.html): was Art. 13 CRA verlangt, Aufbau des Registers, FAQ.", "",
              "## Daten", f"- [Alle Daten als JSON]({SITE}data/matrix.json)", f"- [Risiko-Register als CSV]({SITE}export/cra-threat-matrix.csv)", "",
              "## Techniken"]
     for ta in D["tactics"]:
@@ -731,6 +834,7 @@ def main():
     shutil.copy2(ROOT / "data" / "matrix.json", OUT / "data" / "matrix.json")
     build_index()
     build_profile_page()
+    build_landing()
     build_tech_pages()
     build_req_pages()
     build_404()
