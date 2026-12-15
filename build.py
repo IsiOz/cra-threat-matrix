@@ -97,13 +97,12 @@ def head(title, desc, path, rel, jsonld=None, search=None, og_title=None, noinde
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
  <div class="in">
-  <a class="brand" href="{rel}index.html" aria-label="CRA Threat Matrix – Startseite"><span class="mark">CYKEN</span><span class="prod">CRA Threat Matrix</span></a>
+  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="{rel}index.html">CRA Threat Matrix</a></div>
   <nav class="nav" aria-label="Hauptnavigation">
    <a href="{rel}index.html#profil">Produkt-Check</a>
    <a href="{rel}index.html#matrix">Matrix</a>
    <a href="{rel}index.html#ketten">Angriffsketten</a>
    <a href="{rel}index.html#cra">CRA-Anforderungen</a>
-   <a href="{rel}index.html#nutzen">Nutzung</a>
    <a href="{rel}index.html#methode">Methode</a>
   </nav>
   <a class="btn btn-cta" href="{e(M['booking_url'])}" rel="noopener">Erstgespräch buchen</a>
@@ -131,6 +130,7 @@ def foot(rel, with_js=True):
     js = (f'<script src="{rel}assets/profile.js" defer></script>\n<script src="{rel}assets/app.js" defer></script>') if with_js else ""
     return f"""<footer class="foot">
  <div class="in footgrid">
+  <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
   <p><b>CRA Threat Matrix</b> v{e(M['version'])} · Stand {UPDATED_DE} · herausgegeben von <a href="{e(M['publisher_url'])}">{e(M['publisher'])}</a>, Düsseldorf</p>
   <p>Daten: <a href="{e(M['license_data_url'])}" rel="license">{e(M['license_data'])}</a> · Code: {e(M['license_code'])} · <a href="{e(M['repo_url'])}" rel="noopener">Quellcode auf GitHub</a></p>
   <p class="legal"><a href="{e(M['impressum_url'])}">Impressum</a> · <a href="{e(M['privacy_url'])}">Datenschutz</a> · Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
@@ -214,6 +214,55 @@ def profile_json():
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def evaluate_py(sel):
+    def match(expr):
+        if not expr.strip():
+            return True
+        for alt in expr.split(";"):
+            if all(any(c.strip() in sel for c in g.split("|")) for g in alt.split("&")):
+                return True
+        return False
+    reach = next((c for c in ("ot", "it", "inet") if c in sel), "it")
+    out = {}
+    for t in TECH:
+        r = t["rule"]
+        ok = match(r["when"]) and not (r["not"] and any(c in sel for c in r["not"].split("|")))
+        if not ok:
+            out[t["id"]] = None
+            continue
+        ex = P["exposure"][t["access"]]
+        e_ = ex if isinstance(ex, int) else (ex[reach] if t["access"] == "Netzwerk" else (ex["pub"] if "pub" in sel else ex[""]))
+        if r["adj"]:
+            e_ = min(e_, 2)
+        w = max(1, min(3, e_ + P["effort"][t["effort"]]))
+        if r["pre"]:
+            w = max(1, w - 1)
+        if r["inv"]:
+            w = 1 if r["inv"] in sel else 3
+        w = max(w, r["wmin"])
+        a = r["imp"]
+        if r["proc"] and "ctrl" not in sel:
+            a = max(1, a - 1)
+        out[t["id"]] = next(lv["id"] for lv in P["levels"] if w * a >= lv["min"])
+    return out
+
+
+def hero_art():
+    lv = evaluate_py({"sps", *P["presets"]["sps"]})
+    W, H, G = 30, 18, 6
+    rects = []
+    for ci, ta in enumerate(D["tactics"]):
+        ts = [t for t in TECH if t["tactic"] == ta["id"]]
+        rects.append(f'<rect class="tk" x="{ci * (W + G)}" y="0" width="{W}" height="3"/>')
+        for ri, t in enumerate(ts):
+            cls = f'lv-{lv[t["id"]]}' if lv[t["id"]] else "na"
+            rects.append(f'<rect class="{cls}" x="{ci * (W + G)}" y="{12 + ri * (H + G)}" width="{W}" height="{H}" rx="4"/>')
+    vw = 12 * (W + G) - G
+    vh = 12 + max(sum(1 for t in TECH if t["tactic"] == ta["id"]) for ta in D["tactics"]) * (H + G) - G
+    return (f'<svg class="fpart" viewBox="0 0 {vw} {vh}" role="img" aria-label="Beispiel: Bedrohungsbild einer Steuerung, '
+            f'jedes Feld ist eine Angriffstechnik, gefärbt nach Risiko">{"".join(rects)}</svg>')
+
+
 def opt_input(code, name, kind):
     o = P["opts"][code]
     return (f'<label class="opt"><input type="{kind}" name="{name}" value="{code}">'
@@ -229,11 +278,14 @@ def profile_section():
     n = len(TECH)
     return f"""<section id="profil" class="band alt pband" aria-labelledby="p-h">
  <div class="in">
-  <div class="phead">
-   <h2 id="p-h">Produkt-Check</h2>
-   <p>Was bauen Sie? Ein Klick, und die Matrix zeigt, welche Angriffe Ihr Produkt treffen – priorisiert, mit CRA-Bezug und Nachweis. Ihre Angaben verlassen den Browser nicht.</p>
-  </div>
-  <fieldset class="pq ptype"><legend class="sr">Produktart</legend>{types}</fieldset>
+  <h2 id="p-h">So funktioniert der Produkt-Check</h2>
+  <ol class="process">
+   <li class="step"><span class="sn" aria-hidden="true">01</span><h3>Produkt wählen</h3><p>Produktart anklicken. Die Annahmen passen Sie bei Bedarf an.</p></li>
+   <li class="step"><span class="sn" aria-hidden="true">02</span><h3>Risiken sehen</h3><p>Die Matrix zeigt, welche der {n} Angriffe Ihr Produkt treffen – priorisiert.</p></li>
+   <li class="step"><span class="sn" aria-hidden="true">03</span><h3>Ergebnis mitnehmen</h3><p>Bericht als PDF und Risikoregister als CSV – Ihr Entwurf für Art. 13 CRA.</p></li>
+  </ol>
+  <p class="pstart" id="p-start">Womit fangen wir an?</p>
+  <fieldset class="pq ptype" aria-describedby="p-start"><legend class="sr">Produktart</legend>{types}</fieldset>
   <p class="passume" id="p-assume" hidden></p>
   <details class="pmore" id="pmore">
    <summary>Profil verfeinern: Erreichbarkeit, Schnittstellen, Funktionen, Technik</summary>
@@ -248,7 +300,7 @@ def profile_section():
   </details>
   <div class="pres" id="pres">
    <div class="pempty" id="p-empty">
-    <p><b>Wählen Sie Ihre Produktart.</b> Die Vorauswahl passt zu typischen Produkten. Jede Angabe lässt sich ändern.</p>
+    <p><b>Hier erscheint Ihr Ergebnis:</b> Zahl der Treffer, die wichtigsten Risiken, Bericht und Risikoregister.</p>
     <div class="pdist ghost" aria-hidden="true"><span class="seg lv-k"></span><span class="seg lv-h"></span><span class="seg lv-m"></span><span class="seg lv-n"></span></div>
    </div>
    <div class="pout" id="p-out" hidden>
@@ -460,19 +512,29 @@ def build_index():
             f"gemappt auf CRA Anhang I, IEC 62443-4-2 und MITRE ATT&CK for ICS. Mit Bericht, Risikoregister und Prüfmethoden. Offen und kostenlos.")
 
     body = f"""<main id="main">
-<section class="band intro" aria-labelledby="h1">
- <div class="in introgrid">
-  <div>
-   <h1 id="h1">CRA Threat Matrix</h1>
-   <p class="lede">{n} Angriffstechniken auf SPS, Gateways, HMIs, Feldgeräte und Engineering-Software. Der Produkt-Check zeigt in einer Minute, welche davon Ihr Produkt treffen – mit Praxisfall, Anforderung aus CRA Anhang I, Control aus IEC 62443-4-2 und dem Test, der den Schutz beweist.</p>
-   <p class="introact"><a class="btn btn-cta btn-lg" href="#profil">Produkt-Check starten</a> <a class="lnk" href="#matrix">Zur Matrix</a></p>
-   <p class="meta">Offen und kostenlos ({e(M['license_data'])}) · Stand {UPDATED_DE} · v{e(M['version'])} · <a href="{e(M['repo_url'])}" rel="noopener">GitHub</a></p>
+<section class="band hero" aria-labelledby="h1">
+ <div class="in herogrid">
+  <div class="herocopy">
+   <p class="kick">CRA Threat Matrix</p>
+   <h1 id="h1">Welche Angriffe treffen Ihr Produkt?</h1>
+   <p class="h1sub">Der kostenlose Produkt-Check für den Cyber Resilience Act. Produktart wählen – und in einer Minute sehen, welche von {n} realen Angriffstechniken Ihr Produkt treffen. Mit Priorität, CRA-Bezug und dem Test, der den Schutz beweist.</p>
+   <div class="ctarow"><a class="btn btn-cta btn-lg" href="#profil">Produkt-Check starten</a><a class="btn btn-lg" href="#matrix">Matrix ansehen</a></div>
+   <p class="ctanote">Ohne Anmeldung. Ihre Angaben verlassen den Browser nicht.</p>
+   <ul class="trust"><li>Gemappt auf:</li><li>CRA Anhang I</li><li>IEC 62443-4-2</li><li>MITRE ATT&amp;CK® for ICS</li><li>MITRE EMB3D™</li></ul>
   </div>
-  <dl class="facts">
-   <div><dt>11.09.2026</dt><dd>Meldepflicht für aktiv ausgenutzte Schwachstellen und schwere Vorfälle (Art. 14).</dd></div>
-   <div><dt>24 h</dt><dd>Frist für die Frühwarnung an CSIRT und ENISA.</dd></div>
-   <div><dt>11.12.2027</dt><dd>Die Hauptpflichten gelten. Ohne Konformität kein CE-Zeichen.</dd></div>
-  </dl>
+  <figure class="heroart">
+   {hero_art()}
+   <figcaption>Beispiel: Bedrohungsbild einer Steuerung. Jedes Feld ist eine Angriffstechnik.
+    <span class="leg"><i class="dot lv-k"></i>kritisch <i class="dot lv-h"></i>hoch <i class="dot lv-m"></i>mittel <i class="dot lv-n"></i>niedrig</span></figcaption>
+  </figure>
+ </div>
+ <div class="in">
+  <ul class="dates">
+   <li><span class="num">11.09.2026</span><span class="lbl">Meldepflicht für aktiv ausgenutzte Schwachstellen und schwere Vorfälle (Art. 14)</span></li>
+   <li><span class="num">24 h</span><span class="lbl">Frist für die Frühwarnung an CSIRT und ENISA</span></li>
+   <li><span class="num">11.12.2027</span><span class="lbl">Die Hauptpflichten gelten. Ohne Konformität kein CE-Zeichen.</span></li>
+  </ul>
+  <p class="meta">Offen und kostenlos ({e(M['license_data'])}) · Stand {UPDATED_DE} · v{e(M['version'])} · <a href="{e(M['repo_url'])}" rel="noopener">GitHub</a></p>
  </div>
 </section>
 
@@ -521,23 +583,6 @@ def build_index():
  </div>
 </section>
 
-<section id="nutzen" class="band alt" aria-labelledby="n-h">
- <div class="in">
-  <h2 id="n-h">In drei Schritten zur Risikobewertung</h2>
-  <p class="lead2">Art. 13 Abs. 2 CRA verlangt eine Bewertung der Cybersicherheitsrisiken für jedes Produkt; sie gehört in die technische Dokumentation. Der Produkt-Check liefert den Entwurf – die Bewertung bleibt Ihre.</p>
-  <ol class="howto">
-   <li><b>Produkt beschreiben</b><span>Im <a href="#profil">Produkt-Check</a> Produktart wählen und die Annahmen anpassen.</span></li>
-   <li><b>Vorschläge prüfen</b><span>Das Risikoregister enthält Wahrscheinlichkeit, Auswirkung und Begründung je Technik. Bestätigen oder ändern.</span></li>
-   <li><b>Nachweise planen</b><span>Gegenmaßnahmen umsetzen und mit den genannten Tests belegen. Der Bericht fasst alles auf wenigen Seiten zusammen.</span></li>
-  </ol>
-  <div class="dl">
-   <a class="btn btn-line" href="export/cra-threat-matrix.csv" download>Gesamtes Register als CSV</a>
-   <a class="btn btn-line" href="data/matrix.json" download>Alle Daten als JSON</a>
-   <p>Die CSV öffnet sich in Excel (Semikolon, UTF-8). Das Register für Ihr Produkt erzeugt der Produkt-Check.</p>
-  </div>
- </div>
-</section>
-
 <section id="methode" class="band" aria-labelledby="m-h">
  <div class="in method">
   <div>
@@ -549,6 +594,9 @@ def build_index():
    {model_html()}
   </div>
   <div>
+   <h3>Daten</h3>
+   <p>Alle Techniken als Register für Excel (CSV, Semikolon, UTF-8) oder als JSON. Das Register für Ihr Produkt erzeugt der <a href="#profil">Produkt-Check</a>.</p>
+   <p class="dl"><a class="btn" href="export/cra-threat-matrix.csv" download>Register als CSV</a> <a class="btn" href="data/matrix.json" download>Daten als JSON</a></p>
    <h3>Mitmachen</h3>
    <p>Fehler gefunden, Praxisfall ergänzen, Technik fehlt? Eröffnen Sie ein Issue oder einen Pull Request auf {ext(M['repo_url'], 'GitHub')}. Daten unter {e(M['license_data'])}: Nutzung frei, mit Namensnennung „CYKEN CRA Threat Matrix“.</p>
    <h3>Quellen</h3>
