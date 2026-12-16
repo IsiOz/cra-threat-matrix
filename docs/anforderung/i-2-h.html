@@ -7,13 +7,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CRA I.2.h: Verfügbarkeit | CRA Threat Matrix</title>
 
-<meta name="description" content="Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service. 5 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta name="description" content="Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service. 6 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
 <link rel="canonical" href="https://matrix.cyken.de/anforderung/i-2-h.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
 <meta property="og:title" content="CRA I.2.h: Verfügbarkeit | CRA Threat Matrix">
-<meta property="og:description" content="Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service. 5 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:description" content="Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service. 6 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
 <meta property="og:url" content="https://matrix.cyken.de/anforderung/i-2-h.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. h: Verfügbarkeit", "description": "Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service.", "inLanguage": "de", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-h.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. h: Verfügbarkeit", "description": "Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-h.html"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -48,8 +48,8 @@
    <h1>Verfügbarkeit</h1>
    <p class="sum">Grundlegende und wesentliche Funktionen bleiben verfügbar, auch nach einem Vorfall – inklusive Schutz gegen Denial of Service.</p>
    <section><h2>Was ein Prüfer sehen will</h2><p>Robustheits- und Lasttests (Fuzzing, Paketflut) sowie Wiederanlauf- und Recovery-Tests.</p></section>
-   <section><h2>Angriffe, gegen die diese Anforderung schützt (5)</h2><ul class="tlist"><li><a href="../t/ctm-t014.html"><span class="tid">CTM-T014</span> Speicherfehler mit Codeausführung</a><span class="ttac">Ausführung</span><p>Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.</p></li><li><a href="../t/ctm-t043.html"><span class="tid">CTM-T043</span> Schutzfunktionen aushebeln</a><span class="ttac">Manipulation</span><p>Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.</p></li><li><a href="../t/ctm-t044.html"><span class="tid">CTM-T044</span> Protokoll-Stack lahmlegen</a><span class="ttac">Ausfall</span><p>Präparierte oder massenhaft gesendete Pakete bringen das Gerät zum Absturz oder Hängen.</p></li><li><a href="../t/ctm-t045.html"><span class="tid">CTM-T045</span> STOP oder Neustart per Befehl</a><span class="ttac">Ausfall</span><p>Ein einziger Protokollbefehl stoppt die Steuerung oder startet das Gerät neu.</p></li><li><a href="../t/ctm-t046.html"><span class="tid">CTM-T046</span> Gerät unbrauchbar machen</a><span class="ttac">Ausfall</span><p>Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.</p></li></ul></section>
-   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 7.1</span> Schutz vor Denial of Service</li><li><span class="code">CR 3.5</span> Eingabevalidierung</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">CR 2.8</span> Auditierbare Ereignisse</li><li><span class="code">CR 7.2</span> Ressourcenverwaltung</li></ul></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (6)</h2><ul class="tlist"><li><a href="../t/ctm-t014.html"><span class="tid">CTM-T014</span> Speicherfehler mit Codeausführung</a><span class="ttac">Ausführung</span><p>Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.</p></li><li><a href="../t/ctm-t043.html"><span class="tid">CTM-T043</span> Schutzfunktionen aushebeln</a><span class="ttac">Manipulation</span><p>Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.</p></li><li><a href="../t/ctm-t044.html"><span class="tid">CTM-T044</span> Protokoll-Stack lahmlegen</a><span class="ttac">Ausfall</span><p>Präparierte oder massenhaft gesendete Pakete bringen das Gerät zum Absturz oder Hängen.</p></li><li><a href="../t/ctm-t045.html"><span class="tid">CTM-T045</span> STOP oder Neustart per Befehl</a><span class="ttac">Ausfall</span><p>Ein einziger Protokollbefehl stoppt die Steuerung oder startet das Gerät neu.</p></li><li><a href="../t/ctm-t046.html"><span class="tid">CTM-T046</span> Gerät unbrauchbar machen</a><span class="ttac">Ausfall</span><p>Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.</p></li><li><a href="../t/ctm-t055.html"><span class="tid">CTM-T055</span> XML External Entity (XXE)</a><span class="ttac">Datenabfluss</span><p>Ein XML-Parser lädt beim Öffnen einer präparierten Datei externe Inhalte – und verrät dabei Dateien des Engineering-PCs.</p></li></ul></section>
+   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 3.5</span> Eingabevalidierung</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 7.1</span> Schutz vor Denial of Service</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">CR 2.8</span> Auditierbare Ereignisse</li><li><span class="code">CR 7.2</span> Ressourcenverwaltung</li></ul></section>
    <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
   </article>
  </div>
@@ -73,7 +73,7 @@
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.2 · Stand 14.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.3 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>

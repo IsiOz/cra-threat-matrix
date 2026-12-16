@@ -1,6 +1,6 @@
 # CRA Threat Matrix
 
-Offene Wissensbasis mit **48 Angriffstechniken gegen industrielle Produkte** (SPS, Gateways, HMIs, Feldgeräte,
+Offene Wissensbasis mit **55 Angriffstechniken gegen industrielle Produkte** (SPS, Gateways, HMIs, Feldgeräte,
 Engineering-Software, Backends) – gemappt auf den **Cyber Resilience Act** (Verordnung (EU) 2024/2847, Anhang I),
 **IEC 62443-4-2**, **MITRE ATT&CK® for ICS** und **MITRE EMB3D™**.
 

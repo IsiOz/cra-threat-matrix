@@ -2,8 +2,8 @@
  "meta": {
   "name": "CRA Threat Matrix",
   "tagline": "Angriffe auf industrielle Produkte – gemappt auf den Cyber Resilience Act",
-  "version": "0.2",
-  "updated": "2026-12-14",
+  "version": "0.3",
+  "updated": "2026-12-16",
   "publisher": "CYKEN GmbH",
   "publisher_url": "https://www.cyken.de",
   "site_url": "https://matrix.cyken.de/",
@@ -471,6 +471,7 @@
   "CWE-200": "Exposure of Sensitive Information to an Unauthorized Actor",
   "CWE-212": "Improper Removal of Sensitive Information Before Storage or Transfer",
   "CWE-250": "Execution with Unnecessary Privileges",
+  "CWE-269": "Improper Privilege Management",
   "CWE-284": "Improper Access Control",
   "CWE-287": "Improper Authentication",
   "CWE-294": "Authentication Bypass by Capture-replay",
@@ -479,16 +480,24 @@
   "CWE-306": "Missing Authentication for Critical Function",
   "CWE-307": "Improper Restriction of Excessive Authentication Attempts",
   "CWE-311": "Missing Encryption of Sensitive Data",
+  "CWE-312": "Cleartext Storage of Sensitive Information",
   "CWE-319": "Cleartext Transmission of Sensitive Information",
   "CWE-321": "Use of Hard-coded Cryptographic Key",
+  "CWE-327": "Use of a Broken or Risky Cryptographic Algorithm",
   "CWE-347": "Improper Verification of Cryptographic Signature",
   "CWE-352": "Cross-Site Request Forgery",
   "CWE-400": "Uncontrolled Resource Consumption",
+  "CWE-427": "Uncontrolled Search Path Element",
   "CWE-494": "Download of Code Without Integrity Check",
+  "CWE-502": "Deserialization of Untrusted Data",
+  "CWE-522": "Insufficiently Protected Credentials",
+  "CWE-611": "Improper Restriction of XML External Entity Reference",
+  "CWE-732": "Incorrect Permission Assignment for Critical Resource",
   "CWE-778": "Insufficient Logging",
   "CWE-787": "Out-of-bounds Write",
   "CWE-798": "Use of Hard-coded Credentials",
   "CWE-912": "Hidden Functionality",
+  "CWE-916": "Use of Password Hash With Insufficient Computational Effort",
   "CWE-1104": "Use of Unmaintained Third Party Components",
   "CWE-1188": "Initialization of a Resource with an Insecure Default",
   "CWE-1191": "On-Chip Debug and Test Interface With Improper Access Control",
@@ -497,8 +506,8 @@
   "CWE-1328": "Security Version Number Mutable to Older Versions",
   "CWE-1332": "Improper Handling of Faults that Lead to Instruction Skips",
   "CWE-1357": "Reliance on Insufficiently Trustworthy Component",
-  "CWE-1392": "Use of Default Credentials",
-  "CWE-1390": "Weak Authentication"
+  "CWE-1390": "Weak Authentication",
+  "CWE-1392": "Use of Default Credentials"
  },
  "techniques": [
   {
@@ -3588,6 +3597,482 @@
     "wmin": 1
    },
    "slug": "ctm-t048"
+  },
+  {
+   "id": "CTM-T049",
+   "tactic": "TA04",
+   "name": "Unsichere Deserialisierung",
+   "en": "Insecure deserialization",
+   "comps": [
+    "eng",
+    "backend",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei Code aus, den ein Angreifer mitgeschickt hat.",
+   "how": "Serialisierer wie der .NET-BinaryFormatter oder JSON-Bibliotheken mit Typangaben in den Daten erzeugen beliebige Klassen. Eine präparierte Datei oder Nachricht reicht, um beim Laden Code mit den Rechten der Anwendung zu starten. Engineering-Software ist besonders betroffen, weil sie fremde Projektdateien öffnet.",
+   "examples": [
+    {
+     "t": "Siemens TIA Portal / STEP 7 (2024): BinaryFormatter verarbeitet nutzerkontrollierte Eingaben ohne ausreichende Einschränkung (ICSA-24-193-17).",
+     "url": "https://cisa.gov/news-events/ics-advisories/icsa-24-193-17"
+    },
+    {
+     "t": "Rockwell ISaGRAF Workbench (2022): Deserialisierung nicht vertrauenswürdiger Daten, Codeausführung nach Nutzerinteraktion (CVE-2022-1118).",
+     "url": "https://www.rockwellautomation.com/en-be/trust-center/security-advisories/advisory.PN1589.html"
+    },
+    {
+     "t": "DELMIA Apriso (2025): Deserialisierungslücke in MES-Software wird aktiv ausgenutzt (CVE-2025-5086).",
+     "url": "https://www.securityweek.com/delmia-factory-software-vulnerability-exploited-in-attacks/"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.f",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 3.5"
+   ],
+   "iec41": [
+    "SI-2",
+    "SVV-3"
+   ],
+   "attack": [],
+   "emb3d": [],
+   "cwe": [
+    "CWE-502"
+   ],
+   "mit": [
+    "Keine Deserialisierer mit Typangaben aus den Daten (BinaryFormatter, TypeNameHandling, pickle).",
+    "In feste, bekannte Typen deserialisieren und gegen ein Schema prüfen.",
+    "Fremde Dateien in einem Prozess ohne Rechte laden."
+   ],
+   "tests": [
+    "SAST-Regeln für unsichere Deserialisierer aktivieren (z. B. Roslyn CA2300–CA2330, CodeQL).",
+    "Präparierte Projektdateien und Nachrichten mit Gadget-Ketten laden (z. B. ysoserial.net).",
+    "Dateiformate und Schnittstellen fuzzen."
+   ],
+   "rule": {
+    "when": "sw|hmi ; cld|web",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Ab .NET 9 wirft der eingebaute BinaryFormatter immer eine Ausnahme; .NET Framework enthält ihn weiterhin. Siehe auch CTM-T021.",
+   "slug": "ctm-t049"
+  },
+  {
+   "id": "CTM-T050",
+   "tactic": "TA04",
+   "name": "DLL-Hijacking und unsichere Suchpfade",
+   "en": "DLL hijacking and uncontrolled search path",
+   "comps": [
+    "eng",
+    "hmi"
+   ],
+   "access": "Lokal",
+   "effort": "niedrig",
+   "summary": "Die Software lädt Bibliotheken aus Ordnern, in die ein Angreifer schreiben kann – und führt dessen Code mit ihren eigenen Rechten aus.",
+   "how": "Lädt ein Programm eine DLL ohne vollständigen Pfad, durchsucht Windows mehrere Orte, darunter oft das Arbeits- oder Projektverzeichnis. Eine untergeschobene Datei gleichen Namens wird geladen. Läuft der Prozess als Dienst oder Installer, wird daraus eine Rechteausweitung.",
+   "examples": [
+    {
+     "t": "Schneider Electric EcoStruxure Machine Expert (2025): Untergeschobene Konfiguration führt zum Laden einer schädlichen DLL mit erhöhten Rechten (ICSA-25-037-02).",
+     "url": "https://cisa.gov/news-events/ics-advisories/icsa-25-037-02"
+    },
+    {
+     "t": "Mitsubishi Electric CNC-Software (2025): Setup-Launcher lädt eine schädliche DLL (ICSA-25-205-01).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-205-01"
+    },
+    {
+     "t": "Delta Electronics DOPSoft (2024): Unsicheres Laden von Bibliotheken ermöglicht Übernahme des Engineering-PCs (ICSA-24-053-01).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-053-01"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 3.4"
+   ],
+   "iec41": [
+    "SI-2",
+    "SG-3"
+   ],
+   "attack": [],
+   "emb3d": [],
+   "cwe": [
+    "CWE-427"
+   ],
+   "mit": [
+    "Bibliotheken nur mit vollständigem Pfad laden; DLL-Suche auf System- und Anwendungsordner begrenzen (SetDefaultDllDirectories).",
+    "Installationsordner nur für Administratoren beschreibbar.",
+    "Plug-ins und Bibliotheken signieren und die Signatur beim Laden prüfen."
+   ],
+   "tests": [
+    "Ladeversuche mit Process Monitor auf fehlende DLLs und beschreibbare Suchorte prüfen.",
+    "Dateirechte von Installations- und Programmordnern prüfen.",
+    "Installer und Dienste auf Ladepfade untersuchen."
+   ],
+   "rule": {
+    "when": "sw|hmi",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t050"
+  },
+  {
+   "id": "CTM-T051",
+   "tactic": "TA06",
+   "name": "Rechteausweitung über lokale Dienste",
+   "en": "Privilege escalation via local services",
+   "comps": [
+    "eng",
+    "hmi",
+    "backend"
+   ],
+   "access": "Lokal",
+   "effort": "niedrig",
+   "summary": "Lizenz-, Update- oder Treiberdienste laufen mit Systemrechten und nehmen Befehle von normalen Benutzern an.",
+   "how": "Engineering-Software installiert oft Hintergrunddienste mit hohen Rechten. Haben deren Dateien, Konfiguration oder Schnittstellen zu schwache Rechte, oder hat der Dienst selbst einen Fehler, wird ein normaler Benutzer zum Administrator des Engineering-PCs.",
+   "examples": [
+    {
+     "t": "Wibu CodeMeter Runtime (2023): Heap-Überlauf im Lizenzdienst, verbreitet in vielen Industrieprodukten; kann zur Rechteausweitung führen (CVE-2023-3935, ICSA-23-257-06).",
+     "url": "https://cisa.gov/news-events/ics-advisories/icsa-23-257-06"
+    },
+    {
+     "t": "Schneider Electric EcoStruxure Process Expert (2025): Unzureichende Rechteverwaltung in zwei Diensten auf der Engineering-Workstation (ICSA-25-079-01).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-079-01"
+    },
+    {
+     "t": "Measuresoft ScadaPro Server (2022): Schwache Rechte am Dienst erlauben Befehle mit SYSTEM-Rechten (ICSA-22-265-01).",
+     "url": "https://www.cisa.gov/ics/advisories/icsa-22-265-01"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.j",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 1.2"
+   ],
+   "iec41": [
+    "SR-2",
+    "SVV-4"
+   ],
+   "attack": [
+    "T0890"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-269",
+    "CWE-732"
+   ],
+   "mit": [
+    "Dienste mit eigenem, minimal berechtigtem Konto statt SYSTEM.",
+    "Dienst-Binärdateien, Konfiguration und Registry-Schlüssel nur für Administratoren schreibbar.",
+    "Jede Anfrage an den Dienst authentisieren und autorisieren."
+   ],
+   "tests": [
+    "Rechte aller Dienste, Dienstpfade und Dateien prüfen (z. B. accesschk, unquoted service paths).",
+    "Schnittstellen der Dienste als normaler Benutzer ansprechen und fuzzen."
+   ],
+   "rule": {
+    "when": "sw|hmi",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Gilt auch für zugekaufte Dienste wie Lizenzmanager: Sie gehören zum Produkt und in die SBOM (Art. 13 Abs. 5 CRA).",
+   "slug": "ctm-t051"
+  },
+  {
+   "id": "CTM-T052",
+   "tactic": "TA06",
+   "name": "Ungeschützte lokale Prozesskommunikation",
+   "en": "Unprotected local inter-process communication",
+   "comps": [
+    "eng",
+    "hmi"
+   ],
+   "access": "Lokal",
+   "effort": "niedrig",
+   "summary": "Named Pipes, lokale Ports oder gemeinsamer Speicher nehmen Befehle von jedem lokalen Prozess an – ohne zu prüfen, wer sendet.",
+   "how": "Oberfläche und Hintergrunddienst sprechen über lokale Kanäle miteinander. Fehlen Zugriffsrechte und Authentisierung, kann jeder Benutzer oder jede Schadsoftware auf dem PC dem privilegierten Teil Befehle geben. Ein an alle Adressen gebundener „lokaler“ Port ist sogar aus dem Netz erreichbar.",
+   "examples": [
+    {
+     "t": "Siemens Engineering Platforms (2025): Named Pipe für alle lokalen Benutzer zugänglich, Eingaben ungeprüft deserialisiert (CVE-2024-54678, ICSA-25-226-03).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-03"
+    },
+    {
+     "t": "Honeywell IQ MultiAccess (Update-Dienst): Named Pipe mit NULL-DACL ermöglichte Codeausführung mit SYSTEM-Rechten.",
+     "url": "https://atos.net/en/lp/cybershield/local-privilege-escalation-in-honeywell-iq-multiaccess-update-service"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.j"
+   ],
+   "iec": [
+    "CR 1.2",
+    "CR 2.1"
+   ],
+   "iec41": [
+    "SR-2",
+    "SI-2"
+   ],
+   "attack": [
+    "T0890"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-306",
+    "CWE-732"
+   ],
+   "mit": [
+    "Named Pipes und gemeinsamen Speicher mit expliziter Zugriffsliste anlegen.",
+    "Gegenstelle prüfen (Prozess, Benutzer, Signatur); Nachrichten gegen ein Schema validieren.",
+    "Lokale Ports nur an 127.0.0.1 binden und trotzdem authentisieren."
+   ],
+   "tests": [
+    "Alle lokalen Kanäle auflisten (Pipes, Ports, Shared Memory) und Rechte prüfen.",
+    "Kanäle als normaler Benutzer ansprechen und fuzzen."
+   ],
+   "rule": {
+    "when": "sw|hmi",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "",
+   "slug": "ctm-t052"
+  },
+  {
+   "id": "CTM-T053",
+   "tactic": "TA08",
+   "name": "Zugangsdaten im Klartext in Projekt und Konfiguration",
+   "en": "Cleartext credentials in project and configuration files",
+   "comps": [
+    "eng",
+    "hmi",
+    "backend"
+   ],
+   "access": "Lokal",
+   "effort": "niedrig",
+   "summary": "Projektdateien, Backups oder Konfigurationen enthalten Passwörter und Schlüssel für Geräte und Dienste – lesbar für jeden, der die Datei bekommt.",
+   "how": "Projektdateien wandern per E-Mail, Fileserver und USB-Stick. Liegen darin Gerätepasswörter, FTP-Zugänge oder Schlüssel im Klartext oder nur verschleiert, öffnet eine kopierte Datei die ganze Anlage.",
+   "examples": [
+    {
+     "t": "Mitsubishi Electric GX Works3 (2022): Klartext-Speicherung und unzureichend geschützte Zugangsdaten in der Engineering-Software (ICSA-22-333-05).",
+     "url": "https://cisa.gov/uscert/ics/advisories/icsa-22-333-05"
+    },
+    {
+     "t": "IDEC WindLDR und WindO/I-NV4 (2024): Benutzer-Zugangsdaten im Klartext (CVE-2024-41716, ICSA-24-263-03).",
+     "url": "https://cisa.gov/news-events/ics-advisories/icsa-24-263-03"
+    },
+    {
+     "t": "Hitachi Energy PCM600 (2022): Zugangsdaten der Schutzgeräte im Klartext in Datenbank und Backup (ICSA-22-333-02).",
+     "url": "https://us-cert.cisa.gov/ics/advisories/icsa-22-333-02"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.e"
+   ],
+   "iec": [
+    "CR 4.1",
+    "CR 1.5"
+   ],
+   "iec41": [
+    "SI-2",
+    "SG-3"
+   ],
+   "attack": [],
+   "emb3d": [],
+   "cwe": [
+    "CWE-312",
+    "CWE-522"
+   ],
+   "mit": [
+    "Geheimnisse nicht in Projektdateien speichern, sondern im Schlüsselspeicher des Betriebssystems (DPAPI, Keyring, TPM).",
+    "Wenn nötig: mit aktueller Kryptografie und nutzerbezogenem Schlüssel verschlüsseln.",
+    "Exporte und Backups ohne Geheimnisse oder getrennt geschützt."
+   ],
+   "tests": [
+    "Projektdateien, Backups, Logs und Konfiguration nach Passwörtern und Schlüsseln durchsuchen.",
+    "Secret-Scanning im Build und auf Beispielprojekten."
+   ],
+   "rule": {
+    "when": "user|keys|rem|cld",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Abgrenzung: CTM-T029 betrifft Geheimnisse, die der Hersteller fest einbaut. Diese Technik betrifft Geheimnisse der Betreiber und Kunden.",
+   "slug": "ctm-t053"
+  },
+  {
+   "id": "CTM-T054",
+   "tactic": "TA08",
+   "name": "Schwache oder veraltete Kryptografie",
+   "en": "Weak or outdated cryptography",
+   "comps": [
+    "eng",
+    "hmi",
+    "gateway",
+    "backend",
+    "sps"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Passwort-Hashes, Verschlüsselung oder TLS nutzen Verfahren, die heute gebrochen oder zu schwach sind.",
+   "how": "Altcode nutzt oft MD5, SHA-1, eigene Verfahren oder alte TLS-Versionen. Angreifer berechnen Passwörter aus Hashes in Projektdateien zurück oder geben sich als legitimer Dienst aus. Weil Industrieprodukte lange laufen, veraltet Kryptografie im Feld.",
+   "examples": [
+    {
+     "t": "AVEVA Edge (2025): Schwaches Hashverfahren in Projektdateien erlaubt die Rekonstruktion von Benutzerpasswörtern (CVE-2025-9317).",
+     "url": "https://cve.circl.lu/vuln/cve-2025-9317"
+    },
+    {
+     "t": "B&R Automation Runtime (2025): Riskantes Verfahren in der SSL/TLS-Komponente erlaubt das Vortäuschen legitimer Dienste (ICSA-25-028-01).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-028-01"
+    },
+    {
+     "t": "Rockwell RSView32 (2015): Veraltete Verschlüsselung der Passwortdatei (ICSA-15-132-02).",
+     "url": "https://cisa.gov/ics/advisories/ICSA-15-132-02"
+    }
+   ],
+   "cra": [
+    "I.2.e",
+    "I.2.f"
+   ],
+   "iec": [
+    "CR 4.3",
+    "CR 1.5"
+   ],
+   "iec41": [
+    "SI-2"
+   ],
+   "attack": [],
+   "emb3d": [],
+   "cwe": [
+    "CWE-327",
+    "CWE-916"
+   ],
+   "mit": [
+    "Aktuelle Verfahren nach BSI TR-02102: AES-GCM, SHA-256+, TLS 1.3; Passwörter mit Argon2id oder scrypt.",
+    "Krypto-Inventar (CBOM) je Produkt führen und regelmäßig prüfen.",
+    "Krypto-agil bauen: Verfahren über Konfiguration austauschbar."
+   ],
+   "tests": [
+    "Code und Binaries nach schwachen Verfahren durchsuchen (SAST, z. B. Roslyn CA5350/CA5351).",
+    "TLS-Schnittstellen mit testssl.sh oder sslyze prüfen.",
+    "Passwort-Hashes aus Projektdateien auf Knackbarkeit prüfen."
+   ],
+   "rule": {
+    "when": "user|keys|web|cld|rem|upd",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Anhang I CRA verlangt Schutz nach dem Stand der Technik – auch über den Supportzeitraum. Post-Quanten-Migration einplanen.",
+   "slug": "ctm-t054"
+  },
+  {
+   "id": "CTM-T055",
+   "tactic": "TA10",
+   "name": "XML External Entity (XXE)",
+   "en": "XML external entity injection",
+   "comps": [
+    "eng",
+    "hmi",
+    "backend"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ein XML-Parser lädt beim Öffnen einer präparierten Datei externe Inhalte – und verrät dabei Dateien des Engineering-PCs.",
+   "how": "Viele Projekt-, Austausch- und Konfigurationsformate sind XML. Erlaubt der Parser DTDs und externe Entitäten, liest eine präparierte Datei beliebige lokale Dateien aus und sendet sie an den Angreifer oder legt die Anwendung lahm.",
+   "examples": [
+    {
+     "t": "Siemens SIMOTION SCOUT und SINAMICS STARTER (2025): XXE beim Parsen präparierter XML-Dateien, Lesen beliebiger Dateien (ICSA-25-226-18).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-18"
+    },
+    {
+     "t": "Rockwell ISaGRAF Workbench (2022): XXE beim Öffnen einer präparierten Solution-Datei (CVE-2022-1018, ICSA-22-088-01).",
+     "url": "https://www.cisa.gov/uscert/ics/advisories/icsa-22-088-01"
+    },
+    {
+     "t": "Schneider Electric SCADAPack Workbench (2022): XXE beim Öffnen einer präparierten Solution-Datei (ICSA-22-090-01).",
+     "url": "https://us-cert.cisa.gov/ics/advisories/icsa-22-090-01"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.e",
+    "I.2.h"
+   ],
+   "iec": [
+    "CR 3.5",
+    "CR 4.1"
+   ],
+   "iec41": [
+    "SI-2",
+    "SVV-3"
+   ],
+   "attack": [],
+   "emb3d": [],
+   "cwe": [
+    "CWE-611"
+   ],
+   "mit": [
+    "DTD-Verarbeitung und externe Entitäten im Parser abschalten (.NET: DtdProcessing.Prohibit, XmlResolver = null; Python: defusedxml).",
+    "Eingaben vor der Verarbeitung gegen ein Schema prüfen.",
+    "Parser in einem Prozess ohne Netz- und Dateizugriff ausführen."
+   ],
+   "tests": [
+    "Präparierte XML-Dateien mit externen Entitäten und Entity-Expansion laden.",
+    "SAST-Regeln für unsichere XML-Verarbeitung aktivieren (z. B. Roslyn CA3075, CA3077)."
+   ],
+   "rule": {
+    "when": "sw|hmi ; web|cld",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Siehe auch CTM-T037: Auch Daten, die von einem Gerät zurückkommen, sind nicht vertrauenswürdig.",
+   "slug": "ctm-t055"
   }
  ],
  "chains": [
