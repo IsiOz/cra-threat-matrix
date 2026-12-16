@@ -690,6 +690,12 @@ def build_landing():
         ("Ersetzt die Vorlage meine Risikobewertung?",
          "Nein. Sie liefert einen begründeten Entwurf. Sie prüfen jede Zeile, bestätigen oder ändern die Bewertung und ergänzen "
          "Maßnahmen und Nachweise. Die Verantwortung für die Bewertung bleibt beim Hersteller."),
+        ("Gilt der CRA auch für Luft- und Raumfahrt?",
+         "Teilweise. Nach Verordnung (EU) 2018/1139 zertifizierte Luftfahrtprodukte sind ausgenommen (Art. 2 CRA). "
+         "Nicht zertifizierte Produkte fallen darunter, etwa Bodengeräte, Prüf- und Engineering-Werkzeuge und voraussichtlich "
+         "viele Drohnen. Für die Raumfahrt gibt es keine eigene Ausnahme: Bodensegment-Software, Nutzerterminals und verkaufte "
+         "Komponenten sind Produkte mit digitalen Elementen, außer sie dienen ausschließlich der Verteidigung oder der nationalen "
+         "Sicherheit. Der geplante EU Space Act regelt die Cybersicherheit der Betreiber; er war im Dezember 2026 noch in Verhandlung."),
         ("Werden meine Angaben gespeichert?",
          "Nein. Der Produkt-Check läuft vollständig im Browser. Es gibt keine Anmeldung, keine Cookies und kein Tracking."),
     ]

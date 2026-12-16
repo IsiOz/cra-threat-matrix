@@ -2,7 +2,7 @@
  "meta": {
   "name": "CRA Threat Matrix",
   "tagline": "Angriffe auf industrielle Produkte – gemappt auf den Cyber Resilience Act",
-  "version": "0.4",
+  "version": "0.5",
   "updated": "2026-12-16",
   "publisher": "CYKEN GmbH",
   "publisher_url": "https://www.cyken.de",
@@ -37,6 +37,10 @@
   {
    "id": "backend",
    "name": "Backend & Cloud"
+  },
+  {
+   "id": "lr",
+   "name": "Luft- & Raumfahrt"
   }
  ],
  "tactics": [
@@ -396,7 +400,8 @@
   "T1701.006": "Command and Scripting Interpreter: JavaScript",
   "T1498": "Network Denial of Service (Enterprise)",
   "T0860": "Wireless Compromise",
-  "T0863": "User Execution"
+  "T0863": "User Execution",
+  "T0855": "Unauthorized Command Message"
  },
  "emb3d": {
   "TID-101": "Power Consumption Analysis Side Channel",
@@ -510,7 +515,8 @@
   "CWE-1332": "Improper Handling of Faults that Lead to Instruction Skips",
   "CWE-1357": "Reliance on Insufficiently Trustworthy Component",
   "CWE-1390": "Weak Authentication",
-  "CWE-1392": "Use of Default Credentials"
+  "CWE-1392": "Use of Default Credentials",
+  "CWE-345": "Insufficient Verification of Data Authenticity"
  },
  "techniques": [
   {
@@ -2554,7 +2560,8 @@
     "sps",
     "gateway",
     "hmi",
-    "eng"
+    "eng",
+    "lr"
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
@@ -2595,7 +2602,7 @@
     "TLS-Konfiguration und Zertifikate prüfen."
    ],
    "rule": {
-    "when": "eth|wlan|lte|fbus|ble",
+    "when": "eth|wlan|lte|fbus|ble|rf",
     "not": "",
     "imp": 2,
     "proc": false,
@@ -3546,7 +3553,8 @@
    "comps": [
     "gateway",
     "hmi",
-    "sps"
+    "sps",
+    "lr"
    ],
    "access": "Funk",
    "effort": "niedrig",
@@ -3598,7 +3606,7 @@
    ],
    "note": "Internetfähige Funkprodukte müssen seit 1.8.2025 die delegierte Verordnung (EU) 2022/30 zur Funkanlagenrichtlinie erfüllen (Normenreihe EN 18031). Sie wird aufgehoben, sobald der CRA voll gilt (Delegierte Verordnung (EU) 2026/339).",
    "rule": {
-    "when": "wlan|ble",
+    "when": "wlan|ble|rf",
     "not": "",
     "imp": 3,
     "proc": false,
@@ -4155,6 +4163,142 @@
    },
    "note": "Abgrenzung: CTM-T014 betrifft Netzwerk-Eingaben, CTM-T021 manipulierte Projektinhalte, CTM-T049 Deserialisierung.",
    "slug": "ctm-t056"
+  },
+  {
+   "id": "CTM-T057",
+   "tactic": "TA02",
+   "name": "Funk-Steuerbefehle fälschen oder wiederholen",
+   "en": "Spoofed or replayed radio commands",
+   "comps": [
+    "sps",
+    "lr"
+   ],
+   "access": "Funk",
+   "effort": "niedrig",
+   "summary": "Funkfernbedienungen, Drohnen-Steuerstrecken und Telekommando-Links ohne Authentisierung führen jeden Befehl aus, der gut genug aussieht – auch einen aufgezeichneten.",
+   "how": "Mit einem Software Defined Radio zeichnet der Angreifer einen gültigen Befehl auf und sendet ihn später erneut (Replay). Ist das Protokoll verstanden, baut er eigene Befehle. Fehlen kryptografische Authentisierung und ein Schutz gegen Wiederholung, unterscheidet der Empfänger nicht zwischen Bediener und Angreifer. Das betrifft Kranfernsteuerungen ebenso wie Drohnen und Satelliten.",
+   "examples": [
+    {
+     "t": "Telecrane F25 (2018): Funkfernsteuerungen für Krane ließen sich durch Aufzeichnen und Wiederholen von Befehlen steuern (CWE-294, CISA ICSA-18-296-03).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-18-296-03"
+    },
+    {
+     "t": "JUUKO K-800 (2020): Industrielle Funkfernsteuerung anfällig für Replay und gefälschte Befehle; Angreifer konnten das Gerät steuern oder stoppen (CISA ICSA-20-301-01).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-20-301-01"
+    },
+    {
+     "t": "Space Odyssey (2023): Die Analyse von drei Satelliten in niedriger Umlaufbahn fand kaum moderne Schutzmechanismen; befragte Entwickler setzten vor allem auf Geheimhaltung (Willbold u. a., IEEE S&P 2023).",
+     "url": "https://ieeexplore.ieee.org/document/10351029"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.f",
+    "I.2.e",
+    "I.2.h"
+   ],
+   "iec": [
+    "CR 1.2",
+    "CR 3.1",
+    "CR 1.9"
+   ],
+   "iec41": [
+    "SG-3"
+   ],
+   "attack": [
+    "T0860",
+    "T0855"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-294",
+    "CWE-306"
+   ],
+   "mit": [
+    "Jeden Befehl mit MAC und Zähler oder Zeitfenster authentisieren (z. B. CCSDS SDLS, MAVLink-2-Signing); keine festen Codes.",
+    "Kopplung von Sender und Empfänger kryptografisch und nur mit Bestätigung am Gerät.",
+    "Sicheres Verhalten bei Verbindungsverlust und bei ungültigen Befehlen festlegen und protokollieren."
+   ],
+   "tests": [
+    "Record-and-Replay mit SDR: aufgezeichneter Befehl darf nicht wirken.",
+    "Fuzzing des Funkprotokolls und gefälschte Befehle mit falschem MAC oder altem Zähler.",
+    "Verhalten bei Störung und Verbindungsverlust prüfen."
+   ],
+   "rule": {
+    "when": "rf",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Raumfahrt-Bezug: entspricht SPARTA IA-0008 (Rogue External Entity). Zertifizierte Luftfahrtprodukte nach Verordnung (EU) 2018/1139 sind vom CRA ausgenommen; Drohnen, Bodengeräte und Raumfahrt-Komponenten in der Regel nicht.",
+   "slug": "ctm-t057"
+  },
+  {
+   "id": "CTM-T058",
+   "tactic": "TA11",
+   "name": "GNSS-Täuschung und -Störung",
+   "en": "GNSS spoofing and jamming",
+   "comps": [
+    "gateway",
+    "lr"
+   ],
+   "access": "Funk",
+   "effort": "mittel",
+   "summary": "Geräte, die Position oder Uhrzeit aus GPS oder Galileo beziehen, lassen sich mit Störsendern blenden oder mit gefälschten Signalen in die Irre führen.",
+   "how": "GNSS-Signale kommen extrem schwach am Empfänger an. Ein Störsender hebt das Rauschen an, und der Empfänger verliert Position und Zeit (Jamming). Ein Spoofer sendet plausible, gefälschte Signale und verschiebt Position oder Uhrzeit gezielt. Hängen Zertifikatsprüfung, Zeitstempel, Anti-Replay-Fenster oder Synchronisation (PTP, NTP) an dieser Zeit, wirkt der Angriff weit über die Navigation hinaus.",
+   "examples": [
+    {
+     "t": "EASA SIB 2022-02 (seit 2022, Revision 4 im Juli 2026): Die EASA warnt vor zunehmendem GNSS-Jamming und -Spoofing, vor allem nahe Konfliktzonen, und richtet Empfehlungen auch an Geräte- und Flugzeughersteller.",
+     "url": "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.h",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 2.11",
+    "CR 3.1",
+    "CR 7.1"
+   ],
+   "iec41": [
+    "SG-3"
+   ],
+   "attack": [
+    "T0832",
+    "T0814"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-345"
+   ],
+   "mit": [
+    "GNSS-Daten auf Plausibilität prüfen (Sprünge, Geschwindigkeit, Abgleich mit weiteren Quellen); Navigationsnachrichten-Authentisierung wie Galileo OSNMA nutzen, wo verfügbar.",
+    "GNSS nicht als einzige Zeitquelle für Sicherheitsfunktionen nutzen; Holdover-Oszillator und monotone Zeit für Zertifikate und Anti-Replay.",
+    "Störung erkennen, protokollieren und melden; sicheres Verhalten bei GNSS-Verlust festlegen."
+   ],
+   "tests": [
+    "Jamming- und Spoofing-Szenarien mit GNSS-Simulator – nur in geschirmter Umgebung oder per Kabel, nie im Freifeld.",
+    "Zeitsprung vor und zurück einspielen: Verhalten von Zertifikatsprüfung, Logs und Synchronisation prüfen.",
+    "Verhalten bei vollständigem Signalverlust und Rückkehr des Signals prüfen."
+   ],
+   "rule": {
+    "when": "gnss",
+    "not": "",
+    "imp": 2,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Raumfahrt-Bezug: entspricht SPARTA EX-0014.04 (PNT-Spoofing) und EX-0016.03 (PNT-Jamming). Betrifft auch Industrie: Zeitserver, Smart-Meter, Logistik-Tracker und Netzleittechnik nutzen GNSS-Zeit.",
+   "slug": "ctm-t058"
   }
  ],
  "chains": [
@@ -4275,6 +4419,10 @@
     {
      "t": "CTM-T046",
      "n": "Legitime Management-Befehle überschrieben Daten im Flash."
+    },
+    {
+     "t": "CTM-T047",
+     "n": "Kompromittierte Modems erzeugten gezielten Störverkehr; die Fernüberwachung tausender Enercon-Windenergieanlagen fiel aus."
     }
    ]
   },
@@ -4382,7 +4530,8 @@
      "gw",
      "hmi",
      "fd",
-     "sw"
+     "sw",
+     "lr"
     ]
    },
    {
@@ -4407,7 +4556,9 @@
      "lte",
      "usb",
      "dbg",
-     "pub"
+     "pub",
+     "rf",
+     "gnss"
     ]
    },
    {
@@ -4572,6 +4723,18 @@
    "win": {
     "label": "Windows",
     "short": "Windows"
+   },
+   "lr": {
+    "label": "Luft- und Raumfahrt",
+    "short": "Luft-/Raumfahrt"
+   },
+   "rf": {
+    "label": "Funk-Steuerstrecke (Telekommando, Drohnen-Steuerung, Funkfernbedienung)",
+    "short": "Funk-Steuerung"
+   },
+   "gnss": {
+    "label": "Nutzt GNSS für Position oder Zeit",
+    "short": "GNSS"
    }
   },
   "presets": {
@@ -4651,6 +4814,22 @@
     "ext",
     "svc",
     "win"
+   ],
+   "lr": [
+    "it",
+    "eth",
+    "rf",
+    "gnss",
+    "usb",
+    "dbg",
+    "user",
+    "rem",
+    "cld",
+    "upd",
+    "ctrl",
+    "lin",
+    "oss",
+    "keys"
    ]
   },
   "exposure": {

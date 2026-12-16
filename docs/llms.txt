@@ -1,6 +1,6 @@
 # CRA Threat Matrix
 
-> Offene Wissensbasis (CC BY 4.0) von CYKEN GmbH: 56 Angriffstechniken gegen industrielle Produkte (SPS, Gateways, HMIs, Engineering-Software, Backends), gemappt auf den EU Cyber Resilience Act (Verordnung (EU) 2024/2847, Anhang I), IEC 62443-4-2, MITRE ATT&CK for ICS und MITRE EMB3D. Stand: 2026-12-16.
+> Offene Wissensbasis (CC BY 4.0) von CYKEN GmbH: 58 Angriffstechniken gegen industrielle Produkte (SPS, Gateways, HMIs, Engineering-Software, Backends), gemappt auf den EU Cyber Resilience Act (Verordnung (EU) 2024/2847, Anhang I), IEC 62443-4-2, MITRE ATT&CK for ICS und MITRE EMB3D. Stand: 2026-12-16.
 
 ## Produkt-Check
 - [Startseite mit Produkt-Check](https://matrix.cyken.de/#profil): Produktart und Merkmale wählen; die Seite bewertet jede Technik mit Wahrscheinlichkeit × Auswirkung (je 1–3) und erzeugt Bericht (https://matrix.cyken.de/profil.html) und Risikoregister. Alles läuft im Browser.
@@ -22,6 +22,7 @@
 - [CTM-T008 N-Day in Drittkomponente](https://matrix.cyken.de/t/ctm-t008.html): Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.
 - [CTM-T009 Gerät ohne Updates](https://matrix.cyken.de/t/ctm-t009.html): Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.
 - [CTM-T048 Funkzugang ohne starke Kopplung](https://matrix.cyken.de/t/ctm-t048.html): Ein offener Inbetriebnahme-Hotspot, ein Standardschlüssel oder Bluetooth-Kopplung ohne Bestätigung: Wer in Funkreichweite ist, ist im Gerät.
+- [CTM-T057 Funk-Steuerbefehle fälschen oder wiederholen](https://matrix.cyken.de/t/ctm-t057.html): Funkfernbedienungen, Drohnen-Steuerstrecken und Telekommando-Links ohne Authentisierung führen jeden Befehl aus, der gut genug aussieht – auch einen aufgezeichneten.
 - [CTM-T010 Debug-Schnittstelle (UART, JTAG)](https://matrix.cyken.de/t/ctm-t010.html): Offene Debug- und Konsolen-Schnittstellen auf der Platine geben direkten Zugriff auf Speicher, Bootloader oder eine root-Shell.
 - [CTM-T011 Wechseldatenträger und Service-Laptop](https://matrix.cyken.de/t/ctm-t011.html): Ein USB-Stick, eine SD-Karte oder ein Service-Laptop bringt Schadcode, Projekte oder Konfigurationen ins Gerät.
 - [CTM-T012 Kompromittierte Lieferkette](https://matrix.cyken.de/t/ctm-t012.html): Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.
@@ -64,6 +65,7 @@
 - [CTM-T041 Parameter und Befehle manipulieren](https://matrix.cyken.de/t/ctm-t041.html): Der Angreifer ändert Sollwerte, Grenzwerte oder Ausgänge. Der Prozess läuft weiter – aber falsch.
 - [CTM-T042 Anzeige fälschen](https://matrix.cyken.de/t/ctm-t042.html): Bediener sehen falsche Werte oder gar nichts – und reagieren falsch oder zu spät.
 - [CTM-T043 Schutzfunktionen aushebeln](https://matrix.cyken.de/t/ctm-t043.html): Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.
+- [CTM-T058 GNSS-Täuschung und -Störung](https://matrix.cyken.de/t/ctm-t058.html): Geräte, die Position oder Uhrzeit aus GPS oder Galileo beziehen, lassen sich mit Störsendern blenden oder mit gefälschten Signalen in die Irre führen.
 - [CTM-T044 Protokoll-Stack lahmlegen](https://matrix.cyken.de/t/ctm-t044.html): Präparierte oder massenhaft gesendete Pakete bringen das Gerät zum Absturz oder Hängen.
 - [CTM-T045 STOP oder Neustart per Befehl](https://matrix.cyken.de/t/ctm-t045.html): Ein einziger Protokollbefehl stoppt die Steuerung oder startet das Gerät neu.
 - [CTM-T046 Gerät unbrauchbar machen](https://matrix.cyken.de/t/ctm-t046.html): Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.
