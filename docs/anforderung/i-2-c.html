@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
+<link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. c: Updatefähigkeit", "description": "Schwachstellen lassen sich mit Sicherheitsupdates beheben – wo sinnvoll automatisch, mit einfacher Opt-out-Möglichkeit.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-c.html"}</script>
 </head>
 <body>
@@ -48,7 +48,7 @@
    <h1>Updatefähigkeit</h1>
    <p class="sum">Schwachstellen lassen sich mit Sicherheitsupdates beheben – wo sinnvoll automatisch, mit einfacher Opt-out-Möglichkeit.</p>
    <section><h2>Was ein Prüfer sehen will</h2><p>Test des Update-Pfads: Signaturprüfung, Rollback-Schutz und Wiederherstellung nach Abbruch, dazu die Beschreibung des Update-Prozesses.</p></section>
-   <section><h2>Angriffe, gegen die diese Anforderung schützt (4)</h2><ul class="tlist"><li><a href="../t/ctm-t009.html"><span class="tid">CTM-T009</span> Gerät ohne Updates</a><span class="ttac">Erstzugriff: Netz</span><p>Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.</p></li><li><a href="../t/ctm-t018.html"><span class="tid">CTM-T018</span> Manipuliertes Firmware-Update</a><span class="ttac">Persistenz</span><p>Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein.</p></li><li><a href="../t/ctm-t025.html"><span class="tid">CTM-T025</span> Firmware-Downgrade</a><span class="ttac">Tarnung</span><p>Der Angreifer installiert eine ältere, korrekt signierte Firmware mit bekannter Lücke.</p></li><li><a href="../t/ctm-t046.html"><span class="tid">CTM-T046</span> Gerät unbrauchbar machen</a><span class="ttac">Ausfall</span><p>Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.</p></li></ul></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (4)</h2><ul class="tlist"><li><a href="../t/ctm-t009.html"><span class="tid">CTM-T009</span> Gerät ohne Updates</a><span class="ttac">Erstzugriff: Netz</span><p>Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.</p></li><li><a href="../t/ctm-t018.html"><span class="tid">CTM-T018</span> Manipuliertes Firmware- oder Software-Update</a><span class="ttac">Persistenz</span><p>Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.</p></li><li><a href="../t/ctm-t025.html"><span class="tid">CTM-T025</span> Firmware- oder Software-Downgrade</a><span class="ttac">Tarnung</span><p>Der Angreifer installiert eine ältere, korrekt signierte Firmware oder Software-Version mit bekannter Lücke.</p></li><li><a href="../t/ctm-t046.html"><span class="tid">CTM-T046</span> Gerät unbrauchbar machen</a><span class="ttac">Ausfall</span><p>Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.</p></li></ul></section>
    <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li><li><span class="code">CR 7.3</span> Sicherung (Backup)</li><li><span class="code">CR 7.4</span> Wiederherstellung</li><li><span class="code">EDR 3.14</span> Integrität des Boot-Prozesses</li></ul></section>
    <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
   </article>
@@ -73,7 +73,7 @@
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.3 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.4 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>

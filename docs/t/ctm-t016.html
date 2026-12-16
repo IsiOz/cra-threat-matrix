@@ -5,15 +5,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Skripte und Apps ohne Kontrolle (CTM-T016) – CRA Threat Matrix</title>
+<title>Skripte, Plug-ins und Apps ohne Kontrolle (CTM-T016) – CRA Threat Matrix</title>
 
-<meta name="description" content="Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat. Mapping auf CRA Anhang I (I.2.b, I.2.f, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta name="description" content="Gateways und HMIs führen Skripte, Container oder Apps aus; Desktop-Werkzeuge laden Plug-ins, Python-Skripte oder Modelle mit eigenem Code – oft ohne Prüfung der Herkunft. Mapping auf CRA Anhang I (I.2.b, I.2.f, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
 <link rel="canonical" href="https://matrix.cyken.de/t/ctm-t016.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
-<meta property="og:title" content="Skripte und Apps ohne Kontrolle (CTM-T016) – CRA Threat Matrix">
-<meta property="og:description" content="Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat. Mapping auf CRA Anhang I (I.2.b, I.2.f, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:title" content="Skripte, Plug-ins und Apps ohne Kontrolle (CTM-T016) – CRA Threat Matrix">
+<meta property="og:description" content="Gateways und HMIs führen Skripte, Container oder Apps aus; Desktop-Werkzeuge laden Plug-ins, Python-Skripte oder Modelle mit eigenem Code – oft ohne Prüfung der Herkunft. Mapping auf CRA Anhang I (I.2.b, I.2.f, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
 <meta property="og:url" content="https://matrix.cyken.de/t/ctm-t016.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Skripte und Apps ohne Kontrolle (CTM-T016)", "description": "Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t016.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Untrusted scripts and apps, T1701.005, T1701.006, TID-302, TID-304, TID-306"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Ausführung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Skripte und Apps ohne Kontrolle", "item": "https://matrix.cyken.de/t/ctm-t016.html"}]}]}</script>
+<link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Skripte, Plug-ins und Apps ohne Kontrolle (CTM-T016)", "description": "Gateways und HMIs führen Skripte, Container oder Apps aus; Desktop-Werkzeuge laden Plug-ins, Python-Skripte oder Modelle mit eigenem Code – oft ohne Prüfung der Herkunft.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t016.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Untrusted scripts, plug-ins and apps, T1701.005, T1701.006, TID-302, TID-304, TID-306"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Ausführung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Skripte, Plug-ins und Apps ohne Kontrolle", "item": "https://matrix.cyken.de/t/ctm-t016.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -46,16 +46,16 @@
   <article class="tech" data-id="CTM-T016">
  <header class="thead">
   <p class="tmeta"><span class="tid">CTM-T016</span><span>Ausführung</span></p>
-  <h1 class="tname" id="h-ctm-t016">Skripte und Apps ohne Kontrolle</h1>
-  <p class="ten" lang="en">Untrusted scripts and apps</p>
-  <ul class="tags"><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: niedrig</li></ul>
+  <h1 class="tname" id="h-ctm-t016">Skripte, Plug-ins und Apps ohne Kontrolle</h1>
+  <p class="ten" lang="en">Untrusted scripts, plug-ins and apps</p>
+  <ul class="tags"><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li>Engineering-Software</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: niedrig</li></ul>
  </header>
- <p class="sum">Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.</p>
- <section><h2>So läuft der Angriff</h2><p>Laufzeitumgebungen wie Python, Node-RED oder Container-Engines sind mächtige Werkzeuge im Feld. Ohne Authentisierung und Signaturprüfung werden sie zur Hintertür mit Systemrechten.</p></section>
+ <p class="sum">Gateways und HMIs führen Skripte, Container oder Apps aus; Desktop-Werkzeuge laden Plug-ins, Python-Skripte oder Modelle mit eigenem Code – oft ohne Prüfung der Herkunft.</p>
+ <section><h2>So läuft der Angriff</h2><p>Laufzeitumgebungen wie Python, Node-RED, Container-Engines oder Plug-in-Schnittstellen sind mächtige Werkzeuge. Ohne Authentisierung, Signaturprüfung und Isolation werden sie zur Hintertür – im Feld mit Systemrechten, auf dem Engineering-PC mit den Rechten des Benutzers.</p></section>
  <section><h2>Aus der Praxis</h2><ul class="ex"><li>Node-RED: Laut Dokumentation ist der Editor standardmäßig nicht gesichert – wer die IP erreicht, kann Änderungen ausrollen. <a href="https://nodered.org/docs/user-guide/runtime/securing-node-red" rel="noopener">Quelle</a></li></ul></section>
  <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-b.html">I.2.b</a> <span><b>Sicher ab Werk</b> – Das Produkt startet mit einer sicheren Standardkonfiguration und lässt sich in den Ursprungszustand zurücksetzen.</span></li><li><a class="chip" href="../anforderung/i-2-f.html">I.2.f</a> <span><b>Integrität</b> – Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</span></li><li><a class="chip" href="../anforderung/i-2-k.html">I.2.k</a> <span><b>Auswirkungen begrenzen</b> – Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.</span></li></ul></section>
- <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Apps und Skripte nur signiert und rollenbasiert installieren.</li><li>Laufzeitumgebungen isolieren: Container oder Sandbox ohne root.</li><li>Editor- und Management-Oberflächen ab Werk schützen.</li></ul></section>
- <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Installation unsignierter Apps oder Flows versuchen.</li><li>Ausbruch aus Sandbox oder Container prüfen.</li><li>Rechte der Laufzeitumgebung analysieren.</li></ul>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Apps, Plug-ins und Skripte nur signiert und rollenbasiert installieren.</li><li>Laufzeitumgebungen isolieren: Container, Sandbox oder eigener Prozess ohne Rechte.</li><li>Editor- und Management-Oberflächen ab Werk schützen.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Installation unsignierter Apps, Flows oder Plug-ins versuchen.</li><li>Ausbruch aus Sandbox, Container oder Worker-Prozess prüfen.</li><li>Rechte der Laufzeitumgebung analysieren.</li></ul>
   <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
  </section>
  <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">EDR 2.4</span> Mobiler Code</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T1701/005/" rel="noopener">T1701.005</a> Command and Scripting Interpreter: Python</li><li><a class="code" href="https://attack.mitre.org/techniques/T1701/006/" rel="noopener">T1701.006</a> Command and Scripting Interpreter: JavaScript</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-302.html" rel="noopener">TID-302</a> Install Untrusted Application</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-304.html" rel="noopener">TID-304</a> Manipulate Runtime Environment</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-306.html" rel="noopener">TID-306</a> Sandboxed Environments Escaped</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/306.html" rel="noopener">CWE-306</a> Missing Authentication for Critical Function</li></ul></dd></dl></section>
@@ -83,7 +83,7 @@
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.3 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.4 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>

@@ -2,7 +2,7 @@
  "meta": {
   "name": "CRA Threat Matrix",
   "tagline": "Angriffe auf industrielle Produkte – gemappt auf den Cyber Resilience Act",
-  "version": "0.3",
+  "version": "0.4",
   "updated": "2026-12-16",
   "publisher": "CYKEN GmbH",
   "publisher_url": "https://www.cyken.de",
@@ -395,7 +395,8 @@
   "T1701.005": "Command and Scripting Interpreter: Python",
   "T1701.006": "Command and Scripting Interpreter: JavaScript",
   "T1498": "Network Denial of Service (Enterprise)",
-  "T0860": "Wireless Compromise"
+  "T0860": "Wireless Compromise",
+  "T0863": "User Execution"
  },
  "emb3d": {
   "TID-101": "Power Consumption Analysis Side Channel",
@@ -468,6 +469,7 @@
   "CWE-78": "OS Command Injection",
   "CWE-79": "Cross-site Scripting",
   "CWE-121": "Stack-based Buffer Overflow",
+  "CWE-125": "Out-of-bounds Read",
   "CWE-200": "Exposure of Sensitive Information to an Unauthorized Actor",
   "CWE-212": "Improper Removal of Sensitive Information Before Storage or Transfer",
   "CWE-250": "Execution with Unnecessary Privileges",
@@ -487,6 +489,7 @@
   "CWE-347": "Improper Verification of Cryptographic Signature",
   "CWE-352": "Cross-Site Request Forgery",
   "CWE-400": "Uncontrolled Resource Consumption",
+  "CWE-416": "Use After Free",
   "CWE-427": "Uncontrolled Search Path Element",
   "CWE-494": "Download of Code Without Integrity Check",
   "CWE-502": "Deserialization of Untrusted Data",
@@ -578,17 +581,18 @@
   {
    "id": "CTM-T002",
    "tactic": "TA01",
-   "name": "Firmware analysieren",
-   "en": "Firmware acquisition and analysis",
+   "name": "Firmware und Software analysieren",
+   "en": "Firmware and software analysis",
    "comps": [
     "sps",
     "gateway",
-    "hmi"
+    "hmi",
+    "eng"
    ],
    "access": "Internet",
    "effort": "niedrig",
-   "summary": "Angreifer laden die Firmware von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.",
-   "how": "Werkzeuge wie binwalk oder EMBA entpacken ein Image in Minuten. Darin finden sich oft veraltete Bibliotheken, fest codierte Passwörter, private Schlüssel und Debug-Funktionen. Die Analyse hinterlässt beim Hersteller keine Spuren.",
+   "summary": "Angreifer laden Firmware oder Installer von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.",
+   "how": "Werkzeuge wie binwalk oder EMBA entpacken ein Firmware-Image in Minuten; Decompiler wie ILSpy oder Ghidra machen aus Desktop-Software lesbaren Code. Darin finden sich oft veraltete Bibliotheken, fest codierte Passwörter, private Schlüssel und Debug-Funktionen. Die Analyse hinterlässt beim Hersteller keine Spuren.",
    "examples": [
     {
      "t": "Siemens S7-1500 (2022): Claroty las die verschlüsselte Firmware über direkten Speicherzugriff aus, kartierte ihre Funktionen und fand so einen globalen privaten Schlüssel (CVE-2022-38465).",
@@ -619,12 +623,13 @@
     "CWE-200"
    ],
    "mit": [
-    "Keine Geheimnisse im Firmware-Image: Schlüssel pro Gerät, abgelegt im Secure Element.",
+    "Keine Geheimnisse in Firmware oder Installern: Schlüssel pro Gerät im Secure Element, pro Installation im Schlüsselspeicher des Betriebssystems.",
     "SBOM pflegen und laufend gegen CVE-Feeds abgleichen.",
-    "Firmware-Images zusätzlich verschlüsseln – als Ergänzung, nie als einziger Schutz."
+    "Firmware-Images zusätzlich verschlüsseln, Software verschleiern – als Ergänzung, nie als einziger Schutz."
    ],
    "tests": [
     "Die eigene Firmware wie ein Angreifer analysieren: entpacken, nach Secrets suchen, Binär-SCA.",
+    "Installer und Binaries dekompilieren (z. B. ILSpy für .NET, Ghidra) und nach Geheimnissen und Debug-Funktionen durchsuchen.",
     "SBOM gegen CVE-Datenbanken abgleichen.",
     "Prüfen, ob Debug-Builds oder Testschlüssel ausgeliefert werden."
    ],
@@ -828,7 +833,7 @@
    ],
    "rule": {
     "when": "ics|fbus",
-    "not": "",
+    "not": "sw",
     "imp": 3,
     "proc": true,
     "pre": false,
@@ -1330,12 +1335,13 @@
    "comps": [
     "gateway",
     "hmi",
-    "sps"
+    "sps",
+    "eng"
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Eine Eingabe, etwa ein Hostname im Diagnose-Ping, landet ungeprüft in einem Shell-Befehl.",
-   "how": "Funktionen wie Ping, Traceroute, NTP oder Zertifikatsimport rufen intern Systembefehle auf. Ein eingeschleustes Semikolon genügt, und der Angreifer führt eigene Befehle aus – meist mit den Rechten des Webservers.",
+   "summary": "Eine Eingabe, etwa ein Hostname im Diagnose-Ping oder ein Dateiname aus einem Projekt, landet ungeprüft in einem Shell-Befehl.",
+   "how": "Funktionen wie Ping, Traceroute, NTP oder Zertifikatsimport rufen intern Systembefehle auf; Desktop-Werkzeuge starten Compiler, Skripte oder Hilfsprogramme mit Namen und Parametern aus Projektdateien. Ein eingeschleustes Semikolon oder Und-Zeichen genügt, und der Angreifer führt eigene Befehle aus – mit den Rechten des aufrufenden Prozesses.",
    "examples": [
     {
      "t": "OS Command Injection (CWE-78) steht seit Jahren in den CWE Top 25 der gefährlichsten Schwachstellen.",
@@ -1362,17 +1368,17 @@
     "CWE-78"
    ],
    "mit": [
-    "Keine Shell-Aufrufe mit Nutzereingaben – Bibliotheksfunktionen statt system().",
+    "Keine Shell-Aufrufe mit fremden Daten – Bibliotheksfunktionen statt system(); Prozesse ohne Shell und mit Argumentliste starten.",
     "Eingaben strikt per Allowlist prüfen.",
     "Dienste mit minimalen Rechten betreiben."
    ],
    "tests": [
     "Injection-Tests gegen alle Diagnose- und Importfunktionen.",
-    "Code-Review auf system()- und popen()-Aufrufe.",
-    "Web- und CLI-Parameter fuzzen."
+    "Code-Review auf system()-, popen()- und Process.Start-Aufrufe mit Shell.",
+    "Web- und CLI-Parameter sowie Projektfelder fuzzen."
    ],
    "rule": {
-    "when": "web|rem|cld & lin",
+    "when": "web|rem|cld & lin ; sw & file|ext",
     "not": "",
     "imp": 3,
     "proc": false,
@@ -1452,7 +1458,7 @@
     "adj": false,
     "wmin": 1
    },
-   "note": "",
+   "note": "Für Speicherfehler beim Öffnen präparierter Dateien siehe CTM-T056.",
    "slug": "ctm-t014"
   },
   {
@@ -1532,16 +1538,17 @@
   {
    "id": "CTM-T016",
    "tactic": "TA04",
-   "name": "Skripte und Apps ohne Kontrolle",
-   "en": "Untrusted scripts and apps",
+   "name": "Skripte, Plug-ins und Apps ohne Kontrolle",
+   "en": "Untrusted scripts, plug-ins and apps",
    "comps": [
     "gateway",
-    "hmi"
+    "hmi",
+    "eng"
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Edge-Gateways und HMIs führen Skripte, Container oder Apps aus – oft ohne Prüfung, wer sie installiert hat.",
-   "how": "Laufzeitumgebungen wie Python, Node-RED oder Container-Engines sind mächtige Werkzeuge im Feld. Ohne Authentisierung und Signaturprüfung werden sie zur Hintertür mit Systemrechten.",
+   "summary": "Gateways und HMIs führen Skripte, Container oder Apps aus; Desktop-Werkzeuge laden Plug-ins, Python-Skripte oder Modelle mit eigenem Code – oft ohne Prüfung der Herkunft.",
+   "how": "Laufzeitumgebungen wie Python, Node-RED, Container-Engines oder Plug-in-Schnittstellen sind mächtige Werkzeuge. Ohne Authentisierung, Signaturprüfung und Isolation werden sie zur Hintertür – im Feld mit Systemrechten, auf dem Engineering-PC mit den Rechten des Benutzers.",
    "examples": [
     {
      "t": "Node-RED: Laut Dokumentation ist der Editor standardmäßig nicht gesichert – wer die IP erreicht, kann Änderungen ausrollen.",
@@ -1571,17 +1578,17 @@
     "CWE-306"
    ],
    "mit": [
-    "Apps und Skripte nur signiert und rollenbasiert installieren.",
-    "Laufzeitumgebungen isolieren: Container oder Sandbox ohne root.",
+    "Apps, Plug-ins und Skripte nur signiert und rollenbasiert installieren.",
+    "Laufzeitumgebungen isolieren: Container, Sandbox oder eigener Prozess ohne Rechte.",
     "Editor- und Management-Oberflächen ab Werk schützen."
    ],
    "tests": [
-    "Installation unsignierter Apps oder Flows versuchen.",
-    "Ausbruch aus Sandbox oder Container prüfen.",
+    "Installation unsignierter Apps, Flows oder Plug-ins versuchen.",
+    "Ausbruch aus Sandbox, Container oder Worker-Prozess prüfen.",
     "Rechte der Laufzeitumgebung analysieren."
    ],
    "rule": {
-    "when": "prog & lin",
+    "when": "prog & lin ; ext",
     "not": "",
     "imp": 2,
     "proc": false,
@@ -1664,17 +1671,18 @@
   {
    "id": "CTM-T018",
    "tactic": "TA05",
-   "name": "Manipuliertes Firmware-Update",
-   "en": "Malicious firmware update",
+   "name": "Manipuliertes Firmware- oder Software-Update",
+   "en": "Malicious firmware or software update",
    "comps": [
     "sps",
     "gateway",
-    "hmi"
+    "hmi",
+    "eng"
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein.",
-   "how": "Prüft das Gerät die Signatur eines Updates nicht oder falsch, nimmt es jedes Image an. Die Schadfirmware überlebt Neustarts, arbeitet unterhalb der Applikationsebene und kann das Gerät dauerhaft unbrauchbar machen.",
+   "summary": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.",
+   "how": "Prüfen Gerät oder Updater die Signatur eines Updates nicht oder falsch, nehmen sie jedes Paket an. Schadfirmware überlebt Neustarts und kann das Gerät dauerhaft unbrauchbar machen; ein manipulierter Installer läuft auf dem Engineering-PC meist mit Administratorrechten.",
    "examples": [
     {
      "t": "Ukraine (2015): Bösartige Firmware machte Seriell-Ethernet-Wandler in Umspannwerken unbrauchbar (MITRE ATT&CK C0028).",
@@ -1710,14 +1718,14 @@
     "CWE-347"
    ],
    "mit": [
-    "Updates kryptografisch signieren und vor der Installation im Gerät prüfen.",
-    "Die Prüfung im Bootloader verankern (Secure Boot).",
-    "Signaturschlüssel im HSM halten, nie im Gerät."
+    "Updates und Installer kryptografisch signieren und vor der Installation prüfen.",
+    "Bei Geräten die Prüfung im Bootloader verankern (Secure Boot); bei Software den Updater mit minimalen Rechten betreiben.",
+    "Signaturschlüssel im HSM halten, nie im Gerät oder in der Build-Umgebung."
    ],
    "tests": [
-    "Veränderte, unsignierte und falsch signierte Images einspielen.",
+    "Veränderte, unsignierte und falsch signierte Images und Installer einspielen.",
     "Signaturprüfung auf Umgehung testen, z. B. per Header-Manipulation.",
-    "Alle Update-Wege prüfen: Netzwerk, USB, Web."
+    "Alle Update-Wege prüfen: Netzwerk, USB, Web, Update-Server der Software."
    ],
    "rule": {
     "when": "upd",
@@ -1981,17 +1989,18 @@
   {
    "id": "CTM-T023",
    "tactic": "TA06",
-   "name": "Alles läuft als root",
+   "name": "Alles läuft als root oder Administrator",
    "en": "Missing privilege separation",
    "comps": [
     "gateway",
     "hmi",
-    "sps"
+    "sps",
+    "eng"
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Webserver, Protokolldienste und Apps laufen mit vollen Rechten. Jeder Fehler wird zur Vollübernahme.",
-   "how": "Ohne Rechtetrennung braucht der Angreifer keine Rechteausweitung mehr. Eine Lücke im Webserver öffnet direkt Dateisystem, Schlüssel und Steuerfunktionen.",
+   "summary": "Webserver, Protokolldienste, Apps oder Desktop-Werkzeuge laufen mit vollen Rechten. Jeder Fehler wird zur Vollübernahme.",
+   "how": "Ohne Rechtetrennung braucht der Angreifer keine Rechteausweitung mehr. Eine Lücke im Webserver öffnet direkt Dateisystem, Schlüssel und Steuerfunktionen; ein Engineering-Werkzeug, das Administratorrechte verlangt, gibt jeder präparierten Datei den ganzen PC.",
    "examples": [],
    "cra": [
     "I.2.k",
@@ -2012,16 +2021,17 @@
     "CWE-250"
    ],
    "mit": [
-    "Jeder Dienst mit eigenem, minimal berechtigtem Benutzer.",
-    "Isolation per Namespaces, Seccomp oder SELinux/AppArmor.",
+    "Jeder Dienst mit eigenem, minimal berechtigtem Benutzer; Desktop-Software ohne Administratorrechte lauffähig.",
+    "Isolation per Namespaces, Seccomp oder SELinux/AppArmor; unter Windows getrennte Dienstkonten und Prozesse.",
     "Schlüssel nur für die Prozesse lesbar, die sie brauchen."
    ],
    "tests": [
     "Prozess- und Rechte-Review aller laufenden Dienste.",
+    "Prüfen, ob die Software als Standardbenutzer vollständig funktioniert (Manifest, UAC-Anforderung).",
     "Dateirechte auf Schlüssel und Konfiguration prüfen."
    ],
    "rule": {
-    "when": "lin",
+    "when": "lin ; win",
     "not": "",
     "imp": 2,
     "proc": false,
@@ -2103,17 +2113,18 @@
   {
    "id": "CTM-T025",
    "tactic": "TA07",
-   "name": "Firmware-Downgrade",
-   "en": "Firmware rollback",
+   "name": "Firmware- oder Software-Downgrade",
+   "en": "Firmware or software downgrade",
    "comps": [
     "sps",
     "gateway",
-    "hmi"
+    "hmi",
+    "eng"
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Der Angreifer installiert eine ältere, korrekt signierte Firmware mit bekannter Lücke.",
-   "how": "Eine Signaturprüfung allein schützt nicht vor alten Versionen – sie sind ja echt signiert. Ohne Anti-Rollback-Zähler holt sich der Angreifer jede bereits geschlossene Lücke zurück.",
+   "summary": "Der Angreifer installiert eine ältere, korrekt signierte Firmware oder Software-Version mit bekannter Lücke.",
+   "how": "Eine Signaturprüfung allein schützt nicht vor alten Versionen – sie sind ja echt signiert. Ohne Anti-Rollback-Zähler oder Versionsprüfung im Updater holt sich der Angreifer jede bereits geschlossene Lücke zurück.",
    "examples": [],
    "cra": [
     "I.2.c",
@@ -2133,13 +2144,13 @@
     "CWE-1328"
    ],
    "mit": [
-    "Monotonen Sicherheitszähler (Security Version Number) in OTP oder Secure Element führen.",
+    "Monotonen Sicherheitszähler (Security Version Number) in OTP oder Secure Element führen; Updater der Software lehnt ältere Sicherheitsstände ab.",
     "Downgrade nur mit ausdrücklicher, protokollierter Freigabe.",
     "Bekannt verwundbare Versionen sperren."
    ],
    "tests": [
-    "Ältere, signierte Firmware einspielen.",
-    "Prüfen, ob sich der Sicherheitszähler manipulieren lässt."
+    "Ältere, signierte Firmware oder Installer einspielen.",
+    "Prüfen, ob sich der Sicherheitszähler oder die Versionsprüfung manipulieren lässt."
    ],
    "rule": {
     "when": "upd",
@@ -3389,7 +3400,7 @@
    ],
    "rule": {
     "when": "ics|web|rem|prog",
-    "not": "",
+    "not": "sw",
     "imp": 2,
     "proc": true,
     "pre": false,
@@ -3615,7 +3626,7 @@
    "examples": [
     {
      "t": "Siemens TIA Portal / STEP 7 (2024): BinaryFormatter verarbeitet nutzerkontrollierte Eingaben ohne ausreichende Einschränkung (ICSA-24-193-17).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-24-193-17"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-193-17"
     },
     {
      "t": "Rockwell ISaGRAF Workbench (2022): Deserialisierung nicht vertrauenswürdiger Daten, Codeausführung nach Nutzerinteraktion (CVE-2022-1118).",
@@ -3638,7 +3649,9 @@
     "SI-2",
     "SVV-3"
    ],
-   "attack": [],
+   "attack": [
+    "T0863"
+   ],
    "emb3d": [],
    "cwe": [
     "CWE-502"
@@ -3654,7 +3667,7 @@
     "Dateiformate und Schnittstellen fuzzen."
    ],
    "rule": {
-    "when": "sw|hmi ; cld|web",
+    "when": "file|ext ; cld|web",
     "not": "",
     "imp": 3,
     "proc": false,
@@ -3682,7 +3695,7 @@
    "examples": [
     {
      "t": "Schneider Electric EcoStruxure Machine Expert (2025): Untergeschobene Konfiguration führt zum Laden einer schädlichen DLL mit erhöhten Rechten (ICSA-25-037-02).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-25-037-02"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-037-02"
     },
     {
      "t": "Mitsubishi Electric CNC-Software (2025): Setup-Launcher lädt eine schädliche DLL (ICSA-25-205-01).",
@@ -3720,7 +3733,7 @@
     "Installer und Dienste auf Ladepfade untersuchen."
    ],
    "rule": {
-    "when": "sw|hmi",
+    "when": "win",
     "not": "",
     "imp": 2,
     "proc": false,
@@ -3749,7 +3762,7 @@
    "examples": [
     {
      "t": "Wibu CodeMeter Runtime (2023): Heap-Überlauf im Lizenzdienst, verbreitet in vielen Industrieprodukten; kann zur Rechteausweitung führen (CVE-2023-3935, ICSA-23-257-06).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-23-257-06"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-23-257-06"
     },
     {
      "t": "Schneider Electric EcoStruxure Process Expert (2025): Unzureichende Rechteverwaltung in zwei Diensten auf der Engineering-Workstation (ICSA-25-079-01).",
@@ -3791,7 +3804,7 @@
     "Schnittstellen der Dienste als normaler Benutzer ansprechen und fuzzen."
    ],
    "rule": {
-    "when": "sw|hmi",
+    "when": "svc",
     "not": "",
     "imp": 3,
     "proc": false,
@@ -3820,10 +3833,6 @@
     {
      "t": "Siemens Engineering Platforms (2025): Named Pipe für alle lokalen Benutzer zugänglich, Eingaben ungeprüft deserialisiert (CVE-2024-54678, ICSA-25-226-03).",
      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-03"
-    },
-    {
-     "t": "Honeywell IQ MultiAccess (Update-Dienst): Named Pipe mit NULL-DACL ermöglichte Codeausführung mit SYSTEM-Rechten.",
-     "url": "https://atos.net/en/lp/cybershield/local-privilege-escalation-in-honeywell-iq-multiaccess-update-service"
     }
    ],
    "cra": [
@@ -3856,7 +3865,7 @@
     "Kanäle als normaler Benutzer ansprechen und fuzzen."
    ],
    "rule": {
-    "when": "sw|hmi",
+    "when": "svc ; sw & win",
     "not": "",
     "imp": 2,
     "proc": false,
@@ -3889,7 +3898,7 @@
     },
     {
      "t": "IDEC WindLDR und WindO/I-NV4 (2024): Benutzer-Zugangsdaten im Klartext (CVE-2024-41716, ICSA-24-263-03).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-24-263-03"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-263-03"
     },
     {
      "t": "Hitachi Energy PCM600 (2022): Zugangsdaten der Schutzgeräte im Klartext in Datenbank und Backup (ICSA-22-333-02).",
@@ -4047,7 +4056,9 @@
     "SI-2",
     "SVV-3"
    ],
-   "attack": [],
+   "attack": [
+    "T0863"
+   ],
    "emb3d": [],
    "cwe": [
     "CWE-611"
@@ -4062,7 +4073,7 @@
     "SAST-Regeln für unsichere XML-Verarbeitung aktivieren (z. B. Roslyn CA3075, CA3077)."
    ],
    "rule": {
-    "when": "sw|hmi ; web|cld",
+    "when": "file ; web|cld",
     "not": "",
     "imp": 2,
     "proc": false,
@@ -4073,6 +4084,77 @@
    },
    "note": "Siehe auch CTM-T037: Auch Daten, die von einem Gerät zurückkommen, sind nicht vertrauenswürdig.",
    "slug": "ctm-t055"
+  },
+  {
+   "id": "CTM-T056",
+   "tactic": "TA04",
+   "name": "Speicherfehler beim Öffnen präparierter Dateien",
+   "en": "Memory corruption via crafted files",
+   "comps": [
+    "eng",
+    "hmi"
+   ],
+   "access": "Netzwerk",
+   "effort": "mittel",
+   "summary": "Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.",
+   "how": "Engineering-Werkzeuge lesen viele binäre und textbasierte Formate. Fehlt eine Längen- oder Grenzprüfung, schreibt der Parser außerhalb des Puffers. Es reicht, dass ein Nutzer die Datei öffnet – per E-Mail, über einen Fileserver oder von einem Zulieferer. Diese Fehlerklasse taucht in Advisories zu Engineering-Software besonders häufig auf.",
+   "examples": [
+    {
+     "t": "FATEK FvDesigner (2022): Out-of-bounds-Write beim Verarbeiten von Projektdateien ermöglicht Codeausführung, wenn ein Nutzer eine präparierte Datei öffnet (ICSA-22-237-01).",
+     "url": "https://us-cert.cisa.gov/ics/advisories/icsa-22-237-01"
+    },
+    {
+     "t": "Horner Automation Cscape (2021): Fehlende Prüfung beim Parsen von Projektdateien führt zu Out-of-bounds-Write und Codeausführung (ICSA-21-224-02).",
+     "url": "https://us-cert.cisa.gov/ics/advisories/icsa-21-224-02"
+    },
+    {
+     "t": "LS Electric GMWin 4 (2025): Out-of-bounds-Write, Out-of-bounds-Read und Heap-Überlauf beim Parsen von PRJ-Dateien (ICSA-25-168-02).",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-168-02"
+    }
+   ],
+   "cra": [
+    "I.2.a",
+    "I.2.f",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 3.5"
+   ],
+   "iec41": [
+    "SI-2",
+    "SVV-3"
+   ],
+   "attack": [
+    "T0863"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-787",
+    "CWE-125",
+    "CWE-416"
+   ],
+   "mit": [
+    "Längen und Indizes aus Dateien immer prüfen; sichere Container statt roher Puffer.",
+    "Parser in einem eigenen Prozess ohne Rechte ausführen.",
+    "Compiler-Härtung aktivieren (ASLR, DEP/NX, Control Flow Guard, Stack-Schutz); neue Parser in speichersicheren Sprachen."
+   ],
+   "tests": [
+    "Jedes Dateiformat fuzzen (libFuzzer, AFL++, WinAFL) – mit Sanitizern (ASan, UBSan).",
+    "Härtungsflags der Binaries prüfen (checksec, BinSkim).",
+    "Abstürze auf Ausnutzbarkeit analysieren und als Regressionstest aufnehmen."
+   ],
+   "rule": {
+    "when": "file",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "Abgrenzung: CTM-T014 betrifft Netzwerk-Eingaben, CTM-T021 manipulierte Projektinhalte, CTM-T049 Deserialisierung.",
+   "slug": "ctm-t056"
   }
  ],
  "chains": [
@@ -4340,7 +4422,10 @@
      "upd",
      "prog",
      "ctrl",
-     "safe"
+     "safe",
+     "file",
+     "ext",
+     "svc"
     ]
    },
    {
@@ -4350,7 +4435,8 @@
      "lin",
      "oss",
      "ics",
-     "keys"
+     "keys",
+     "win"
     ]
    }
   ],
@@ -4440,7 +4526,7 @@
     "short": "App"
    },
    "upd": {
-    "label": "Firmware-Update im Feld",
+    "label": "Update-Funktion im Feld (Firmware oder Software)",
     "short": "Updates im Feld"
    },
    "prog": {
@@ -4468,8 +4554,24 @@
     "short": "Industrieprotokolle"
    },
    "keys": {
-    "label": "Schlüssel oder Zertifikate im Gerät",
-    "short": "Schlüssel im Gerät"
+    "label": "Schlüssel oder Zertifikate im Produkt",
+    "short": "Schlüssel im Produkt"
+   },
+   "file": {
+    "label": "Öffnet Dateien von Dritten (Projekte, Modelle, Importe)",
+    "short": "Fremddateien"
+   },
+   "ext": {
+    "label": "Lädt Fremdcode (Plug-ins, Skripte, Modelle mit Code, DLLs)",
+    "short": "Fremdcode"
+   },
+   "svc": {
+    "label": "Hintergrunddienst mit erhöhten Rechten (Lizenz, Update, Treiber)",
+    "short": "Dienst mit Rechten"
+   },
+   "win": {
+    "label": "Windows",
+    "short": "Windows"
    }
   },
   "presets": {
@@ -4521,7 +4623,8 @@
     "lin",
     "oss",
     "ics",
-    "keys"
+    "keys",
+    "file"
    ],
    "fd": [
     "ot",
@@ -4543,7 +4646,11 @@
     "prog",
     "oss",
     "ics",
-    "keys"
+    "keys",
+    "file",
+    "ext",
+    "svc",
+    "win"
    ]
   },
   "exposure": {
