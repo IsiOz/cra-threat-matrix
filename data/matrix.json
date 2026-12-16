@@ -1682,7 +1682,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.",
-   "how": "Prüft das Gerät oder der Updater der Software die Signatur eines Updates nicht oder falsch, nimmt er jedes Paket an. Schadfirmware überlebt Neustarts und kann das Gerät dauerhaft unbrauchbar machen; ein manipulierter Installer läuft auf dem Engineering-PC meist mit Administratorrechten.",
+   "how": "Prüfen Gerät oder Updater die Signatur eines Updates nicht oder falsch, nehmen sie jedes Paket an. Schadfirmware überlebt Neustarts und kann das Gerät dauerhaft unbrauchbar machen; ein manipulierter Installer läuft auf dem Engineering-PC meist mit Administratorrechten.",
    "examples": [
     {
      "t": "Ukraine (2015): Bösartige Firmware machte Seriell-Ethernet-Wandler in Umspannwerken unbrauchbar (MITRE ATT&CK C0028).",
@@ -3626,7 +3626,7 @@
    "examples": [
     {
      "t": "Siemens TIA Portal / STEP 7 (2024): BinaryFormatter verarbeitet nutzerkontrollierte Eingaben ohne ausreichende Einschränkung (ICSA-24-193-17).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-24-193-17"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-193-17"
     },
     {
      "t": "Rockwell ISaGRAF Workbench (2022): Deserialisierung nicht vertrauenswürdiger Daten, Codeausführung nach Nutzerinteraktion (CVE-2022-1118).",
@@ -3695,7 +3695,7 @@
    "examples": [
     {
      "t": "Schneider Electric EcoStruxure Machine Expert (2025): Untergeschobene Konfiguration führt zum Laden einer schädlichen DLL mit erhöhten Rechten (ICSA-25-037-02).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-25-037-02"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-037-02"
     },
     {
      "t": "Mitsubishi Electric CNC-Software (2025): Setup-Launcher lädt eine schädliche DLL (ICSA-25-205-01).",
@@ -3762,7 +3762,7 @@
    "examples": [
     {
      "t": "Wibu CodeMeter Runtime (2023): Heap-Überlauf im Lizenzdienst, verbreitet in vielen Industrieprodukten; kann zur Rechteausweitung führen (CVE-2023-3935, ICSA-23-257-06).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-23-257-06"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-23-257-06"
     },
     {
      "t": "Schneider Electric EcoStruxure Process Expert (2025): Unzureichende Rechteverwaltung in zwei Diensten auf der Engineering-Workstation (ICSA-25-079-01).",
@@ -3833,10 +3833,6 @@
     {
      "t": "Siemens Engineering Platforms (2025): Named Pipe für alle lokalen Benutzer zugänglich, Eingaben ungeprüft deserialisiert (CVE-2024-54678, ICSA-25-226-03).",
      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-03"
-    },
-    {
-     "t": "Honeywell IQ MultiAccess (Update-Dienst): Named Pipe mit NULL-DACL ermöglichte Codeausführung mit SYSTEM-Rechten.",
-     "url": "https://atos.net/en/lp/cybershield/local-privilege-escalation-in-honeywell-iq-multiaccess-update-service"
     }
    ],
    "cra": [
@@ -3902,7 +3898,7 @@
     },
     {
      "t": "IDEC WindLDR und WindO/I-NV4 (2024): Benutzer-Zugangsdaten im Klartext (CVE-2024-41716, ICSA-24-263-03).",
-     "url": "https://cisa.gov/news-events/ics-advisories/icsa-24-263-03"
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-263-03"
     },
     {
      "t": "Hitachi Energy PCM600 (2022): Zugangsdaten der Schutzgeräte im Klartext in Datenbank und Backup (ICSA-22-333-02).",
@@ -4101,7 +4097,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.",
-   "how": "Engineering-Werkzeuge lesen viele binäre und textbasierte Formate. Fehlt eine Längen- oder Grenzprüfung, schreibt der Parser außerhalb des Puffers. Es reicht, dass ein Nutzer die Datei öffnet, die per E-Mail, Fileserver oder Zulieferer kommt. Das ist die häufigste Schwachstellenklasse in Advisories zu Engineering-Software.",
+   "how": "Engineering-Werkzeuge lesen viele binäre und textbasierte Formate. Fehlt eine Längen- oder Grenzprüfung, schreibt der Parser außerhalb des Puffers. Es reicht, dass ein Nutzer die Datei öffnet – per E-Mail, über einen Fileserver oder von einem Zulieferer. Diese Fehlerklasse taucht in Advisories zu Engineering-Software besonders häufig auf.",
    "examples": [
     {
      "t": "FATEK FvDesigner (2022): Out-of-bounds-Write beim Verarbeiten von Projektdateien ermöglicht Codeausführung, wenn ein Nutzer eine präparierte Datei öffnet (ICSA-22-237-01).",

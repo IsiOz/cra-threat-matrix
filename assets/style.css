@@ -272,7 +272,7 @@ dl.refs .code{font-size:13.5px;margin-right:4px}
 .phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-bottom:14px}
 .phead h2{margin:0;font-size:28px}
 .phead p{margin:0;color:var(--mut);font-size:16px;max-width:80ch}
-.pq{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.pq{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;min-width:0}
 .pq legend{font-weight:600;font-size:15px;margin:0 0 8px;padding:0}
 .phint{flex-basis:100%;margin:-2px 0 4px;font-size:14px;line-height:1.45;color:var(--mut)}
 .opt{position:relative;display:inline-flex}
