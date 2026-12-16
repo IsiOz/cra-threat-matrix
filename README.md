@@ -1,7 +1,7 @@
 # CRA Threat Matrix
 
-Offene Wissensbasis mit **56 Angriffstechniken gegen industrielle Produkte** (SPS, Gateways, HMIs, Feldgeräte,
-Engineering-Software, Backends) – gemappt auf den **Cyber Resilience Act** (Verordnung (EU) 2024/2847, Anhang I),
+Offene Wissensbasis mit **58 Angriffstechniken gegen industrielle Produkte** (SPS, Gateways, HMIs, Feldgeräte,
+Engineering-Software, Backends, Luft- und Raumfahrt) – gemappt auf den **Cyber Resilience Act** (Verordnung (EU) 2024/2847, Anhang I),
 **IEC 62443-4-2**, **MITRE ATT&CK® for ICS** und **MITRE EMB3D™**.
 
 **Produkt-Check (neu in v0.2):** Produktart wählen, Annahmen anpassen – die Seite bewertet jede Technik für das eigene
@@ -12,6 +12,11 @@ offen in `data/matrix.json` (Feld `rule`, Modell unter `profile`).
 
 Zu jeder Technik: Mechanismus, Praxisfall mit Quelle, CRA-Anforderung, Gegenmaßnahmen im Design und der Test,
 der den Schutz nachweist. Dazu acht reale Angriffsketten (Stuxnet, Ukraine 2015, Triton, Viasat u. a.).
+
+**Luft- und Raumfahrt (neu in v0.5):** Produktart für Bodensegment, Terminals, Drohnen und Bordkomponenten,
+Optionen für Funk-Steuerstrecken und GNSS, dazu CTM-T057 (Funk-Steuerbefehle fälschen oder wiederholen) und
+CTM-T058 (GNSS-Täuschung und -Störung) mit Verweis auf SPARTA. Zertifizierte Luftfahrtprodukte nach
+Verordnung (EU) 2018/1139 sind vom CRA ausgenommen.
 
 Live: https://matrix.cyken.de · Herausgeber: [CYKEN GmbH](https://www.cyken.de)
 
