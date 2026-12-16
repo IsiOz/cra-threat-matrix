@@ -5,15 +5,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Manipuliertes Firmware-Update (CTM-T018) – CRA Threat Matrix</title>
+<title>Manipuliertes Firmware- oder Software-Update (CTM-T018) – CRA Threat Matrix</title>
 
-<meta name="description" content="Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein. Mapping auf CRA Anhang I (I.2.c, I.2.f, II.7), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta name="description" content="Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein. Mapping auf CRA Anhang I (I.2.c, I.2.f, II.7), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
 <link rel="canonical" href="https://matrix.cyken.de/t/ctm-t018.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
-<meta property="og:title" content="Manipuliertes Firmware-Update (CTM-T018) – CRA Threat Matrix">
-<meta property="og:description" content="Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein. Mapping auf CRA Anhang I (I.2.c, I.2.f, II.7), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:title" content="Manipuliertes Firmware- oder Software-Update (CTM-T018) – CRA Threat Matrix">
+<meta property="og:description" content="Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein. Mapping auf CRA Anhang I (I.2.c, I.2.f, II.7), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
 <meta property="og:url" content="https://matrix.cyken.de/t/ctm-t018.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Manipuliertes Firmware-Update (CTM-T018)", "description": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t018.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Malicious firmware update, T1693.001, T1693.002, T0800, TID-211, TID-213, TID-212"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Persistenz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Manipuliertes Firmware-Update", "item": "https://matrix.cyken.de/t/ctm-t018.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Manipuliertes Firmware- oder Software-Update (CTM-T018)", "description": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t018.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Malicious firmware or software update, T1693.001, T1693.002, T0800, TID-211, TID-213, TID-212"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Persistenz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Manipuliertes Firmware- oder Software-Update", "item": "https://matrix.cyken.de/t/ctm-t018.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -46,22 +46,22 @@
   <article class="tech" data-id="CTM-T018">
  <header class="thead">
   <p class="tmeta"><span class="tid">CTM-T018</span><span>Persistenz</span></p>
-  <h1 class="tname" id="h-ctm-t018">Manipuliertes Firmware-Update</h1>
-  <p class="ten" lang="en">Malicious firmware update</p>
-  <ul class="tags"><li>SPS &amp; Controller</li><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: mittel</li></ul>
+  <h1 class="tname" id="h-ctm-t018">Manipuliertes Firmware- oder Software-Update</h1>
+  <p class="ten" lang="en">Malicious firmware or software update</p>
+  <ul class="tags"><li>SPS &amp; Controller</li><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li>Engineering-Software</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: mittel</li></ul>
  </header>
- <p class="sum">Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware ein.</p>
- <section><h2>So läuft der Angriff</h2><p>Prüft das Gerät die Signatur eines Updates nicht oder falsch, nimmt es jedes Image an. Die Schadfirmware überlebt Neustarts, arbeitet unterhalb der Applikationsebene und kann das Gerät dauerhaft unbrauchbar machen.</p></section>
+ <p class="sum">Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.</p>
+ <section><h2>So läuft der Angriff</h2><p>Prüft das Gerät oder der Updater der Software die Signatur eines Updates nicht oder falsch, nimmt er jedes Paket an. Schadfirmware überlebt Neustarts und kann das Gerät dauerhaft unbrauchbar machen; ein manipulierter Installer läuft auf dem Engineering-PC meist mit Administratorrechten.</p></section>
  <section><h2>Aus der Praxis</h2><ul class="ex"><li>Ukraine (2015): Bösartige Firmware machte Seriell-Ethernet-Wandler in Umspannwerken unbrauchbar (MITRE ATT&amp;CK C0028). <a href="https://attack.mitre.org/campaigns/C0028/" rel="noopener">Quelle</a></li><li>OT:ICEFALL (2022): Unsichere Firmware-Updates sind eine der vier Fehlerklassen (Forescout). <a href="https://www.forescout.com/research-labs/ot-icefall/" rel="noopener">Quelle</a></li></ul></section>
  <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-c.html">I.2.c</a> <span><b>Updatefähigkeit</b> – Schwachstellen lassen sich mit Sicherheitsupdates beheben – wo sinnvoll automatisch, mit einfacher Opt-out-Möglichkeit.</span></li><li><a class="chip" href="../anforderung/i-2-f.html">I.2.f</a> <span><b>Integrität</b> – Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</span></li><li><a class="chip" href="../anforderung/ii-7.html">II.7</a> <span><b>Sichere Update-Verteilung</b> – Mechanismen verteilen Updates sicher und zeitnah, bei Sicherheitsupdates wo anwendbar automatisch.</span></li></ul></section>
- <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Updates kryptografisch signieren und vor der Installation im Gerät prüfen.</li><li>Die Prüfung im Bootloader verankern (Secure Boot).</li><li>Signaturschlüssel im HSM halten, nie im Gerät.</li></ul></section>
- <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Veränderte, unsignierte und falsch signierte Images einspielen.</li><li>Signaturprüfung auf Umgehung testen, z. B. per Header-Manipulation.</li><li>Alle Update-Wege prüfen: Netzwerk, USB, Web.</li></ul>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Updates und Installer kryptografisch signieren und vor der Installation prüfen.</li><li>Bei Geräten die Prüfung im Bootloader verankern (Secure Boot); bei Software den Updater mit minimalen Rechten betreiben.</li><li>Signaturschlüssel im HSM halten, nie im Gerät oder in der Build-Umgebung.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Veränderte, unsignierte und falsch signierte Images und Installer einspielen.</li><li>Signaturprüfung auf Umgehung testen, z. B. per Header-Manipulation.</li><li>Alle Update-Wege prüfen: Netzwerk, USB, Web, Update-Server der Software.</li></ul>
   <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
  </section>
  <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T1693/001/" rel="noopener">T1693.001</a> Modify Firmware: System Firmware</li><li><a class="code" href="https://attack.mitre.org/techniques/T1693/002/" rel="noopener">T1693.002</a> Modify Firmware: Module Firmware</li><li><a class="code" href="https://attack.mitre.org/techniques/T0800/" rel="noopener">T0800</a> Activate Firmware Update Mode</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-211.html" rel="noopener">TID-211</a> Device Allows Unauthenticated Firmware Installation</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-213.html" rel="noopener">TID-213</a> Faulty FW/SW Update Integrity Verification</li><li><a class="code" href="https://emb3d.mitre.org/threats/TID-212.html" rel="noopener">TID-212</a> FW/SW Update Integrity Shared Secrets Extraction</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/494.html" rel="noopener">CWE-494</a> Download of Code Without Integrity Check</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/347.html" rel="noopener">CWE-347</a> Improper Verification of Cryptographic Signature</li></ul></dd></dl></section>
 </article>
   <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t018.html">Link kopieren</button> · <a href="../index.html#ctm-t018">In der Matrix zeigen</a></p>
-  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t050.html">← CTM-T050 DLL-Hijacking und unsichere Suchpfade</a><a href="../t/ctm-t019.html">CTM-T019 Secure Boot umgehen →</a></nav>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t056.html">← CTM-T056 Speicherfehler beim Öffnen präparierter Dateien</a><a href="../t/ctm-t019.html">CTM-T019 Secure Boot umgehen →</a></nav>
  </div>
 </main>
 <section class="band ctaband" aria-labelledby="cta-h">
@@ -83,7 +83,7 @@
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.3 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.4 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>

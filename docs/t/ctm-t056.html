@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Speicherfehler beim Öffnen präparierter Dateien (CTM-T056) – CRA Threat Matrix</title>
+
+<meta name="description" content="Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus. Mapping auf CRA Anhang I (I.2.a, I.2.f, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<link rel="canonical" href="https://matrix.cyken.de/t/ctm-t056.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="Speicherfehler beim Öffnen präparierter Dateien (CTM-T056) – CRA Threat Matrix">
+<meta property="og:description" content="Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus. Mapping auf CRA Anhang I (I.2.a, I.2.f, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:url" content="https://matrix.cyken.de/t/ctm-t056.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=7c8e3884c4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Speicherfehler beim Öffnen präparierter Dateien (CTM-T056)", "description": "Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t056.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Memory corruption via crafted files, T0863"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Ausführung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Speicherfehler beim Öffnen präparierter Dateien", "item": "https://matrix.cyken.de/t/ctm-t056.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#matrix">Matrix</a> › <span>Ausführung</span></nav>
+  <article class="tech" data-id="CTM-T056">
+ <header class="thead">
+  <p class="tmeta"><span class="tid">CTM-T056</span><span>Ausführung</span></p>
+  <h1 class="tname" id="h-ctm-t056">Speicherfehler beim Öffnen präparierter Dateien</h1>
+  <p class="ten" lang="en">Memory corruption via crafted files</p>
+  <ul class="tags"><li>Engineering-Software</li><li>HMI &amp; Panel</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: mittel</li></ul>
+ </header>
+ <p class="sum">Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.</p>
+ <section><h2>So läuft der Angriff</h2><p>Engineering-Werkzeuge lesen viele binäre und textbasierte Formate. Fehlt eine Längen- oder Grenzprüfung, schreibt der Parser außerhalb des Puffers. Es reicht, dass ein Nutzer die Datei öffnet, die per E-Mail, Fileserver oder Zulieferer kommt. Das ist die häufigste Schwachstellenklasse in Advisories zu Engineering-Software.</p></section>
+ <section><h2>Aus der Praxis</h2><ul class="ex"><li>FATEK FvDesigner (2022): Out-of-bounds-Write beim Verarbeiten von Projektdateien ermöglicht Codeausführung, wenn ein Nutzer eine präparierte Datei öffnet (ICSA-22-237-01). <a href="https://us-cert.cisa.gov/ics/advisories/icsa-22-237-01" rel="noopener">Quelle</a></li><li>Horner Automation Cscape (2021): Fehlende Prüfung beim Parsen von Projektdateien führt zu Out-of-bounds-Write und Codeausführung (ICSA-21-224-02). <a href="https://us-cert.cisa.gov/ics/advisories/icsa-21-224-02" rel="noopener">Quelle</a></li><li>LS Electric GMWin 4 (2025): Out-of-bounds-Write, Out-of-bounds-Read und Heap-Überlauf beim Parsen von PRJ-Dateien (ICSA-25-168-02). <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-25-168-02" rel="noopener">Quelle</a></li></ul></section>
+ <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-a.html">I.2.a</a> <span><b>Keine bekannten ausnutzbaren Schwachstellen</b> – Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.</span></li><li><a class="chip" href="../anforderung/i-2-f.html">I.2.f</a> <span><b>Integrität</b> – Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</span></li><li><a class="chip" href="../anforderung/i-2-k.html">I.2.k</a> <span><b>Auswirkungen begrenzen</b> – Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.</span></li></ul><p class="note">Abgrenzung: CTM-T014 betrifft Netzwerk-Eingaben, CTM-T021 manipulierte Projektinhalte, CTM-T049 Deserialisierung.</p></section>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Längen und Indizes aus Dateien immer prüfen; sichere Container statt roher Puffer.</li><li>Parser in einem eigenen Prozess ohne Rechte ausführen.</li><li>Compiler-Härtung aktivieren (ASLR, DEP/NX, Control Flow Guard, Stack-Schutz); neue Parser in speichersicheren Sprachen.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Jedes Dateiformat fuzzen (libFuzzer, AFL++, WinAFL) – mit Sanitizern (ASan, UBSan).</li><li>Härtungsflags der Binaries prüfen (checksec, BinSkim).</li><li>Abstürze auf Ausnutzbarkeit analysieren und als Regressionstest aufnehmen.</li></ul>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
+ </section>
+ <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 3.5</span> Eingabevalidierung</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SI-2</span> Sichere Programmierstandards</li><li><span class="code">SVV-3</span> Schwachstellentests (u. a. Fuzzing)</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0863/" rel="noopener">T0863</a> User Execution</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/787.html" rel="noopener">CWE-787</a> Out-of-bounds Write</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/125.html" rel="noopener">CWE-125</a> Out-of-bounds Read</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/416.html" rel="noopener">CWE-416</a> Use After Free</li></ul></dd></dl></section>
+</article>
+  <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t056.html">Link kopieren</button> · <a href="../index.html#ctm-t056">In der Matrix zeigen</a></p>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t050.html">← CTM-T050 DLL-Hijacking und unsichere Suchpfade</a><a href="../t/ctm-t018.html">CTM-T018 Manipuliertes Firmware- oder Software-Update →</a></nav>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in ftr">
+  <div>
+   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
+  </div>
+  <div>
+   <p class="fh">CRA Threat Matrix</p>
+   <p>Version 0.4 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  </div>
+  <nav aria-label="Rechtliches und Links">
+   <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
+   <a href="https://www.cyken.de/impressum.html">Impressum</a>
+   <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
+   <a href="https://www.cyken.de/">cyken.de</a>
+  </nav>
+  <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js?v=f597e3aeb5" defer></script>
+<script src="../assets/app.js?v=63eee40ee7" defer></script>
+</body>
+</html>
