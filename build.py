@@ -147,7 +147,7 @@ def foot(rel, with_js=True):
  <div class="in ftr">
   <div>
    <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
-   <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:{e(M['contact'])}">{e(M['contact'])}</a></address>
+   <address>CYKEN GmbH<br>Bilker Straße 29a<br>40213 Düsseldorf<br><a href="mailto:{e(M['contact'])}">{e(M['contact'])}</a></address>
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
