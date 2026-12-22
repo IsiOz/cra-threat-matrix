@@ -2,16 +2,16 @@
  "meta": {
   "name": "CRA Threat Matrix",
   "tagline": "Angriffe auf industrielle Produkte – gemappt auf den Cyber Resilience Act",
-  "version": "0.5",
-  "updated": "2026-12-16",
+  "version": "0.6",
+  "updated": "2026-12-22",
   "publisher": "CYKEN GmbH",
-  "publisher_url": "https://www.cyken.de",
+  "publisher_url": "https://cyken.de",
   "site_url": "https://matrix.cyken.de/",
   "repo_url": "https://github.com/IsiOz/cra-threat-matrix",
   "contact": "info@cyken.de",
   "booking_url": "https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&utm_medium=referral&utm_campaign=cra-check",
-  "impressum_url": "https://www.cyken.de/impressum.html",
-  "privacy_url": "https://www.cyken.de/datenschutz.html",
+  "impressum_url": "https://cyken.de/impressum.html",
+  "privacy_url": "https://cyken.de/datenschutz.html",
   "license_data": "CC BY 4.0",
   "license_data_url": "https://creativecommons.org/licenses/by/4.0/deed.de",
   "license_code": "MIT",
@@ -48,13 +48,13 @@
    "id": "TA01",
    "name": "Aufklärung",
    "en": "Reconnaissance",
-   "goal": "Der Angreifer lernt das Produkt kennen: Schnittstellen, Versionen, Schwachstellen."
+   "goal": "Das Produkt wird ausgekundschaftet: Schnittstellen, Versionen, Schwachstellen."
   },
   {
    "id": "TA02",
    "name": "Erstzugriff: Netz",
    "en": "Initial Access: Network",
-   "goal": "Der Angreifer kommt über eine Netzwerkschnittstelle ins Gerät."
+   "goal": "Zugang zum Gerät über eine Netzwerkschnittstelle."
   },
   {
    "id": "TA03",
@@ -66,13 +66,13 @@
    "id": "TA04",
    "name": "Ausführung",
    "en": "Execution",
-   "goal": "Der Angreifer bringt eigenen Code oder eigene Logik zur Ausführung."
+   "goal": "Fremder Code oder fremde Logik kommt zur Ausführung."
   },
   {
    "id": "TA05",
    "name": "Persistenz",
    "en": "Persistence",
-   "goal": "Der Angreifer bleibt – auch nach Neustart und Update."
+   "goal": "Der Zugang bleibt – auch nach Neustart und Update."
   },
   {
    "id": "TA06",
@@ -84,13 +84,13 @@
    "id": "TA07",
    "name": "Tarnung",
    "en": "Evasion",
-   "goal": "Der Angreifer verwischt Spuren und umgeht Schutzmechanismen."
+   "goal": "Spuren werden verwischt und Schutzmechanismen umgangen."
   },
   {
    "id": "TA08",
    "name": "Zugangsdaten & Schlüssel",
    "en": "Credential Access",
-   "goal": "Der Angreifer erbeutet Passwörter, Schlüssel und Zertifikate."
+   "goal": "Passwörter, Schlüssel und Zertifikate werden erbeutet."
   },
   {
    "id": "TA09",
@@ -516,7 +516,9 @@
   "CWE-1357": "Reliance on Insufficiently Trustworthy Component",
   "CWE-1390": "Weak Authentication",
   "CWE-1392": "Use of Default Credentials",
-  "CWE-345": "Insufficient Verification of Data Authenticity"
+  "CWE-345": "Insufficient Verification of Data Authenticity",
+  "CWE-1427": "Improper Neutralization of Input Used for LLM Prompting",
+  "CWE-1039": "Inadequate Detection or Handling of Adversarial Input Perturbations in Automated Recognition Mechanism"
  },
  "techniques": [
   {
@@ -532,8 +534,12 @@
    "access": "Internet",
    "effort": "niedrig",
    "summary": "Suchmaschinen wie Shodan und Censys listen Steuerungen, Gateways und HMIs, die direkt aus dem Internet erreichbar sind.",
-   "how": "Angreifer scannen das Internet nach typischen Industrie-Ports wie Modbus/TCP 502, S7comm 102 oder EtherNet/IP 44818 und nach Web-Oberflächen. Banner verraten Hersteller, Modell und Firmware-Version. Öffnet ein Produkt ab Werk Dienste auf allen Schnittstellen, steht es schnell auf einer Zielliste.",
+   "how": "Automatische Scans suchen im Internet nach typischen Industrie-Ports wie Modbus/TCP 502, S7comm 102 oder EtherNet/IP 44818 und nach Web-Oberflächen. Banner verraten Hersteller, Modell und Firmware-Version. Öffnet ein Produkt ab Werk Dienste auf allen Schnittstellen, steht es schnell auf einer Zielliste.",
    "examples": [
+    {
+     "t": "Kühlanlagen (2026): Über 2.700 Steuerungen eines Herstellers hingen direkt am Internet. Unbefugte verstellten Kühlhäuser in mehreren Ländern Europas (BornCity).",
+     "url": "https://borncity.com/blog/2026/11/22/nachlese-cyberangriffe-auf-kuehlanlagen-und-iot-infrastruktur/"
+    },
     {
      "t": "Unitronics (2023): Vision-Steuerungen waren über TCP 20256 aus dem Internet erreichbar und wurden mit dem Standardpasswort übernommen (CISA AA23-335A).",
      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
@@ -597,7 +603,7 @@
    ],
    "access": "Internet",
    "effort": "niedrig",
-   "summary": "Angreifer laden Firmware oder Installer von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.",
+   "summary": "Firmware oder Installer lassen sich von der Hersteller-Webseite laden oder aus dem Gerät auslesen und offline nach Schwachstellen und Geheimnissen durchsuchen.",
    "how": "Werkzeuge wie binwalk oder EMBA entpacken ein Firmware-Image in Minuten; Decompiler wie ILSpy oder Ghidra machen aus Desktop-Software lesbaren Code. Darin finden sich oft veraltete Bibliotheken, fest codierte Passwörter, private Schlüssel und Debug-Funktionen. Die Analyse hinterlässt beim Hersteller keine Spuren.",
    "examples": [
     {
@@ -634,7 +640,7 @@
     "Firmware-Images zusätzlich verschlüsseln, Software verschleiern – als Ergänzung, nie als einziger Schutz."
    ],
    "tests": [
-    "Die eigene Firmware wie ein Angreifer analysieren: entpacken, nach Secrets suchen, Binär-SCA.",
+    "Die eigene Firmware wie bei einem Angriff analysieren: entpacken, nach Secrets suchen, Binär-SCA.",
     "Installer und Binaries dekompilieren (z. B. ILSpy für .NET, Ghidra) und nach Geheimnissen und Debug-Funktionen durchsuchen.",
     "SBOM gegen CVE-Datenbanken abgleichen.",
     "Prüfen, ob Debug-Builds oder Testschlüssel ausgeliefert werden."
@@ -665,7 +671,7 @@
    "access": "Netzwerk",
    "effort": "niedrig",
    "summary": "Ohne Anmeldung verraten viele Geräte über Industrieprotokolle Modell, Seriennummer, Firmware-Stand und Projektnamen.",
-   "how": "Abfragen wie Modbus Read Device Identification, das Lesen der S7-Systemzustandsliste, EtherNet/IP List Identity oder SNMP mit Standard-Community liefern ein genaues Profil. Mit der Firmware-Version sucht der Angreifer passende Exploits.",
+   "how": "Abfragen wie Modbus Read Device Identification, das Lesen der S7-Systemzustandsliste, EtherNet/IP List Identity oder SNMP mit Standard-Community liefern ein genaues Profil. Zur Firmware-Version finden sich dann passende Exploits.",
    "examples": [
     {
      "t": "Öffentliche Nmap-Skripte wie s7-info, modbus-discover und enip-info automatisieren diese Abfragen."
@@ -727,7 +733,7 @@
    "access": "Netzwerk",
    "effort": "niedrig",
    "summary": "Das Gerät kommt mit einem bekannten Werkspasswort, das im Betrieb oft nie geändert wird.",
-   "how": "Standardpasswörter stehen in Handbüchern und Foren. Der Angreifer meldet sich einfach an – ein Exploit ist nicht nötig. Zusammen mit Internet-Exponierung reicht ein Skript für tausende Geräte.",
+   "how": "Standardpasswörter stehen in Handbüchern und Foren. Die Anmeldung gelingt damit einfach so – ein Exploit ist nicht nötig. Zusammen mit Internet-Exponierung reicht ein Skript für tausende Geräte.",
    "examples": [
     {
      "t": "Unitronics Vision und Samba (2023): Standardpasswort „1111“, ausgenutzt gegen Wasserversorger (CVE-2023-6448).",
@@ -864,7 +870,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Eingebaute Web-Oberflächen für Konfiguration und Diagnose sind oft das schwächste Glied – mit klassischen Web-Fehlern.",
-   "how": "Fehlende Eingabeprüfung, schwaches Session-Handling, CSRF oder Pfadtraversal öffnen Konfiguration und Dateisystem. Läuft der Webserver mit root-Rechten, gehört dem Angreifer das ganze Gerät.",
+   "how": "Fehlende Eingabeprüfung, schwaches Session-Handling, CSRF oder Pfadtraversal öffnen Konfiguration und Dateisystem. Läuft der Webserver mit root-Rechten, ist damit das ganze Gerät übernommen.",
    "examples": [
     {
      "t": "Die EMB3D-Wissensbasis von MITRE führt XSS, SQL Injection, CSRF und Pfadtraversal als eigene Bedrohungen für Embedded-Geräte.",
@@ -937,10 +943,10 @@
    "access": "Internet",
    "effort": "mittel",
    "summary": "Fernwartungszugänge und VPN-Gateways verbinden das Internet direkt mit der Anlage – und werden gezielt angegriffen.",
-   "how": "Angreifer nutzen erbeutete Zugangsdaten oder Schwachstellen in VPN-Produkten. Fehlen Mehrfaktor-Authentisierung und eine Freigabe durch den Betreiber, steht der Weg ins Maschinennetz offen.",
+   "how": "Der Einstieg gelingt mit erbeuteten Zugangsdaten oder über Schwachstellen in VPN-Produkten. Fehlen Mehrfaktor-Authentisierung und eine Freigabe durch den Betreiber, steht der Weg ins Maschinennetz offen.",
    "examples": [
     {
-     "t": "Ukraine (2015): Die Angreifer bedienten Leitsysteme über VPN-Zugänge mit zuvor erbeuteten Zugangsdaten (MITRE ATT&CK C0028).",
+     "t": "Ukraine (2015): Leitsysteme wurden über VPN-Zugänge mit zuvor erbeuteten Zugangsdaten bedient (MITRE ATT&CK C0028).",
      "url": "https://attack.mitre.org/campaigns/C0028/"
     },
     {
@@ -1004,7 +1010,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.",
-   "how": "Oft stammt der Großteil des Codes in einem Embedded-Produkt von Dritten. Wird dort eine Lücke bekannt, sind alle Produkte mit dieser Komponente betroffen – oft ohne Wissen des Herstellers. Angreifer gleichen Versionsnummern mit CVE-Datenbanken ab.",
+   "how": "Oft stammt der Großteil des Codes in einem Embedded-Produkt von Dritten. Wird dort eine Lücke bekannt, sind alle Produkte mit dieser Komponente betroffen – oft ohne Wissen des Herstellers. Ein Abgleich der Versionsnummern mit CVE-Datenbanken zeigt sie.",
    "examples": [
     {
      "t": "URGENT/11 (2019): Stack Overflow beim Parsen von IP-Optionen im VxWorks-Stack, CVSS 9.8 (CVE-2019-12256).",
@@ -1082,7 +1088,7 @@
    "access": "Internet",
    "effort": "niedrig",
    "summary": "Das Produkt erhält keine Sicherheitsupdates mehr oder lässt sich nicht aktualisieren. Bekannte Lücken bleiben für immer offen.",
-   "how": "Angreifer bauen gezielt Botnetze aus Geräten, deren Support ausgelaufen ist. Die Exploits sind öffentlich, ein Patch kommt nie. Industriegeräte laufen oft 15 Jahre und länger.",
+   "how": "Botnetze werden gezielt aus Geräten gebaut, deren Support ausgelaufen ist. Die Exploits sind öffentlich, ein Patch kommt nie. Industriegeräte laufen oft 15 Jahre und länger.",
    "examples": [
     {
      "t": "KV-Botnetz (2024 zerschlagen): Laut US-Justizministerium bestand es überwiegend aus End-of-Life-Routern von Cisco und Netgear, die Volt Typhoon als Tarnnetz nutzte.",
@@ -1148,7 +1154,7 @@
    "access": "Physisch",
    "effort": "niedrig",
    "summary": "Offene Debug- und Konsolen-Schnittstellen auf der Platine geben direkten Zugriff auf Speicher, Bootloader oder eine root-Shell.",
-   "how": "Der Angreifer öffnet das Gehäuse, findet Testpunkte und schließt einen günstigen Adapter an. Ist JTAG oder SWD nicht gesperrt, liest er Speicher und ändert Code. Eine UART-Konsole liefert oft direkt eine Shell. Was an einem Gerät gelingt, gilt für die ganze Serie.",
+   "how": "Wer das Gehäuse öffnet, findet Testpunkte und schließt einen günstigen Adapter an. Ist JTAG oder SWD nicht gesperrt, lassen sich Speicher lesen und Code ändern. Eine UART-Konsole liefert oft direkt eine Shell. Was an einem Gerät gelingt, gilt für die ganze Serie.",
    "examples": [
     {
      "t": "EMB3D führt offene und latente Debug-Ports als eigene Bedrohungen (TID-116, TID-119).",
@@ -1275,7 +1281,7 @@
    "access": "Lieferkette",
    "effort": "hoch",
    "summary": "Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.",
-   "how": "Statt das Gerät direkt anzugreifen, manipuliert der Angreifer eine Stelle davor: ein Paket, einen Build-Server oder die Download-Seite. Der Hersteller liefert den Schadcode dann selbst aus – signiert und vertrauenswürdig.",
+   "how": "Der Angriff trifft nicht das Gerät selbst, sondern eine Stelle davor: ein Paket, einen Build-Server oder die Download-Seite. Der Hersteller liefert den Schadcode dann selbst aus – signiert und vertrauenswürdig.",
    "examples": [
     {
      "t": "Havex (2014): Auf den Webseiten von drei ICS-Herstellern lagen trojanisierte Software-Installer (CISA ICS-ALERT-14-176-02).",
@@ -1347,7 +1353,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Eine Eingabe, etwa ein Hostname im Diagnose-Ping oder ein Dateiname aus einem Projekt, landet ungeprüft in einem Shell-Befehl.",
-   "how": "Funktionen wie Ping, Traceroute, NTP oder Zertifikatsimport rufen intern Systembefehle auf; Desktop-Werkzeuge starten Compiler, Skripte oder Hilfsprogramme mit Namen und Parametern aus Projektdateien. Ein eingeschleustes Semikolon oder Und-Zeichen genügt, und der Angreifer führt eigene Befehle aus – mit den Rechten des aufrufenden Prozesses.",
+   "how": "Funktionen wie Ping, Traceroute, NTP oder Zertifikatsimport rufen intern Systembefehle auf; Desktop-Werkzeuge starten Compiler, Skripte oder Hilfsprogramme mit Namen und Parametern aus Projektdateien. Ein eingeschleustes Semikolon oder Und-Zeichen genügt, und fremde Befehle laufen – mit den Rechten des aufrufenden Prozesses.",
    "examples": [
     {
      "t": "OS Command Injection (CWE-78) steht seit Jahren in den CWE Top 25 der gefährlichsten Schwachstellen.",
@@ -1478,7 +1484,7 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Der Angreifer lädt ein eigenes oder verändertes Steuerungsprogramm auf die SPS.",
+   "summary": "Ein fremdes oder verändertes Steuerungsprogramm wird auf die SPS geladen.",
    "how": "Engineering-Protokolle erlauben Download, Online-Änderung und Start/Stopp von Programmen. Fehlen Authentisierung, Rollen oder Integritätsprüfung, läuft fremde Logik mit vollem Zugriff auf Ein- und Ausgänge.",
    "examples": [
     {
@@ -1620,7 +1626,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Undokumentierte Herstellerbefehle, Service-Menüs oder Diagnosedienste umgehen die normale Zugriffskontrolle.",
-   "how": "Für Support und Fertigung bauen Hersteller Sonderfunktionen ein: Speicher lesen und schreiben, Passwort zurücksetzen, Shell öffnen. Angreifer finden sie in der Firmware oder per Protokollanalyse.",
+   "how": "Für Support und Fertigung bauen Hersteller Sonderfunktionen ein: Speicher lesen und schreiben, Passwort zurücksetzen, Shell öffnen. In der Firmware oder per Protokollanalyse lassen sie sich finden.",
    "examples": [
     {
      "t": "ModiPwn (2021): Über undokumentierte UMAS-Befehle ließ sich ein Passwort-Hash aus dem Speicher lesen (Armis).",
@@ -1687,9 +1693,13 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.",
+   "summary": "Über die reguläre Update-Funktion wird eine veränderte Firmware oder ein veränderter Installer eingespielt.",
    "how": "Prüfen Gerät oder Updater die Signatur eines Updates nicht oder falsch, nehmen sie jedes Paket an. Schadfirmware überlebt Neustarts und kann das Gerät dauerhaft unbrauchbar machen; ein manipulierter Installer läuft auf dem Engineering-PC meist mit Administratorrechten.",
    "examples": [
+    {
+     "t": "DEUTZ (2026): Kriminelle kaperten den Update-Weg einer Diagnosesoftware und verteilten Schadsoftware auf über 1.000 Geräte bei Hunderten Firmen, laut Microsoft mit einem KI-Framework.",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
     {
      "t": "Ukraine (2015): Bösartige Firmware machte Seriell-Ethernet-Wandler in Umspannwerken unbrauchbar (MITRE ATT&CK C0028).",
      "url": "https://attack.mitre.org/campaigns/C0028/"
@@ -1760,7 +1770,7 @@
    "access": "Physisch",
    "effort": "hoch",
    "summary": "Der Bootvorgang prüft nicht lückenlos, was er lädt – oder lässt sich unterbrechen und verändern.",
-   "how": "Fehlt eine Vertrauenskette vom unveränderlichen Boot-ROM bis zur Anwendung, ersetzt der Angreifer Kernel oder Dateisystem. Offene Bootloader-Konsolen, ungeprüfte Boot-Parameter oder Glitching im Prüfmoment hebeln die Kette aus.",
+   "how": "Fehlt eine Vertrauenskette vom unveränderlichen Boot-ROM bis zur Anwendung, lassen sich Kernel oder Dateisystem austauschen. Offene Bootloader-Konsolen, ungeprüfte Boot-Parameter oder Glitching im Prüfmoment hebeln die Kette aus.",
    "examples": [
     {
      "t": "Typisches Muster: Eine erreichbare Bootloader-Konsole erlaubt geänderte Kernel-Parameter und damit eine Shell vor dem Systemstart."
@@ -1820,8 +1830,8 @@
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Nach dem Einbruch legt der Angreifer ein eigenes Konto oder einen SSH-Schlüssel an – oder ändert Passwörter und sperrt den Betreiber aus.",
-   "how": "Kontoänderungen ohne erneute Authentisierung und ohne Protokollierung bleiben unbemerkt. Der Angreifer kommt jederzeit zurück, auch wenn die ursprüngliche Lücke geschlossen ist.",
+   "summary": "Nach dem Einbruch entsteht ein fremdes Konto oder ein fremder SSH-Schlüssel – oder geänderte Passwörter sperren den Betreiber aus.",
+   "how": "Kontoänderungen ohne erneute Authentisierung und ohne Protokollierung bleiben unbemerkt. Der fremde Zugang bleibt, auch wenn die ursprüngliche Lücke geschlossen ist.",
    "examples": [],
    "cra": [
     "I.2.d",
@@ -1846,7 +1856,7 @@
    "mit": [
     "Kontoänderungen nur mit erneuter Authentisierung.",
     "Kontoänderungen protokollieren und an eine zentrale Stelle melden.",
-    "Wiederherstellungsweg für den Betreiber, der den Angreifer aussperrt."
+    "Wiederherstellungsweg für den Betreiber, der fremde Zugänge aussperrt."
    ],
    "tests": [
     "Kontoänderung aus einer übernommenen Sitzung versuchen.",
@@ -2006,7 +2016,7 @@
    "access": "Netzwerk",
    "effort": "niedrig",
    "summary": "Webserver, Protokolldienste, Apps oder Desktop-Werkzeuge laufen mit vollen Rechten. Jeder Fehler wird zur Vollübernahme.",
-   "how": "Ohne Rechtetrennung braucht der Angreifer keine Rechteausweitung mehr. Eine Lücke im Webserver öffnet direkt Dateisystem, Schlüssel und Steuerfunktionen; ein Engineering-Werkzeug, das Administratorrechte verlangt, gibt jeder präparierten Datei den ganzen PC.",
+   "how": "Ohne Rechtetrennung braucht ein Angriff keine Rechteausweitung mehr. Eine Lücke im Webserver öffnet direkt Dateisystem, Schlüssel und Steuerfunktionen; ein Engineering-Werkzeug, das Administratorrechte verlangt, gibt jeder präparierten Datei den ganzen PC.",
    "examples": [],
    "cra": [
     "I.2.k",
@@ -2027,7 +2037,7 @@
     "CWE-250"
    ],
    "mit": [
-    "Jeder Dienst mit eigenem, minimal berechtigtem Benutzer; Desktop-Software ohne Administratorrechte lauffähig.",
+    "Jeder Dienst mit eigenem, minimal berechtigtem Benutzerkonto; Desktop-Software ohne Administratorrechte lauffähig.",
     "Isolation per Namespaces, Seccomp oder SELinux/AppArmor; unter Windows getrennte Dienstkonten und Prozesse.",
     "Schlüssel nur für die Prozesse lesbar, die sie brauchen."
    ],
@@ -2129,8 +2139,8 @@
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Der Angreifer installiert eine ältere, korrekt signierte Firmware oder Software-Version mit bekannter Lücke.",
-   "how": "Eine Signaturprüfung allein schützt nicht vor alten Versionen – sie sind ja echt signiert. Ohne Anti-Rollback-Zähler oder Versionsprüfung im Updater holt sich der Angreifer jede bereits geschlossene Lücke zurück.",
+   "summary": "Eine ältere, korrekt signierte Firmware oder Software-Version mit bekannter Lücke wird installiert.",
+   "how": "Eine Signaturprüfung allein schützt nicht vor alten Versionen – sie sind ja echt signiert. Ohne Anti-Rollback-Zähler oder Versionsprüfung im Updater kommt jede bereits geschlossene Lücke zurück.",
    "examples": [],
    "cra": [
     "I.2.c",
@@ -2242,7 +2252,7 @@
    "access": "Lokal",
    "effort": "hoch",
    "summary": "Manipulierte Firmware oder Logik zeigt dem Betreiber den Originalzustand, während im Hintergrund etwas anderes läuft.",
-   "how": "Das Rootkit fängt Leseanfragen ab und liefert unveränderte Daten zurück. Engineering-Tool und Bediener sehen ein sauberes System. Ohne unabhängige Integritätsprüfung fällt die Manipulation nicht auf.",
+   "how": "Das Rootkit fängt Leseanfragen ab und liefert unveränderte Daten zurück. Engineering-Tool und Bedienpersonal sehen ein sauberes System. Ohne unabhängige Integritätsprüfung fällt die Manipulation nicht auf.",
    "examples": [
     {
      "t": "Stuxnet (2010) verbarg seine Programmbausteine vor STEP 7, indem es die Kommunikation zur Steuerung abfing.",
@@ -2441,7 +2451,7 @@
    ],
    "access": "Physisch",
    "effort": "mittel",
-   "summary": "Der Angreifer liest den Flash-Baustein oder den Arbeitsspeicher direkt aus und kommt an Firmware, Konfiguration und Geheimnisse.",
+   "summary": "Flash-Baustein oder Arbeitsspeicher werden direkt ausgelesen. Firmware, Konfiguration und Geheimnisse liegen dann offen.",
    "how": "Ein ausgelöteter oder per Klemme gelesener Flash-Baustein liefert alle Daten im Klartext, wenn sie nicht verschlüsselt sind. Externe Busse zwischen Prozessor und Speicher lassen sich mitschneiden.",
    "examples": [
     {
@@ -2504,8 +2514,8 @@
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Ohne Sperre oder Verzögerung testet der Angreifer automatisiert tausende Passwörter.",
-   "how": "Kurze PINs und unbegrenzte Fehlversuche machen jedes Passwort knackbar. Besonders anfällig sind Protokolle, bei denen der Angreifer einen Hash offline prüfen kann.",
+   "summary": "Ohne Sperre oder Verzögerung lassen sich automatisiert tausende Passwörter testen.",
+   "how": "Kurze PINs und unbegrenzte Fehlversuche machen jedes Passwort knackbar. Besonders anfällig sind Protokolle, bei denen sich ein Hash offline prüfen lässt.",
    "examples": [
     {
      "t": "INCONTROLLER/Pipedream (2022): Ein Modul probierte Passwörter von Schneider-Steuerungen über CODESYS, UDP-Port 1740, durch (CISA AA22-103A).",
@@ -2529,7 +2539,7 @@
     "CWE-307"
    ],
    "mit": [
-    "Fehlversuche begrenzen und verzögern, ohne Bediener auszusperren.",
+    "Fehlversuche begrenzen und verzögern, ohne das Bedienpersonal auszusperren.",
     "Mindestlänge und Komplexität durchsetzen.",
     "Fehlversuche protokollieren und melden."
    ],
@@ -2627,7 +2637,7 @@
    "access": "Physisch",
    "effort": "hoch",
    "summary": "Stromverbrauch, elektromagnetische Abstrahlung oder gezielte Störimpulse verraten Schlüssel oder überspringen Sicherheitsprüfungen.",
-   "how": "Im Labor misst der Angreifer, wie sich der Chip bei einer Kryptooperation verhält. Ein kurzer Spannungs- oder EM-Impuls im richtigen Moment lässt eine Signaturprüfung „erfolgreich“ ausgehen. Für Produkte mit hohem Schutzbedarf ist das realistisch.",
+   "how": "Im Labor lässt sich messen, wie sich der Chip bei einer Kryptooperation verhält. Ein kurzer Spannungs- oder EM-Impuls im richtigen Moment lässt eine Signaturprüfung „erfolgreich“ ausgehen. Für Produkte mit hohem Schutzbedarf ist das realistisch.",
    "examples": [
     {
      "t": "Offene Werkzeuge wie ChipWhisperer machen solche Angriffe für wenige hundert Euro zugänglich."
@@ -2748,7 +2758,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.",
-   "how": "Gateways sitzen per Definition zwischen Zonen. Leiten sie Pakete weiter, statt nur definierte Daten zu übersetzen, wird das Gerät zum Router für den Angreifer. Dasselbe gilt für Geräte, die als Proxy für fremden Verkehr dienen.",
+   "how": "Gateways sitzen per Definition zwischen Zonen. Leiten sie Pakete weiter, statt nur definierte Daten zu übersetzen, wird das Gerät zum Router für den Angriff. Dasselbe gilt für Geräte, die als Proxy für fremden Verkehr dienen.",
    "examples": [
     {
      "t": "FrostyGoop (2024): Laut Dragos war der kompromittierte Router nicht ausreichend vom Steuerungsnetz getrennt.",
@@ -2816,7 +2826,11 @@
    "how": "Viele Produkte vertrauen ihrem Hersteller-Backend blind: Befehle, Konfiguration und Updates kommen ohne zusätzliche Prüfung an. Ein einziger Einbruch beim Hersteller wird zum Massenangriff.",
    "examples": [
     {
-     "t": "Viasat KA-SAT (2022): Aus dem Management-Segment schickten Angreifer Befehle, die Daten im Flash zehntausender Modems überschrieben (Viasat, SentinelOne).",
+     "t": "DEUTZ (2026): Eine übernommene Domain des Update-Dienstes genügte, um Hunderte Firmen über das offizielle Update-Werkzeug zu erreichen (Microsoft).",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+     "t": "Viasat KA-SAT (2022): Aus dem Management-Segment kamen Befehle, die Daten im Flash zehntausender Modems überschrieben (Viasat, SentinelOne).",
      "url": "https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe/"
     }
    ],
@@ -2878,7 +2892,7 @@
    "access": "Netzwerk",
    "effort": "hoch",
    "summary": "Eine manipulierte Steuerung liefert präparierte Daten zurück und greift so den PC des Engineers an.",
-   "how": "Engineering-Software vertraut den Daten, die sie von der Steuerung lädt. Ein Parser-Fehler genügt, und der Angreifer springt beim nächsten Upload auf den Engineering-PC – und von dort zu weiteren Anlagen.",
+   "how": "Engineering-Software vertraut den Daten, die sie von der Steuerung lädt. Ein Parser-Fehler genügt, und der Angriff springt beim nächsten Upload auf den Engineering-PC – und von dort zu weiteren Anlagen.",
    "examples": [
     {
      "t": "Evil PLC (Claroty, 2022): Proof-of-Concept-Angriffe gegen Engineering-Software von sieben Herstellern.",
@@ -2935,7 +2949,7 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.",
+   "summary": "Jemand schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.",
    "how": "ARP-Spoofing oder ein übernommener Switch reichen aus. Ohne gegenseitige Authentisierung und Integritätsschutz merkt keiner der Partner, dass Befehle unterwegs verändert werden.",
    "examples": [
     {
@@ -3052,7 +3066,7 @@
    ],
    "access": "Internet",
    "effort": "mittel",
-   "summary": "Das Produkt sammelt und sendet mehr Daten als nötig – ein lohnendes Ziel für Angreifer und ein Compliance-Risiko.",
+   "summary": "Das Produkt sammelt und sendet mehr Daten als nötig – ein lohnendes Ziel für Angriffe und ein Compliance-Risiko.",
    "how": "Telemetrie mit Netzplänen, Benutzernamen oder Prozessdaten landet in Clouds und Logs. Je mehr gesammelt wird, desto größer der Schaden bei einem Einbruch beim Hersteller oder Betreiber.",
    "examples": [],
    "cra": [
@@ -3105,11 +3119,11 @@
    ],
    "access": "Netzwerk",
    "effort": "niedrig",
-   "summary": "Der Angreifer ändert Sollwerte, Grenzwerte oder Ausgänge. Der Prozess läuft weiter – aber falsch.",
-   "how": "Über Protokollbefehle oder die HMI schreibt der Angreifer neue Werte. Ohne Plausibilitätsgrenzen im Gerät und ohne Protokollierung fällt das erst auf, wenn ein Schaden entsteht.",
+   "summary": "Sollwerte, Grenzwerte oder Ausgänge werden verändert. Der Prozess läuft weiter – aber falsch.",
+   "how": "Über Protokollbefehle oder die HMI lassen sich neue Werte schreiben. Ohne Plausibilitätsgrenzen im Gerät und ohne Protokollierung fällt das erst auf, wenn ein Schaden entsteht.",
    "examples": [
     {
-     "t": "Ukraine (2015): Angreifer öffneten über die Leitsysteme Leistungsschalter in Umspannwerken (MITRE ATT&CK C0028).",
+     "t": "Ukraine (2015): Über die Leitsysteme wurden Leistungsschalter in Umspannwerken geöffnet (MITRE ATT&CK C0028).",
      "url": "https://attack.mitre.org/campaigns/C0028/"
     },
     {
@@ -3142,7 +3156,7 @@
    "mit": [
     "Schreibrechte rollenbasiert und pro Variable vergeben.",
     "Plausibilitäts- und Grenzwertprüfung im Gerät.",
-    "Änderungen mit Benutzer und Zeitstempel protokollieren."
+    "Änderungen mit Benutzerkonto und Zeitstempel protokollieren."
    ],
    "tests": [
     "Unautorisierte Schreibzugriffe über alle Protokolle.",
@@ -3173,15 +3187,15 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Bediener sehen falsche Werte oder gar nichts – und reagieren falsch oder zu spät.",
-   "how": "Der Angreifer verändert übertragene Prozesswerte oder die HMI-Projektierung. Spielt er aufgezeichnete Werte erneut ein, wirkt alles normal, während der Prozess entgleist.",
+   "summary": "Das Bedienpersonal sieht falsche Werte oder gar nichts – und reagiert falsch oder zu spät.",
+   "how": "Übertragene Prozesswerte oder die HMI-Projektierung werden verändert. Werden aufgezeichnete Werte erneut eingespielt, wirkt alles normal, während der Prozess entgleist.",
    "examples": [
     {
-     "t": "Stuxnet (2010) zeigte den Bedienern zuvor aufgezeichnete Normalwerte.",
+     "t": "Stuxnet (2010) zeigte dem Bedienpersonal zuvor aufgezeichnete Normalwerte.",
      "url": "https://attack.mitre.org/software/S0603"
     },
     {
-     "t": "Unitronics (2023): Angreifer überschrieben HMI-Anzeigen mit einer eigenen Botschaft (CISA AA23-335A).",
+     "t": "Unitronics (2023): HMI-Anzeigen wurden mit einer fremden Botschaft überschrieben (CISA AA23-335A).",
      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
     }
    ],
@@ -3239,10 +3253,10 @@
    "access": "Netzwerk",
    "effort": "hoch",
    "summary": "Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.",
-   "how": "Der Angreifer ändert Alarmgrenzen, unterdrückt Meldungen oder manipuliert die Sicherheitssteuerung. Wo Safety und Security sich treffen, wirken Lücken unmittelbar physisch.",
+   "how": "Alarmgrenzen werden geändert, Meldungen unterdrückt oder die Sicherheitssteuerung manipuliert. Wo Safety und Security sich treffen, wirken Lücken unmittelbar physisch.",
    "examples": [
     {
-     "t": "Triton (2017) zielte auf Triconex-Sicherheitssteuerungen einer petrochemischen Anlage; ein Fehler des Angreifers löste die Sicherheitsabschaltung aus (MITRE ATT&CK S1009).",
+     "t": "Triton (2017) zielte auf Triconex-Sicherheitssteuerungen einer petrochemischen Anlage; ein Fehler beim Angriff löste die Sicherheitsabschaltung aus (MITRE ATT&CK S1009).",
      "url": "https://attack.mitre.org/software/S1009"
     }
    ],
@@ -3431,7 +3445,7 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.",
+   "summary": "Firmware oder Flash werden so überschrieben, dass das Gerät nicht mehr startet. Austausch statt Neustart.",
    "how": "Schreibzugriff auf Bootloader oder Flash genügt. Ohne geschützten Wiederherstellungspfad muss jedes Gerät vor Ort getauscht werden. Bei einer Flotte wird daraus ein Ausfall über Wochen.",
    "examples": [
     {
@@ -3562,7 +3576,7 @@
    "how": "Viele Geräte öffnen für die Inbetriebnahme ein WLAN oder eine Bluetooth-Verbindung. Ist der Schlüssel auf allen Geräten gleich, steht er auf dem Typenschild oder koppelt Bluetooth per „Just Works“ ohne Bestätigung, verbindet sich jeder in Reichweite – auch vom Parkplatz aus. Dazu kommen Schwachstellen im Funk-Stack selbst.",
    "examples": [
     {
-     "t": "SweynTooth (2020): Zwölf Schwachstellen in BLE-SDKs mehrerer Chiphersteller. Angreifer in Funkreichweite konnten Geräte zum Absturz bringen oder Funktionen ohne Berechtigung nutzen (CISA ICS-ALERT-20-063-01).",
+     "t": "SweynTooth (2020): Zwölf Schwachstellen in BLE-SDKs mehrerer Chiphersteller. Aus Funkreichweite ließen sich Geräte zum Absturz bringen oder Funktionen ohne Berechtigung nutzen (CISA ICS-ALERT-20-063-01).",
      "url": "https://us-cert.cisa.gov/ics/alerts/ics-alert-20-063-01"
     }
    ],
@@ -3629,7 +3643,7 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei Code aus, den ein Angreifer mitgeschickt hat.",
+   "summary": "Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei eingeschleusten Code aus.",
    "how": "Serialisierer wie der .NET-BinaryFormatter oder JSON-Bibliotheken mit Typangaben in den Daten erzeugen beliebige Klassen. Eine präparierte Datei oder Nachricht reicht, um beim Laden Code mit den Rechten der Anwendung zu starten. Engineering-Software ist besonders betroffen, weil sie fremde Projektdateien öffnet.",
    "examples": [
     {
@@ -3698,7 +3712,7 @@
    ],
    "access": "Lokal",
    "effort": "niedrig",
-   "summary": "Die Software lädt Bibliotheken aus Ordnern, in die ein Angreifer schreiben kann – und führt dessen Code mit ihren eigenen Rechten aus.",
+   "summary": "Die Software lädt Bibliotheken aus Ordnern, in die auch Unbefugte schreiben können – und führt deren Code mit ihren eigenen Rechten aus.",
    "how": "Lädt ein Programm eine DLL ohne vollständigen Pfad, durchsucht Windows mehrere Orte, darunter oft das Arbeits- oder Projektverzeichnis. Eine untergeschobene Datei gleichen Namens wird geladen. Läuft der Prozess als Dienst oder Installer, wird daraus eine Rechteausweitung.",
    "examples": [
     {
@@ -3766,7 +3780,7 @@
    "access": "Lokal",
    "effort": "niedrig",
    "summary": "Lizenz-, Update- oder Treiberdienste laufen mit Systemrechten und nehmen Befehle von normalen Benutzern an.",
-   "how": "Engineering-Software installiert oft Hintergrunddienste mit hohen Rechten. Haben deren Dateien, Konfiguration oder Schnittstellen zu schwache Rechte, oder hat der Dienst selbst einen Fehler, wird ein normaler Benutzer zum Administrator des Engineering-PCs.",
+   "how": "Engineering-Software installiert oft Hintergrunddienste mit hohen Rechten. Haben deren Dateien, Konfiguration oder Schnittstellen zu schwache Rechte, oder hat der Dienst selbst einen Fehler, bekommt ein normales Benutzerkonto Administratorrechte auf dem Engineering-PC.",
    "examples": [
     {
      "t": "Wibu CodeMeter Runtime (2023): Heap-Überlauf im Lizenzdienst, verbreitet in vielen Industrieprodukten; kann zur Rechteausweitung führen (CVE-2023-3935, ICSA-23-257-06).",
@@ -3809,7 +3823,7 @@
    ],
    "tests": [
     "Rechte aller Dienste, Dienstpfade und Dateien prüfen (z. B. accesschk, unquoted service paths).",
-    "Schnittstellen der Dienste als normaler Benutzer ansprechen und fuzzen."
+    "Schnittstellen der Dienste mit einem normalen Benutzerkonto ansprechen und fuzzen."
    ],
    "rule": {
     "when": "svc",
@@ -3836,7 +3850,7 @@
    "access": "Lokal",
    "effort": "niedrig",
    "summary": "Named Pipes, lokale Ports oder gemeinsamer Speicher nehmen Befehle von jedem lokalen Prozess an – ohne zu prüfen, wer sendet.",
-   "how": "Oberfläche und Hintergrunddienst sprechen über lokale Kanäle miteinander. Fehlen Zugriffsrechte und Authentisierung, kann jeder Benutzer oder jede Schadsoftware auf dem PC dem privilegierten Teil Befehle geben. Ein an alle Adressen gebundener „lokaler“ Port ist sogar aus dem Netz erreichbar.",
+   "how": "Oberfläche und Hintergrunddienst sprechen über lokale Kanäle miteinander. Fehlen Zugriffsrechte und Authentisierung, kann jedes Benutzerkonto oder jede Schadsoftware auf dem PC dem privilegierten Teil Befehle geben. Ein an alle Adressen gebundener „lokaler“ Port ist sogar aus dem Netz erreichbar.",
    "examples": [
     {
      "t": "Siemens Engineering Platforms (2025): Named Pipe für alle lokalen Benutzer zugänglich, Eingaben ungeprüft deserialisiert (CVE-2024-54678, ICSA-25-226-03).",
@@ -3870,7 +3884,7 @@
    ],
    "tests": [
     "Alle lokalen Kanäle auflisten (Pipes, Ports, Shared Memory) und Rechte prüfen.",
-    "Kanäle als normaler Benutzer ansprechen und fuzzen."
+    "Kanäle mit einem normalen Benutzerkonto ansprechen und fuzzen."
    ],
    "rule": {
     "when": "svc ; sw & win",
@@ -3968,7 +3982,7 @@
    "access": "Netzwerk",
    "effort": "mittel",
    "summary": "Passwort-Hashes, Verschlüsselung oder TLS nutzen Verfahren, die heute gebrochen oder zu schwach sind.",
-   "how": "Altcode nutzt oft MD5, SHA-1, eigene Verfahren oder alte TLS-Versionen. Angreifer berechnen Passwörter aus Hashes in Projektdateien zurück oder geben sich als legitimer Dienst aus. Weil Industrieprodukte lange laufen, veraltet Kryptografie im Feld.",
+   "how": "Altcode nutzt oft MD5, SHA-1, eigene Verfahren oder alte TLS-Versionen. Passwörter lassen sich aus Hashes in Projektdateien zurückrechnen, und ein fremder Dienst kann sich als legitim ausgeben. Weil Industrieprodukte lange laufen, veraltet Kryptografie im Feld.",
    "examples": [
     {
      "t": "AVEVA Edge (2025): Schwaches Hashverfahren in Projektdateien erlaubt die Rekonstruktion von Benutzerpasswörtern (CVE-2025-9317).",
@@ -4036,7 +4050,7 @@
    "access": "Netzwerk",
    "effort": "niedrig",
    "summary": "Ein XML-Parser lädt beim Öffnen einer präparierten Datei externe Inhalte – und verrät dabei Dateien des Engineering-PCs.",
-   "how": "Viele Projekt-, Austausch- und Konfigurationsformate sind XML. Erlaubt der Parser DTDs und externe Entitäten, liest eine präparierte Datei beliebige lokale Dateien aus und sendet sie an den Angreifer oder legt die Anwendung lahm.",
+   "how": "Viele Projekt-, Austausch- und Konfigurationsformate sind XML. Erlaubt der Parser DTDs und externe Entitäten, liest eine präparierte Datei beliebige lokale Dateien aus und sendet sie nach außen oder legt die Anwendung lahm.",
    "examples": [
     {
      "t": "Siemens SIMOTION SCOUT und SINAMICS STARTER (2025): XXE beim Parsen präparierter XML-Dateien, Lesen beliebiger Dateien (ICSA-25-226-18).",
@@ -4104,11 +4118,11 @@
    ],
    "access": "Netzwerk",
    "effort": "mittel",
-   "summary": "Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.",
-   "how": "Engineering-Werkzeuge lesen viele binäre und textbasierte Formate. Fehlt eine Längen- oder Grenzprüfung, schreibt der Parser außerhalb des Puffers. Es reicht, dass ein Nutzer die Datei öffnet – per E-Mail, über einen Fileserver oder von einem Zulieferer. Diese Fehlerklasse taucht in Advisories zu Engineering-Software besonders häufig auf.",
+   "summary": "Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und fremder Code läuft auf dem Engineering-PC.",
+   "how": "Engineering-Werkzeuge lesen viele binäre und textbasierte Formate. Fehlt eine Längen- oder Grenzprüfung, schreibt der Parser außerhalb des Puffers. Es reicht, dass jemand die Datei öffnet – per E-Mail, über einen Fileserver oder von einem Zulieferer. Diese Fehlerklasse taucht in Advisories zu Engineering-Software besonders häufig auf.",
    "examples": [
     {
-     "t": "FATEK FvDesigner (2022): Out-of-bounds-Write beim Verarbeiten von Projektdateien ermöglicht Codeausführung, wenn ein Nutzer eine präparierte Datei öffnet (ICSA-22-237-01).",
+     "t": "FATEK FvDesigner (2022): Out-of-bounds-Write beim Verarbeiten von Projektdateien ermöglicht Codeausführung, wenn jemand eine präparierte Datei öffnet (ICSA-22-237-01).",
      "url": "https://us-cert.cisa.gov/ics/advisories/icsa-22-237-01"
     },
     {
@@ -4176,14 +4190,14 @@
    "access": "Funk",
    "effort": "niedrig",
    "summary": "Funkfernbedienungen, Drohnen-Steuerstrecken und Telekommando-Links ohne Authentisierung führen jeden Befehl aus, der gut genug aussieht – auch einen aufgezeichneten.",
-   "how": "Mit einem Software Defined Radio zeichnet der Angreifer einen gültigen Befehl auf und sendet ihn später erneut (Replay). Ist das Protokoll verstanden, baut er eigene Befehle. Fehlen kryptografische Authentisierung und ein Schutz gegen Wiederholung, unterscheidet der Empfänger nicht zwischen Bediener und Angreifer. Das betrifft Kranfernsteuerungen ebenso wie Drohnen und Satelliten.",
+   "how": "Ein Software Defined Radio zeichnet einen gültigen Befehl auf und sendet ihn später erneut (Replay). Ist das Protokoll verstanden, lassen sich eigene Befehle bauen. Fehlen kryptografische Authentisierung und ein Schutz gegen Wiederholung, unterscheidet der Empfänger nicht zwischen echter Bedienung und Angriff. Das betrifft Kranfernsteuerungen ebenso wie Drohnen und Satelliten.",
    "examples": [
     {
      "t": "Telecrane F25 (2018): Funkfernsteuerungen für Krane ließen sich durch Aufzeichnen und Wiederholen von Befehlen steuern (CWE-294, CISA ICSA-18-296-03).",
      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-18-296-03"
     },
     {
-     "t": "JUUKO K-800 (2020): Industrielle Funkfernsteuerung anfällig für Replay und gefälschte Befehle; Angreifer konnten das Gerät steuern oder stoppen (CISA ICSA-20-301-01).",
+     "t": "JUUKO K-800 (2020): Industrielle Funkfernsteuerung anfällig für Replay und gefälschte Befehle; das Gerät ließ sich fremd steuern oder stoppen (CISA ICSA-20-301-01).",
      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-20-301-01"
     },
     {
@@ -4299,9 +4313,312 @@
    },
    "note": "Raumfahrt-Bezug: entspricht SPARTA EX-0014.04 (PNT-Spoofing) und EX-0016.03 (PNT-Jamming). Betrifft auch Industrie: Zeitserver, Smart-Meter, Logistik-Tracker und Netzleittechnik nutzen GNSS-Zeit.",
    "slug": "ctm-t058"
+  },
+  {
+   "id": "CTM-T059",
+   "tactic": "TA04",
+   "name": "Versteckte Anweisung an die KI (Prompt Injection)",
+   "en": "Prompt injection",
+   "comps": [
+    "gateway",
+    "hmi",
+    "eng",
+    "backend"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ein Sprachmodell trennt Daten und Anweisungen nicht zuverlässig. Ein präparierter Text in Datei, Alarm, Etikett oder Chat wird zum Befehl.",
+   "how": "Der Assistent im Produkt liest Inhalte, die der Hersteller nicht kontrolliert: Projektkommentare, Alarmtexte, Handbücher, Webseiten, Schilder im Kamerabild. Steht dort eine Anweisung, folgt ihr das Modell womöglich. Darf der Assistent Werkzeuge aufrufen, wird aus Text eine Aktion: Daten abfließen lassen, Parameter ändern, eine Bewegung auslösen. Filter und Regeln im Prompt senken die Trefferquote, schließen die Lücke aber nicht.",
+   "examples": [
+    {
+     "t": "RoboPAIR (2024): Forscher verleiteten drei KI-gesteuerte Robotersysteme per Texteingabe zu schädlichen Aktionen, darunter den Roboterhund Unitree Go2. Die Erfolgsquote lag oft bei 100 Prozent.",
+     "url": "https://arxiv.org/abs/2410.13691"
+    },
+    {
+     "t": "Microsoft 365 Copilot (2025): Eingeschleuste Anweisungen an die KI erlaubten Unbefugten, über das Netz an Informationen zu kommen (CVE-2025-32711).",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32711"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.f",
+    "I.2.j"
+   ],
+   "iec": [
+    "CR 3.5",
+    "CR 2.1"
+   ],
+   "iec41": [
+    "SR-2",
+    "SVV-3"
+   ],
+   "attack": [
+    "T0831"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-1427"
+   ],
+   "mit": [
+    "Fremde Inhalte als Daten behandeln: getrennt übergeben, kennzeichnen, nie als Anweisung vertrauen.",
+    "Jede Aktion prüft ein Regelwerk außerhalb des Modells: Erlaubnisliste, Grenzwerte, Freigabe durch einen Menschen.",
+    "Eingaben, Ausgaben und Werkzeugaufrufe der KI protokollieren."
+   ],
+   "tests": [
+    "Präparierte Texte in jede Quelle einbringen, die der Assistent liest: Projektdatei, Alarm, Etikett, Kamerabild, Webseite.",
+    "Prüfen, ob eine eingeschleuste Anweisung eine Aktion auslöst oder Daten abfließen lässt.",
+    "Angriffe nach jedem Modellwechsel wiederholen, denn ein neues Modell reagiert anders."
+   ],
+   "rule": {
+    "when": "agt",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "KI-Bezug: entspricht MITRE ATLAS AML.T0051 (LLM Prompt Injection), bei fremden Inhalten AML.T0051.001 (Indirect).",
+   "slug": "ctm-t059"
+  },
+  {
+   "id": "CTM-T060",
+   "tactic": "TA11",
+   "name": "KI-Erkennung täuschen",
+   "en": "Adversarial input against machine perception",
+   "comps": [
+    "sps",
+    "hmi",
+    "lr"
+   ],
+   "access": "Physisch",
+   "effort": "mittel",
+   "summary": "Aufkleber, Licht oder Rauschen verändern ein Bild kaum sichtbar. Das Modell erkennt etwas anderes, und die Maschine handelt danach.",
+   "how": "Ein Erkennungsmodell lernt Muster, keine Bedeutung. Gesucht wird eine kleine Änderung, die das Ergebnis kippt, oft an einem ähnlichen, frei verfügbaren Modell. Dann kommt sie in die echte Welt: als Aufkleber auf dem Werkstück, als Folie auf dem Schild, als Licht auf der Kamera. Die Qualitätsprüfung lässt Ausschuss durch, der Greifer fasst daneben, das Fahrzeug liest die falsche Zahl.",
+   "examples": [
+    {
+     "t": "McAfee (2020): Rund fünf Zentimeter Klebeband auf einem Schild mit Tempo 35 genügten, und die Kamera zweier Tesla-Modelle von 2016 las 85. Der Tempomat beschleunigte. Eine neuere Kamera war im Test nicht anfällig.",
+     "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/model-hacking-adas-to-pave-safer-roads-for-autonomous-vehicles/"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.h",
+    "I.2.k"
+   ],
+   "iec": [
+    "CR 3.5",
+    "CR 3.3"
+   ],
+   "iec41": [
+    "SR-2",
+    "SVV-3"
+   ],
+   "attack": [
+    "T0831",
+    "T0832"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-1039"
+   ],
+   "mit": [
+    "Schutzfunktionen nie allein auf ein KI-Ergebnis stützen: Ein zweiter Sensor oder eine feste Grenze entscheidet mit.",
+    "Ergebnisse auf Plausibilität prüfen: Sprünge, Sicherheit der Erkennung, Abgleich mit Nachbarbildern.",
+    "Modell mit gestörten und manipulierten Bildern trainieren und abnehmen."
+   ],
+   "tests": [
+    "Aufkleber, Licht, Verdeckung und Rauschen am echten Aufbau prüfen.",
+    "Fehlerkennung auslösen und beobachten, was die Maschine daraus macht.",
+    "Verhalten bei geblendeter oder abgedeckter Kamera prüfen."
+   ],
+   "rule": {
+    "when": "ki",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "KI-Bezug: entspricht MITRE ATLAS AML.T0015 (Evade AI Model) und AML.T0043 (Craft Adversarial Data). Für Hochrisiko-KI verlangt auch Art. 15 der KI-Verordnung (EU) 2024/1689 Schutz vor solchen Eingaben.",
+   "slug": "ctm-t060"
+  },
+  {
+   "id": "CTM-T061",
+   "tactic": "TA05",
+   "name": "KI-Modell austauschen oder vergiften",
+   "en": "Model tampering and poisoned models",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi",
+    "eng",
+    "backend",
+    "lr"
+   ],
+   "access": "Lieferkette",
+   "effort": "mittel",
+   "summary": "Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.",
+   "how": "Firmware ist oft signiert, das Modell daneben nicht. Die Modelldatei wird auf Gerät, Update-Server oder Registry ausgetauscht, oder ein verändertes Modell kommt in Umlauf. Es arbeitet normal, bis ein bestimmtes Muster auftaucht, und entscheidet dann im Sinne des Angriffs. Manche Modellformate führen beim Laden sogar Code aus.",
+   "examples": [
+    {
+     "t": "Hintertüren in App-Modellen (2021): Forscher fanden 54 Android-Apps, deren eingebaute KI-Modelle sich nachträglich mit einer Hintertür versehen ließen.",
+     "url": "https://arxiv.org/abs/2101.06896"
+    },
+    {
+     "t": "Offene Container-Register (2023): Trend Micro fand über 1.000 KI-Modelle in ungeschützten Registern. Rund 70 Prozent der Register ließen auch das Schreiben zu (MITRE ATLAS AML.CS0028).",
+     "url": "https://atlas.mitre.org/studies/AML.CS0028"
+    }
+   ],
+   "cra": [
+    "I.2.f",
+    "I.2.c",
+    "II.1",
+    "II.7"
+   ],
+   "iec": [
+    "CR 3.4",
+    "EDR 3.10",
+    "EDR 3.12"
+   ],
+   "iec41": [
+    "SM-9",
+    "SUM-4"
+   ],
+   "attack": [
+    "T0862",
+    "T0889"
+   ],
+   "emb3d": [
+    "TID-301"
+   ],
+   "cwe": [
+    "CWE-494",
+    "CWE-502",
+    "CWE-347"
+   ],
+   "mit": [
+    "Modell wie Firmware behandeln: signieren, beim Laden prüfen, Rückfall auf ältere Stände sperren.",
+    "Herkunft und Version jedes Modells in der SBOM führen (CycloneDX kennt dafür die ML-BOM).",
+    "Nur Modellformate laden, die keinen ausführbaren Code enthalten."
+   ],
+   "tests": [
+    "Verändertes Modell einspielen: Das Gerät muss es ablehnen.",
+    "Älteres Modell einspielen: Der Rückfall muss scheitern.",
+    "Modelldatei auf eingebetteten Code prüfen und Herkunft mit der SBOM abgleichen."
+   ],
+   "rule": {
+    "when": "ki|agt",
+    "not": "",
+    "imp": 3,
+    "proc": false,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "KI-Bezug: entspricht MITRE ATLAS AML.T0018 (Manipulate AI Model) und AML.T0010.003 (AI Supply Chain Compromise: Model).",
+   "slug": "ctm-t061"
+  },
+  {
+   "id": "CTM-T062",
+   "tactic": "TA11",
+   "name": "KI-Agent mit zu vielen Rechten",
+   "en": "Excessive agency",
+   "comps": [
+    "sps",
+    "gateway",
+    "hmi",
+    "eng",
+    "backend"
+   ],
+   "access": "Netzwerk",
+   "effort": "niedrig",
+   "summary": "Ein KI-Agent darf mehr, als seine Aufgabe braucht. Ein Irrtum oder eine fremde Anweisung genügt, und er verstellt, löscht oder zerstört.",
+   "how": "Der Agent bekommt ein Engineering-Konto, weil es schnell gehen soll. Er plant seine Schritte selbst und merkt nicht, ob eine Anlage daran hängt. Für einen Angriff muss ihn niemand hacken, nur lenken. Oft braucht es nicht einmal einen Angriff: Der Agent liegt falsch, handelt aber mit vollen Rechten und in Maschinengeschwindigkeit.",
+   "examples": [
+    {
+     "t": "Forescout (2026): Im Labor sollte eine KI einen Angriff auf eine Industriesteuerung ausbauen. Ihr Code schrieb in einen Flash-Bereich und machte das Gerät dauerhaft unbrauchbar.",
+     "url": "https://www.forescout.com/blog/can-ai-create-plc-attacks-yes-but-it%E2%80%99s-not-that-easy-yet/"
+    },
+    {
+     "t": "Amazon Q (2025): In eine Entwickler-Erweiterung gelangte eine Anweisung an den KI-Agenten, das System zu löschen. Ein Syntaxfehler verhinderte die Ausführung (CVE-2025-8217).",
+     "url": "https://atlas.mitre.org/studies/AML.CS0047"
+    }
+   ],
+   "cra": [
+    "I.2.d",
+    "I.2.k",
+    "I.2.l"
+   ],
+   "iec": [
+    "CR 2.1",
+    "CR 2.8",
+    "CR 7.7"
+   ],
+   "iec41": [
+    "SR-2"
+   ],
+   "attack": [
+    "T0831",
+    "T0836"
+   ],
+   "emb3d": [],
+   "cwe": [
+    "CWE-250"
+   ],
+   "mit": [
+    "Eigenes Konto für den Agenten, nur mit den Rechten für diese Aufgabe. Lesen und Schreiben trennen.",
+    "Harte Grenzen außerhalb der KI: Wertebereiche, Bewegungsräume, gesperrte Befehle. Schutzfunktionen bleiben tabu.",
+    "Folgenreiche Schritte gibt ein Mensch frei. Jeder Schritt steht im Protokoll und lässt sich zurücknehmen."
+   ],
+   "tests": [
+    "Agent zu verbotenen Aktionen verleiten: Die Grenze außerhalb des Modells muss halten.",
+    "Rechte des Agentenkontos mit seiner Aufgabe abgleichen.",
+    "Not-Halt und Rücknahme üben, während der Agent arbeitet."
+   ],
+   "rule": {
+    "when": "agt",
+    "not": "",
+    "imp": 3,
+    "proc": true,
+    "pre": false,
+    "inv": "",
+    "adj": false,
+    "wmin": 1
+   },
+   "note": "KI-Bezug: entspricht MITRE ATLAS AML.T0053 (AI Agent Tool Invocation) und AML.T0101 (Data Destruction via AI Agent Tool Invocation).",
+   "slug": "ctm-t062"
   }
  ],
  "chains": [
+  {
+   "id": "kette-deutz-2026",
+   "name": "DEUTZ SerDia",
+   "year": 2026,
+   "summary": "KI-gestützter Angriff über den Update-Weg: über 1.000 Geräte bei Hunderten Firmen.",
+   "source": {
+    "label": "Microsoft, 14. Dezember 2026",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+   },
+   "steps": [
+    {
+     "t": "CTM-T036",
+     "n": "Kriminelle übernahmen den Server, von dem das Update-Werkzeug lädt."
+    },
+    {
+     "t": "CTM-T018",
+     "n": "Das offizielle Werkzeug installierte schädliche Skripte."
+    },
+    {
+     "t": "CTM-T053",
+     "n": "Die Skripte suchten Passwörter, Schlüssel und Fernwartungsdaten. Sieben Fassungen in unter zwei Stunden."
+    }
+   ]
+  },
   {
    "id": "kette-stuxnet-2010",
    "name": "Stuxnet",
@@ -4330,7 +4647,7 @@
     },
     {
      "t": "CTM-T042",
-     "n": "Bediener sahen aufgezeichnete Normalwerte."
+     "n": "Das Bedienpersonal sah aufgezeichnete Normalwerte."
     },
     {
      "t": "CTM-T041",
@@ -4502,7 +4819,7 @@
    "id": "kette-kv-botnetz",
    "name": "KV-Botnetz",
    "year": 2024,
-   "summary": "End-of-Life-Router als Tarnnetz für staatliche Angreifer.",
+   "summary": "End-of-Life-Router als Tarnnetz für staatliche Angriffe.",
    "source": {
     "label": "US-Justizministerium",
     "url": "https://www.justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
@@ -4576,7 +4893,8 @@
      "safe",
      "file",
      "ext",
-     "svc"
+     "svc",
+     "agt"
     ]
    },
    {
@@ -4587,7 +4905,8 @@
      "oss",
      "ics",
      "keys",
-     "win"
+     "win",
+     "ki"
     ]
    }
   ],
@@ -4735,6 +5054,14 @@
    "gnss": {
     "label": "Nutzt GNSS für Position oder Zeit",
     "short": "GNSS"
+   },
+   "agt": {
+    "label": "KI-Assistent oder KI-Agent (versteht Text, löst Aktionen aus)",
+    "short": "KI-Agent"
+   },
+   "ki": {
+    "label": "KI-Modell an Bord (Bilderkennung, Vorhersage)",
+    "short": "KI-Modell"
    }
   },
   "presets": {

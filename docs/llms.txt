@@ -1,6 +1,6 @@
 # CRA Threat Matrix
 
-> Offene Wissensbasis (CC BY 4.0) von CYKEN GmbH: 58 Angriffstechniken gegen industrielle Produkte (SPS, Gateways, HMIs, Engineering-Software, Backends), gemappt auf den EU Cyber Resilience Act (Verordnung (EU) 2024/2847, Anhang I), IEC 62443-4-2, MITRE ATT&CK for ICS und MITRE EMB3D. Stand: 2026-12-16.
+> Offene Wissensbasis (CC BY 4.0) von CYKEN GmbH: 62 Angriffstechniken gegen industrielle Produkte (SPS, Gateways, HMIs, Engineering-Software, Backends), gemappt auf den EU Cyber Resilience Act (Verordnung (EU) 2024/2847, Anhang I), IEC 62443-4-2, MITRE ATT&CK for ICS und MITRE EMB3D. Stand: 2026-12-22.
 
 ## Produkt-Check
 - [Startseite mit Produkt-Check](https://matrix.cyken.de/#profil): Produktart und Merkmale wählen; die Seite bewertet jede Technik mit Wahrscheinlichkeit × Auswirkung (je 1–3) und erzeugt Bericht (https://matrix.cyken.de/profil.html) und Risikoregister. Alles läuft im Browser.
@@ -13,7 +13,7 @@
 
 ## Techniken
 - [CTM-T001 Internet-Exponierung finden](https://matrix.cyken.de/t/ctm-t001.html): Suchmaschinen wie Shodan und Censys listen Steuerungen, Gateways und HMIs, die direkt aus dem Internet erreichbar sind.
-- [CTM-T002 Firmware und Software analysieren](https://matrix.cyken.de/t/ctm-t002.html): Angreifer laden Firmware oder Installer von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.
+- [CTM-T002 Firmware und Software analysieren](https://matrix.cyken.de/t/ctm-t002.html): Firmware oder Installer lassen sich von der Hersteller-Webseite laden oder aus dem Gerät auslesen und offline nach Schwachstellen und Geheimnissen durchsuchen.
 - [CTM-T003 Fingerprinting und Infolecks](https://matrix.cyken.de/t/ctm-t003.html): Ohne Anmeldung verraten viele Geräte über Industrieprotokolle Modell, Seriennummer, Firmware-Stand und Projektnamen.
 - [CTM-T004 Standard-Passwörter](https://matrix.cyken.de/t/ctm-t004.html): Das Gerät kommt mit einem bekannten Werkspasswort, das im Betrieb oft nie geändert wird.
 - [CTM-T005 Dienste ohne Authentisierung](https://matrix.cyken.de/t/ctm-t005.html): Klassische Industrieprotokolle wie Modbus/TCP prüfen nicht, wer einen Befehl sendet. Jeder im Netz darf lesen und schreiben.
@@ -28,28 +28,30 @@
 - [CTM-T012 Kompromittierte Lieferkette](https://matrix.cyken.de/t/ctm-t012.html): Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.
 - [CTM-T013 Command Injection](https://matrix.cyken.de/t/ctm-t013.html): Eine Eingabe, etwa ein Hostname im Diagnose-Ping oder ein Dateiname aus einem Projekt, landet ungeprüft in einem Shell-Befehl.
 - [CTM-T014 Speicherfehler mit Codeausführung](https://matrix.cyken.de/t/ctm-t014.html): Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.
-- [CTM-T015 Logik-Download auf die Steuerung](https://matrix.cyken.de/t/ctm-t015.html): Der Angreifer lädt ein eigenes oder verändertes Steuerungsprogramm auf die SPS.
+- [CTM-T015 Logik-Download auf die Steuerung](https://matrix.cyken.de/t/ctm-t015.html): Ein fremdes oder verändertes Steuerungsprogramm wird auf die SPS geladen.
 - [CTM-T016 Skripte, Plug-ins und Apps ohne Kontrolle](https://matrix.cyken.de/t/ctm-t016.html): Gateways und HMIs führen Skripte, Container oder Apps aus; Desktop-Werkzeuge laden Plug-ins, Python-Skripte oder Modelle mit eigenem Code – oft ohne Prüfung der Herkunft.
 - [CTM-T017 Versteckte Service-Funktionen](https://matrix.cyken.de/t/ctm-t017.html): Undokumentierte Herstellerbefehle, Service-Menüs oder Diagnosedienste umgehen die normale Zugriffskontrolle.
-- [CTM-T049 Unsichere Deserialisierung](https://matrix.cyken.de/t/ctm-t049.html): Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei Code aus, den ein Angreifer mitgeschickt hat.
-- [CTM-T050 DLL-Hijacking und unsichere Suchpfade](https://matrix.cyken.de/t/ctm-t050.html): Die Software lädt Bibliotheken aus Ordnern, in die ein Angreifer schreiben kann – und führt dessen Code mit ihren eigenen Rechten aus.
-- [CTM-T056 Speicherfehler beim Öffnen präparierter Dateien](https://matrix.cyken.de/t/ctm-t056.html): Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.
-- [CTM-T018 Manipuliertes Firmware- oder Software-Update](https://matrix.cyken.de/t/ctm-t018.html): Der Angreifer spielt über die reguläre Update-Funktion eine veränderte Firmware oder einen veränderten Installer ein.
+- [CTM-T049 Unsichere Deserialisierung](https://matrix.cyken.de/t/ctm-t049.html): Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei eingeschleusten Code aus.
+- [CTM-T050 DLL-Hijacking und unsichere Suchpfade](https://matrix.cyken.de/t/ctm-t050.html): Die Software lädt Bibliotheken aus Ordnern, in die auch Unbefugte schreiben können – und führt deren Code mit ihren eigenen Rechten aus.
+- [CTM-T056 Speicherfehler beim Öffnen präparierter Dateien](https://matrix.cyken.de/t/ctm-t056.html): Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und fremder Code läuft auf dem Engineering-PC.
+- [CTM-T059 Versteckte Anweisung an die KI (Prompt Injection)](https://matrix.cyken.de/t/ctm-t059.html): Ein Sprachmodell trennt Daten und Anweisungen nicht zuverlässig. Ein präparierter Text in Datei, Alarm, Etikett oder Chat wird zum Befehl.
+- [CTM-T018 Manipuliertes Firmware- oder Software-Update](https://matrix.cyken.de/t/ctm-t018.html): Über die reguläre Update-Funktion wird eine veränderte Firmware oder ein veränderter Installer eingespielt.
 - [CTM-T019 Secure Boot umgehen](https://matrix.cyken.de/t/ctm-t019.html): Der Bootvorgang prüft nicht lückenlos, was er lädt – oder lässt sich unterbrechen und verändern.
-- [CTM-T020 Hintertür-Konto anlegen](https://matrix.cyken.de/t/ctm-t020.html): Nach dem Einbruch legt der Angreifer ein eigenes Konto oder einen SSH-Schlüssel an – oder ändert Passwörter und sperrt den Betreiber aus.
+- [CTM-T020 Hintertür-Konto anlegen](https://matrix.cyken.de/t/ctm-t020.html): Nach dem Einbruch entsteht ein fremdes Konto oder ein fremder SSH-Schlüssel – oder geänderte Passwörter sperren den Betreiber aus.
 - [CTM-T021 Projektdatei-Infektion](https://matrix.cyken.de/t/ctm-t021.html): Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung.
+- [CTM-T061 KI-Modell austauschen oder vergiften](https://matrix.cyken.de/t/ctm-t061.html): Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.
 - [CTM-T022 Kernel- und Firmware-Exploit](https://matrix.cyken.de/t/ctm-t022.html): Eine bekannte oder neue Lücke im Kernel macht aus einem eingeschränkten Prozess den Herrn über das Gerät.
 - [CTM-T023 Alles läuft als root oder Administrator](https://matrix.cyken.de/t/ctm-t023.html): Webserver, Protokolldienste, Apps oder Desktop-Werkzeuge laufen mit vollen Rechten. Jeder Fehler wird zur Vollübernahme.
 - [CTM-T024 Authentisierung umgehen](https://matrix.cyken.de/t/ctm-t024.html): Ein Logikfehler, ein Replay oder ein ungeprüftes Zertifikat genügt, um ohne gültige Anmeldung Admin-Rechte zu erhalten.
 - [CTM-T051 Rechteausweitung über lokale Dienste](https://matrix.cyken.de/t/ctm-t051.html): Lizenz-, Update- oder Treiberdienste laufen mit Systemrechten und nehmen Befehle von normalen Benutzern an.
 - [CTM-T052 Ungeschützte lokale Prozesskommunikation](https://matrix.cyken.de/t/ctm-t052.html): Named Pipes, lokale Ports oder gemeinsamer Speicher nehmen Befehle von jedem lokalen Prozess an – ohne zu prüfen, wer sendet.
-- [CTM-T025 Firmware- oder Software-Downgrade](https://matrix.cyken.de/t/ctm-t025.html): Der Angreifer installiert eine ältere, korrekt signierte Firmware oder Software-Version mit bekannter Lücke.
+- [CTM-T025 Firmware- oder Software-Downgrade](https://matrix.cyken.de/t/ctm-t025.html): Eine ältere, korrekt signierte Firmware oder Software-Version mit bekannter Lücke wird installiert.
 - [CTM-T026 Logs löschen oder fälschen](https://matrix.cyken.de/t/ctm-t026.html): Ohne geschützte Protokolle verschwinden die Spuren eines Angriffs mit einem Befehl.
 - [CTM-T027 Rootkit und versteckte Logik](https://matrix.cyken.de/t/ctm-t027.html): Manipulierte Firmware oder Logik zeigt dem Betreiber den Originalzustand, während im Hintergrund etwas anderes läuft.
 - [CTM-T028 Betriebsart umschalten](https://matrix.cyken.de/t/ctm-t028.html): Ein Befehl schaltet die Steuerung von RUN in PROGRAM oder STOP – und öffnet sie damit für Änderungen.
 - [CTM-T029 Fest codierte Passwörter und Schlüssel](https://matrix.cyken.de/t/ctm-t029.html): Passwörter oder kryptografische Schlüssel sind fest in der Firmware eingebaut – identisch auf allen Geräten einer Serie.
-- [CTM-T030 Speicher auslesen](https://matrix.cyken.de/t/ctm-t030.html): Der Angreifer liest den Flash-Baustein oder den Arbeitsspeicher direkt aus und kommt an Firmware, Konfiguration und Geheimnisse.
-- [CTM-T031 Passwörter durchprobieren](https://matrix.cyken.de/t/ctm-t031.html): Ohne Sperre oder Verzögerung testet der Angreifer automatisiert tausende Passwörter.
+- [CTM-T030 Speicher auslesen](https://matrix.cyken.de/t/ctm-t030.html): Flash-Baustein oder Arbeitsspeicher werden direkt ausgelesen. Firmware, Konfiguration und Geheimnisse liegen dann offen.
+- [CTM-T031 Passwörter durchprobieren](https://matrix.cyken.de/t/ctm-t031.html): Ohne Sperre oder Verzögerung lassen sich automatisiert tausende Passwörter testen.
 - [CTM-T032 Klartext mitschneiden](https://matrix.cyken.de/t/ctm-t032.html): Passwörter, Programme und Prozessdaten laufen unverschlüsselt durchs Netz.
 - [CTM-T033 Seitenkanal und Fault Injection](https://matrix.cyken.de/t/ctm-t033.html): Stromverbrauch, elektromagnetische Abstrahlung oder gezielte Störimpulse verraten Schlüssel oder überspringen Sicherheitsprüfungen.
 - [CTM-T034 Ausgemusterte Geräte auslesen](https://matrix.cyken.de/t/ctm-t034.html): Gebrauchte Geräte aus dem Zweitmarkt enthalten noch VPN-Zugänge, Zertifikate und Netzpläne des Vorbesitzers.
@@ -58,17 +60,19 @@
 - [CTM-T035 Gateway als Brücke](https://matrix.cyken.de/t/ctm-t035.html): Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.
 - [CTM-T036 Hersteller-Backend kapern](https://matrix.cyken.de/t/ctm-t036.html): Wer das Update- oder Management-Backend übernimmt, steuert die ganze Geräteflotte auf einmal.
 - [CTM-T037 Angriff auf die Engineering-Workstation](https://matrix.cyken.de/t/ctm-t037.html): Eine manipulierte Steuerung liefert präparierte Daten zurück und greift so den PC des Engineers an.
-- [CTM-T038 Adversary-in-the-Middle](https://matrix.cyken.de/t/ctm-t038.html): Der Angreifer schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.
+- [CTM-T038 Adversary-in-the-Middle](https://matrix.cyken.de/t/ctm-t038.html): Jemand schaltet sich zwischen Engineering-PC, HMI und Steuerung und liest oder verändert jede Nachricht.
 - [CTM-T039 Programm und Know-how auslesen](https://matrix.cyken.de/t/ctm-t039.html): Steuerungsprogramme, Rezepturen und Parameter lassen sich ohne Berechtigung vom Gerät herunterladen.
-- [CTM-T040 Zu viele Daten sammeln](https://matrix.cyken.de/t/ctm-t040.html): Das Produkt sammelt und sendet mehr Daten als nötig – ein lohnendes Ziel für Angreifer und ein Compliance-Risiko.
+- [CTM-T040 Zu viele Daten sammeln](https://matrix.cyken.de/t/ctm-t040.html): Das Produkt sammelt und sendet mehr Daten als nötig – ein lohnendes Ziel für Angriffe und ein Compliance-Risiko.
 - [CTM-T055 XML External Entity (XXE)](https://matrix.cyken.de/t/ctm-t055.html): Ein XML-Parser lädt beim Öffnen einer präparierten Datei externe Inhalte – und verrät dabei Dateien des Engineering-PCs.
-- [CTM-T041 Parameter und Befehle manipulieren](https://matrix.cyken.de/t/ctm-t041.html): Der Angreifer ändert Sollwerte, Grenzwerte oder Ausgänge. Der Prozess läuft weiter – aber falsch.
-- [CTM-T042 Anzeige fälschen](https://matrix.cyken.de/t/ctm-t042.html): Bediener sehen falsche Werte oder gar nichts – und reagieren falsch oder zu spät.
+- [CTM-T041 Parameter und Befehle manipulieren](https://matrix.cyken.de/t/ctm-t041.html): Sollwerte, Grenzwerte oder Ausgänge werden verändert. Der Prozess läuft weiter – aber falsch.
+- [CTM-T042 Anzeige fälschen](https://matrix.cyken.de/t/ctm-t042.html): Das Bedienpersonal sieht falsche Werte oder gar nichts – und reagiert falsch oder zu spät.
 - [CTM-T043 Schutzfunktionen aushebeln](https://matrix.cyken.de/t/ctm-t043.html): Alarme werden unterdrückt oder Sicherheitsfunktionen verändert. Der letzte Schutz vor Personen- und Sachschäden fällt weg.
 - [CTM-T058 GNSS-Täuschung und -Störung](https://matrix.cyken.de/t/ctm-t058.html): Geräte, die Position oder Uhrzeit aus GPS oder Galileo beziehen, lassen sich mit Störsendern blenden oder mit gefälschten Signalen in die Irre führen.
+- [CTM-T060 KI-Erkennung täuschen](https://matrix.cyken.de/t/ctm-t060.html): Aufkleber, Licht oder Rauschen verändern ein Bild kaum sichtbar. Das Modell erkennt etwas anderes, und die Maschine handelt danach.
+- [CTM-T062 KI-Agent mit zu vielen Rechten](https://matrix.cyken.de/t/ctm-t062.html): Ein KI-Agent darf mehr, als seine Aufgabe braucht. Ein Irrtum oder eine fremde Anweisung genügt, und er verstellt, löscht oder zerstört.
 - [CTM-T044 Protokoll-Stack lahmlegen](https://matrix.cyken.de/t/ctm-t044.html): Präparierte oder massenhaft gesendete Pakete bringen das Gerät zum Absturz oder Hängen.
 - [CTM-T045 STOP oder Neustart per Befehl](https://matrix.cyken.de/t/ctm-t045.html): Ein einziger Protokollbefehl stoppt die Steuerung oder startet das Gerät neu.
-- [CTM-T046 Gerät unbrauchbar machen](https://matrix.cyken.de/t/ctm-t046.html): Der Angreifer überschreibt Firmware oder Flash so, dass das Gerät nicht mehr startet. Austausch statt Neustart.
+- [CTM-T046 Gerät unbrauchbar machen](https://matrix.cyken.de/t/ctm-t046.html): Firmware oder Flash werden so überschrieben, dass das Gerät nicht mehr startet. Austausch statt Neustart.
 - [CTM-T047 Andere Netze stören](https://matrix.cyken.de/t/ctm-t047.html): Übernommene Geräte greifen Dritte an, etwa mit DDoS-Angriffen auf Internetdienste.
 
 ## CRA-Anforderungen (Anhang I)
@@ -94,5 +98,10 @@
 - [II.7 Sichere Update-Verteilung](https://matrix.cyken.de/anforderung/ii-7.html): Mechanismen verteilen Updates sicher und zeitnah, bei Sicherheitsupdates wo anwendbar automatisch.
 - [II.8 Updates unverzüglich und kostenlos](https://matrix.cyken.de/anforderung/ii-8.html): Sicherheitsupdates stehen unverzüglich und grundsätzlich kostenlos bereit, mit Hinweisen für die Nutzer.
 
+## Mehr von CYKEN
+- [Aktuelle Cyberangriffe in Deutschland, Österreich und der Schweiz](https://cyken.de/cyberangriffe/): laufend aktualisiert, jeder Fall mit Quelle
+- [Cyberangriffe mit KI](https://cyken.de/cyberangriffe/ki-angriffe.html)
+- [Cyber Resilience Act: Umsetzung für Hersteller](https://cyken.de/cyber-resilience-act.html)
+
 ## Kontakt
-- CYKEN GmbH, Düsseldorf: https://www.cyken.de · info@cyken.de
+- CYKEN GmbH, Düsseldorf: https://cyken.de · info@cyken.de

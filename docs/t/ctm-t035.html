@@ -5,15 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Gateway als Brücke (CTM-T035) – CRA Threat Matrix</title>
+<title>Gateway als Brücke | CRA Threat Matrix</title>
 
-<meta name="description" content="Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen. Mapping auf CRA Anhang I (I.2.i, I.2.j, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta name="description" content="Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen. Mit CRA-Bezug, Gegenmaßnahmen und Test.">
 <link rel="canonical" href="https://matrix.cyken.de/t/ctm-t035.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
-<meta property="og:title" content="Gateway als Brücke (CTM-T035) – CRA Threat Matrix">
-<meta property="og:description" content="Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen. Mapping auf CRA Anhang I (I.2.i, I.2.j, I.2.k), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:title" content="Gateway als Brücke | CRA Threat Matrix">
+<meta property="og:description" content="Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen. Mit CRA-Bezug, Gegenmaßnahmen und Test.">
 <meta property="og:url" content="https://matrix.cyken.de/t/ctm-t035.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +24,13 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Gateway als Brücke (CTM-T035)", "description": "Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t035.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Gateway as pivot, T0884, T0886, TID-412"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Seitwärtsbewegung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Gateway als Brücke", "item": "https://matrix.cyken.de/t/ctm-t035.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Gateway als Brücke (CTM-T035)", "description": "Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "publisher": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "url": "https://matrix.cyken.de/t/ctm-t035.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Gateway as pivot, T0884, T0886, TID-412"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Seitwärtsbewegung", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Gateway als Brücke", "item": "https://matrix.cyken.de/t/ctm-t035.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
  <div class="in">
-  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
   <nav class="nav" aria-label="Hauptnavigation">
    <a href="../index.html#profil">Produkt-Check</a>
    <a href="../index.html#matrix">Matrix</a>
@@ -48,10 +49,10 @@
   <p class="tmeta"><span class="tid">CTM-T035</span><span>Seitwärtsbewegung</span></p>
   <h1 class="tname" id="h-ctm-t035">Gateway als Brücke</h1>
   <p class="ten" lang="en">Gateway as pivot</p>
-  <ul class="tags"><li>Gateway &amp; Router</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: mittel</li></ul>
+  <ul class="tags"><li>Gateway &amp; Router</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angriffsaufwand: mittel</li></ul>
  </header>
  <p class="sum">Ein übernommenes Gateway verbindet Büro- oder Internetseite direkt mit Steuerungen und Feldbussen.</p>
- <section><h2>So läuft der Angriff</h2><p>Gateways sitzen per Definition zwischen Zonen. Leiten sie Pakete weiter, statt nur definierte Daten zu übersetzen, wird das Gerät zum Router für den Angreifer. Dasselbe gilt für Geräte, die als Proxy für fremden Verkehr dienen.</p></section>
+ <section><h2>So läuft der Angriff</h2><p>Gateways sitzen per Definition zwischen Zonen. Leiten sie Pakete weiter, statt nur definierte Daten zu übersetzen, wird das Gerät zum Router für den Angriff. Dasselbe gilt für Geräte, die als Proxy für fremden Verkehr dienen.</p></section>
  <section><h2>Aus der Praxis</h2><ul class="ex"><li>FrostyGoop (2024): Laut Dragos war der kompromittierte Router nicht ausreichend vom Steuerungsnetz getrennt. <a href="https://hub.dragos.com/hubfs/Reports/Dragos-FrostyGoop-ICS-Malware-Intel-Brief-0724_.pdf" rel="noopener">Quelle</a></li><li>KV-Botnetz (2024 zerschlagen): Übernommene Router dienten als verdeckte Relais für weitere Angriffe. <a href="https://www.justice.gov/usao-sdtx/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical" rel="noopener">Quelle</a></li></ul></section>
  <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-i.html">I.2.i</a> <span><b>Keine Schäden für Dritte</b> – Das Produkt minimiert negative Auswirkungen auf die Dienste anderer Geräte und Netze.</span></li><li><a class="chip" href="../anforderung/i-2-j.html">I.2.j</a> <span><b>Angriffsfläche begrenzen</b> – Das Produkt hat eine begrenzte Angriffsfläche, inklusive externer Schnittstellen.</span></li><li><a class="chip" href="../anforderung/i-2-k.html">I.2.k</a> <span><b>Auswirkungen begrenzen</b> – Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.</span></li></ul></section>
  <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>IP-Forwarding ab Werk aus; nur definierte Protokollumsetzung.</li><li>Zonengrenzen mit Default-Deny-Regeln.</li><li>Management-Zugang nur aus dem Management-Netz.</li></ul></section>
@@ -78,24 +79,25 @@
 </section><footer class="foot">
  <div class="in ftr">
   <div>
-   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
    <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.5 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.6 · Stand 22.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
-   <a href="https://www.cyken.de/impressum.html">Impressum</a>
-   <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
+   <a href="https://cyken.de/impressum.html">Impressum</a>
+   <a href="https://cyken.de/datenschutz.html">Datenschutz</a>
    <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
-   <a href="https://www.cyken.de/">cyken.de</a>
+   <a href="https://cyken.de/">cyken.de</a>
   </nav>
   <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
  </div>
 </footer>
-<script src="../assets/profile.js?v=f597e3aeb5" defer></script>
+<script src="../assets/profile.js?v=9b39dbf51d" defer></script>
 <script src="../assets/app.js?v=63eee40ee7" defer></script>
 </body>
 </html>
