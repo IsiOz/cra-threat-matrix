@@ -101,7 +101,7 @@
       const res = evaluate(s);
       const on = sorted(res);
       const off = res.filter((x) => !x.ok);
-      const head = ['Rang', 'ID', 'Technik', 'Taktik', 'Ausgelöst durch', 'Zugang', 'Angreiferaufwand',
+      const head = ['Rang', 'ID', 'Technik', 'Taktik', 'Ausgelöst durch', 'Zugang', 'Angriffsaufwand',
         'Wahrscheinlichkeit (Vorschlag 1–3)', 'Auswirkung (Vorschlag 1–3)', 'Risiko (Vorschlag)', 'Stufe (Vorschlag)',
         'Relevant (Vorschlag)', 'CRA Anhang I', 'IEC 62443-4-2', 'Gegenmaßnahmen', 'Nachweis / Test', 'Link',
         'Bewertung bestätigt (ja/nein)', 'Begründung', 'Umgesetzte Maßnahme', 'Nachweis-Dokument', 'Verantwortlich', 'Status'];
@@ -217,7 +217,7 @@
 </section>
 <section class="rsec">
  <h2>Kurzfassung</h2>
- <p>${on.length} von ${D.T.length} Angriffstechniken passen zu diesem Profil, ${cnt.k} davon kritisch und ${cnt.h} hoch.${top3.length ? ` Zuerst angehen: ${top3.join(', ')}.` : ''} Die Vorschläge beruhen auf Erreichbarkeit, Angreiferaufwand und Auswirkung. Prüfen Sie jede Zeile im Risikoregister.</p>
+ <p>${on.length} von ${D.T.length} Angriffstechniken passen zu diesem Profil, ${cnt.k} davon kritisch und ${cnt.h} hoch.${top3.length ? ` Zuerst angehen: ${top3.join(', ')}.` : ''} Die Vorschläge beruhen auf Erreichbarkeit, Angriffsaufwand und Auswirkung. Prüfen Sie jede Zeile im Risikoregister.</p>
  <div class="pdist" role="img" aria-label="${ORDER.map((k) => `${cnt[k]} ${LV[k]}`).join(', ')}">${segs}</div>
  <ul class="plegend">${legend}</ul>
  <dl class="rprof">

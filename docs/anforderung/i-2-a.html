@@ -5,15 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>CRA I.2.a: Keine bekannten ausnutzbaren Schwachstellen | CRA Threat Matrix</title>
+<title>CRA I.2.a: Keine bekannten ausnutzbaren Schwachstellen | CYKEN</title>
 
-<meta name="description" content="Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt. 11 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta name="description" content="Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt. 11 Angriffe, gegen die diese CRA-Anforderung schützt, mit Test.">
 <link rel="canonical" href="https://matrix.cyken.de/anforderung/i-2-a.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
-<meta property="og:title" content="CRA I.2.a: Keine bekannten ausnutzbaren Schwachstellen | CRA Threat Matrix">
-<meta property="og:description" content="Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt. 11 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:title" content="CRA I.2.a: Keine bekannten ausnutzbaren Schwachstellen | CYKEN">
+<meta property="og:description" content="Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt. 11 Angriffe, gegen die diese CRA-Anforderung schützt, mit Test.">
 <meta property="og:url" content="https://matrix.cyken.de/anforderung/i-2-a.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +24,13 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. a: Keine bekannten ausnutzbaren Schwachstellen", "description": "Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/i-2-a.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil I Nr. 2 Buchst. a: Keine bekannten ausnutzbaren Schwachstellen", "description": "Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "publisher": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "url": "https://matrix.cyken.de/anforderung/i-2-a.html"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
  <div class="in">
-  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
   <nav class="nav" aria-label="Hauptnavigation">
    <a href="../index.html#profil">Produkt-Check</a>
    <a href="../index.html#matrix">Matrix</a>
@@ -48,7 +49,7 @@
    <h1>Keine bekannten ausnutzbaren Schwachstellen</h1>
    <p class="sum">Das Produkt kommt ohne bekannte ausnutzbare Schwachstellen auf den Markt.</p>
    <section><h2>Was ein Prüfer sehen will</h2><p>SBOM-Abgleich gegen CVE-Datenbanken, Schwachstellenscan und Pentest des Release-Stands – dokumentiert pro Version.</p></section>
-   <section><h2>Angriffe, gegen die diese Anforderung schützt (11)</h2><ul class="tlist"><li><a href="../t/ctm-t002.html"><span class="tid">CTM-T002</span> Firmware und Software analysieren</a><span class="ttac">Aufklärung</span><p>Angreifer laden Firmware oder Installer von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.</p></li><li><a href="../t/ctm-t006.html"><span class="tid">CTM-T006</span> Schwachstelle im Web-Interface</a><span class="ttac">Erstzugriff: Netz</span><p>Eingebaute Web-Oberflächen für Konfiguration und Diagnose sind oft das schwächste Glied – mit klassischen Web-Fehlern.</p></li><li><a href="../t/ctm-t007.html"><span class="tid">CTM-T007</span> Fernwartung und VPN ausnutzen</a><span class="ttac">Erstzugriff: Netz</span><p>Fernwartungszugänge und VPN-Gateways verbinden das Internet direkt mit der Anlage – und werden gezielt angegriffen.</p></li><li><a href="../t/ctm-t008.html"><span class="tid">CTM-T008</span> N-Day in Drittkomponente</a><span class="ttac">Erstzugriff: Netz</span><p>Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.</p></li><li><a href="../t/ctm-t013.html"><span class="tid">CTM-T013</span> Command Injection</a><span class="ttac">Ausführung</span><p>Eine Eingabe, etwa ein Hostname im Diagnose-Ping oder ein Dateiname aus einem Projekt, landet ungeprüft in einem Shell-Befehl.</p></li><li><a href="../t/ctm-t014.html"><span class="tid">CTM-T014</span> Speicherfehler mit Codeausführung</a><span class="ttac">Ausführung</span><p>Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.</p></li><li><a href="../t/ctm-t022.html"><span class="tid">CTM-T022</span> Kernel- und Firmware-Exploit</a><span class="ttac">Rechteausweitung</span><p>Eine bekannte oder neue Lücke im Kernel macht aus einem eingeschränkten Prozess den Herrn über das Gerät.</p></li><li><a href="../t/ctm-t037.html"><span class="tid">CTM-T037</span> Angriff auf die Engineering-Workstation</a><span class="ttac">Seitwärtsbewegung</span><p>Eine manipulierte Steuerung liefert präparierte Daten zurück und greift so den PC des Engineers an.</p></li><li><a href="../t/ctm-t049.html"><span class="tid">CTM-T049</span> Unsichere Deserialisierung</a><span class="ttac">Ausführung</span><p>Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei Code aus, den ein Angreifer mitgeschickt hat.</p></li><li><a href="../t/ctm-t055.html"><span class="tid">CTM-T055</span> XML External Entity (XXE)</a><span class="ttac">Datenabfluss</span><p>Ein XML-Parser lädt beim Öffnen einer präparierten Datei externe Inhalte – und verrät dabei Dateien des Engineering-PCs.</p></li><li><a href="../t/ctm-t056.html"><span class="tid">CTM-T056</span> Speicherfehler beim Öffnen präparierter Dateien</a><span class="ttac">Ausführung</span><p>Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und der Angreifer führt Code auf dem Engineering-PC aus.</p></li></ul></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (11)</h2><ul class="tlist"><li><a href="../t/ctm-t002.html"><span class="tid">CTM-T002</span> Firmware und Software analysieren</a><span class="ttac">Aufklärung</span><p>Firmware oder Installer lassen sich von der Hersteller-Webseite laden oder aus dem Gerät auslesen und offline nach Schwachstellen und Geheimnissen durchsuchen.</p></li><li><a href="../t/ctm-t006.html"><span class="tid">CTM-T006</span> Schwachstelle im Web-Interface</a><span class="ttac">Erstzugriff: Netz</span><p>Eingebaute Web-Oberflächen für Konfiguration und Diagnose sind oft das schwächste Glied – mit klassischen Web-Fehlern.</p></li><li><a href="../t/ctm-t007.html"><span class="tid">CTM-T007</span> Fernwartung und VPN ausnutzen</a><span class="ttac">Erstzugriff: Netz</span><p>Fernwartungszugänge und VPN-Gateways verbinden das Internet direkt mit der Anlage – und werden gezielt angegriffen.</p></li><li><a href="../t/ctm-t008.html"><span class="tid">CTM-T008</span> N-Day in Drittkomponente</a><span class="ttac">Erstzugriff: Netz</span><p>Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.</p></li><li><a href="../t/ctm-t013.html"><span class="tid">CTM-T013</span> Command Injection</a><span class="ttac">Ausführung</span><p>Eine Eingabe, etwa ein Hostname im Diagnose-Ping oder ein Dateiname aus einem Projekt, landet ungeprüft in einem Shell-Befehl.</p></li><li><a href="../t/ctm-t014.html"><span class="tid">CTM-T014</span> Speicherfehler mit Codeausführung</a><span class="ttac">Ausführung</span><p>Ein Pufferüberlauf im Protokoll-Stack oder in einem Parser erlaubt eigenen Code auf dem Gerät.</p></li><li><a href="../t/ctm-t022.html"><span class="tid">CTM-T022</span> Kernel- und Firmware-Exploit</a><span class="ttac">Rechteausweitung</span><p>Eine bekannte oder neue Lücke im Kernel macht aus einem eingeschränkten Prozess den Herrn über das Gerät.</p></li><li><a href="../t/ctm-t037.html"><span class="tid">CTM-T037</span> Angriff auf die Engineering-Workstation</a><span class="ttac">Seitwärtsbewegung</span><p>Eine manipulierte Steuerung liefert präparierte Daten zurück und greift so den PC des Engineers an.</p></li><li><a href="../t/ctm-t049.html"><span class="tid">CTM-T049</span> Unsichere Deserialisierung</a><span class="ttac">Ausführung</span><p>Die Software baut aus Projektdateien, Netzwerknachrichten oder lokalen Schnittstellen Objekte zusammen – und führt dabei eingeschleusten Code aus.</p></li><li><a href="../t/ctm-t055.html"><span class="tid">CTM-T055</span> XML External Entity (XXE)</a><span class="ttac">Datenabfluss</span><p>Ein XML-Parser lädt beim Öffnen einer präparierten Datei externe Inhalte – und verrät dabei Dateien des Engineering-PCs.</p></li><li><a href="../t/ctm-t056.html"><span class="tid">CTM-T056</span> Speicherfehler beim Öffnen präparierter Dateien</a><span class="ttac">Ausführung</span><p>Ein Parser in C oder C++ verarbeitet eine präparierte Projekt-, Modell- oder Austauschdatei fehlerhaft – und fremder Code läuft auf dem Engineering-PC.</p></li></ul></section>
    <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 3.5</span> Eingabevalidierung</li><li><span class="code">CR 4.1</span> Vertraulichkeit von Informationen</li><li><span class="code">CR 7.8</span> Komponenteninventar</li><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 3.8</span> Sitzungsintegrität</li><li><span class="code">NDR 1.13</span> Zugriff über nicht vertrauenswürdige Netze</li></ul></section>
    <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
   </article>
@@ -68,24 +69,25 @@
 </section><footer class="foot">
  <div class="in ftr">
   <div>
-   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
    <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.5 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.6 · Stand 22.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
-   <a href="https://www.cyken.de/impressum.html">Impressum</a>
-   <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
+   <a href="https://cyken.de/impressum.html">Impressum</a>
+   <a href="https://cyken.de/datenschutz.html">Datenschutz</a>
    <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
-   <a href="https://www.cyken.de/">cyken.de</a>
+   <a href="https://cyken.de/">cyken.de</a>
   </nav>
   <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
  </div>
 </footer>
-<script src="../assets/profile.js?v=f597e3aeb5" defer></script>
+<script src="../assets/profile.js?v=9b39dbf51d" defer></script>
 <script src="../assets/app.js?v=63eee40ee7" defer></script>
 </body>
 </html>

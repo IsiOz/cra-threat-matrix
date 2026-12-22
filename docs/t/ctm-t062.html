@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KI-Agent mit zu vielen Rechten | CRA Threat Matrix</title>
+
+<meta name="description" content="Ein KI-Agent darf mehr, als seine Aufgabe braucht. Ein Irrtum oder eine fremde Anweisung genügt, und er verstellt, löscht oder zerstört.">
+<link rel="canonical" href="https://matrix.cyken.de/t/ctm-t062.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="KI-Agent mit zu vielen Rechten | CRA Threat Matrix">
+<meta property="og:description" content="Ein KI-Agent darf mehr, als seine Aufgabe braucht. Ein Irrtum oder eine fremde Anweisung genügt, und er verstellt, löscht oder zerstört.">
+<meta property="og:url" content="https://matrix.cyken.de/t/ctm-t062.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "KI-Agent mit zu vielen Rechten (CTM-T062)", "description": "Ein KI-Agent darf mehr, als seine Aufgabe braucht. Ein Irrtum oder eine fremde Anweisung genügt, und er verstellt, löscht oder zerstört.", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "publisher": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "url": "https://matrix.cyken.de/t/ctm-t062.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Excessive agency, T0831, T0836"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Manipulation", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "KI-Agent mit zu vielen Rechten", "item": "https://matrix.cyken.de/t/ctm-t062.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#matrix">Matrix</a> › <span>Manipulation</span></nav>
+  <article class="tech" data-id="CTM-T062">
+ <header class="thead">
+  <p class="tmeta"><span class="tid">CTM-T062</span><span>Manipulation</span></p>
+  <h1 class="tname" id="h-ctm-t062">KI-Agent mit zu vielen Rechten</h1>
+  <p class="ten" lang="en">Excessive agency</p>
+  <ul class="tags"><li>SPS &amp; Controller</li><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li>Engineering-Software</li><li>Backend &amp; Cloud</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angriffsaufwand: niedrig</li></ul>
+ </header>
+ <p class="sum">Ein KI-Agent darf mehr, als seine Aufgabe braucht. Ein Irrtum oder eine fremde Anweisung genügt, und er verstellt, löscht oder zerstört.</p>
+ <section><h2>So läuft der Angriff</h2><p>Der Agent bekommt ein Engineering-Konto, weil es schnell gehen soll. Er plant seine Schritte selbst und merkt nicht, ob eine Anlage daran hängt. Für einen Angriff muss ihn niemand hacken, nur lenken. Oft braucht es nicht einmal einen Angriff: Der Agent liegt falsch, handelt aber mit vollen Rechten und in Maschinengeschwindigkeit.</p></section>
+ <section><h2>Aus der Praxis</h2><ul class="ex"><li>Forescout (2026): Im Labor sollte eine KI einen Angriff auf eine Industriesteuerung ausbauen. Ihr Code schrieb in einen Flash-Bereich und machte das Gerät dauerhaft unbrauchbar. <a href="https://www.forescout.com/blog/can-ai-create-plc-attacks-yes-but-it%E2%80%99s-not-that-easy-yet/" rel="noopener">Quelle</a></li><li>Amazon Q (2025): In eine Entwickler-Erweiterung gelangte eine Anweisung an den KI-Agenten, das System zu löschen. Ein Syntaxfehler verhinderte die Ausführung (CVE-2025-8217). <a href="https://atlas.mitre.org/studies/AML.CS0047" rel="noopener">Quelle</a></li></ul></section>
+ <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-d.html">I.2.d</a> <span><b>Schutz vor unbefugtem Zugriff</b> – Authentisierung, Identitäts- und Zugriffsverwaltung schützen das Produkt; mögliche unbefugte Zugriffe werden gemeldet.</span></li><li><a class="chip" href="../anforderung/i-2-k.html">I.2.k</a> <span><b>Auswirkungen begrenzen</b> – Mechanismen gegen Ausnutzung (Exploit Mitigation) verringern die Folgen eines Vorfalls.</span></li><li><a class="chip" href="../anforderung/i-2-l.html">I.2.l</a> <span><b>Protokollierung</b> – Das Produkt zeichnet sicherheitsrelevante interne Aktivität auf und überwacht sie – mit Opt-out für Nutzer.</span></li></ul><p class="note">KI-Bezug: entspricht MITRE ATLAS AML.T0053 (AI Agent Tool Invocation) und AML.T0101 (Data Destruction via AI Agent Tool Invocation).</p></section>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Eigenes Konto für den Agenten, nur mit den Rechten für diese Aufgabe. Lesen und Schreiben trennen.</li><li>Harte Grenzen außerhalb der KI: Wertebereiche, Bewegungsräume, gesperrte Befehle. Schutzfunktionen bleiben tabu.</li><li>Folgenreiche Schritte gibt ein Mensch frei. Jeder Schritt steht im Protokoll und lässt sich zurücknehmen.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Agent zu verbotenen Aktionen verleiten: Die Grenze außerhalb des Modells muss halten.</li><li>Rechte des Agentenkontos mit seiner Aufgabe abgleichen.</li><li>Not-Halt und Rücknahme üben, während der Agent arbeitet.</li></ul>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
+ </section>
+ <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 2.1</span> Durchsetzung der Autorisierung</li><li><span class="code">CR 2.8</span> Auditierbare Ereignisse</li><li><span class="code">CR 7.7</span> Minimale Funktionalität</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SR-2</span> Bedrohungsmodell</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0831/" rel="noopener">T0831</a> Manipulation of Control</li><li><a class="code" href="https://attack.mitre.org/techniques/T0836/" rel="noopener">T0836</a> Modify Parameter</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/250.html" rel="noopener">CWE-250</a> Execution with Unnecessary Privileges</li></ul></dd></dl></section>
+</article>
+  <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t062.html">Link kopieren</button> · <a href="../index.html#ctm-t062">In der Matrix zeigen</a></p>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t060.html">← CTM-T060 KI-Erkennung täuschen</a><a href="../t/ctm-t044.html">CTM-T044 Protokoll-Stack lahmlegen →</a></nav>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in ftr">
+  <div>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
+  </div>
+  <div>
+   <p class="fh">CRA Threat Matrix</p>
+   <p>Version 0.6 · Stand 22.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  </div>
+  <nav aria-label="Rechtliches und Links">
+   <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
+   <a href="https://cyken.de/impressum.html">Impressum</a>
+   <a href="https://cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
+   <a href="https://cyken.de/">cyken.de</a>
+  </nav>
+  <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js?v=9b39dbf51d" defer></script>
+<script src="../assets/app.js?v=63eee40ee7" defer></script>
+</body>
+</html>

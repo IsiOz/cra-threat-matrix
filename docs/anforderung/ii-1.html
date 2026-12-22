@@ -5,15 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>CRA II.1: SBOM und Schwachstellen dokumentieren | CRA Threat Matrix</title>
+<title>CRA II.1: SBOM und Schwachstellen dokumentieren | CYKEN</title>
 
-<meta name="description" content="Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab. 3 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta name="description" content="Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.">
 <link rel="canonical" href="https://matrix.cyken.de/anforderung/ii-1.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
-<meta property="og:title" content="CRA II.1: SBOM und Schwachstellen dokumentieren | CRA Threat Matrix">
-<meta property="og:description" content="Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab. 3 Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug.">
+<meta property="og:title" content="CRA II.1: SBOM und Schwachstellen dokumentieren | CYKEN">
+<meta property="og:description" content="Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.">
 <meta property="og:url" content="https://matrix.cyken.de/anforderung/ii-1.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +24,13 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil II Nr. 1: SBOM und Schwachstellen dokumentieren", "description": "Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/anforderung/ii-1.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anhang I Teil II Nr. 1: SBOM und Schwachstellen dokumentieren", "description": "Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "publisher": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "url": "https://matrix.cyken.de/anforderung/ii-1.html"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
  <div class="in">
-  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
   <nav class="nav" aria-label="Hauptnavigation">
    <a href="../index.html#profil">Produkt-Check</a>
    <a href="../index.html#matrix">Matrix</a>
@@ -48,8 +49,8 @@
    <h1>SBOM und Schwachstellen dokumentieren</h1>
    <p class="sum">Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.</p>
    <section><h2>Was ein Prüfer sehen will</h2><p>SBOM in einem gängigen Format (z. B. CycloneDX oder SPDX) für jedes Release.</p></section>
-   <section><h2>Angriffe, gegen die diese Anforderung schützt (3)</h2><ul class="tlist"><li><a href="../t/ctm-t002.html"><span class="tid">CTM-T002</span> Firmware und Software analysieren</a><span class="ttac">Aufklärung</span><p>Angreifer laden Firmware oder Installer von der Hersteller-Webseite oder lesen sie aus dem Gerät aus und suchen offline nach Schwachstellen und Geheimnissen.</p></li><li><a href="../t/ctm-t008.html"><span class="tid">CTM-T008</span> N-Day in Drittkomponente</a><span class="ttac">Erstzugriff: Netz</span><p>Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.</p></li><li><a href="../t/ctm-t012.html"><span class="tid">CTM-T012</span> Kompromittierte Lieferkette</a><span class="ttac">Erstzugriff: Physisch &amp; Lieferkette</span><p>Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.</p></li></ul></section>
-   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 7.8</span> Komponenteninventar</li><li><span class="code">CR 4.1</span> Vertraulichkeit von Informationen</li><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li></ul></section>
+   <section><h2>Angriffe, gegen die diese Anforderung schützt (4)</h2><ul class="tlist"><li><a href="../t/ctm-t002.html"><span class="tid">CTM-T002</span> Firmware und Software analysieren</a><span class="ttac">Aufklärung</span><p>Firmware oder Installer lassen sich von der Hersteller-Webseite laden oder aus dem Gerät auslesen und offline nach Schwachstellen und Geheimnissen durchsuchen.</p></li><li><a href="../t/ctm-t008.html"><span class="tid">CTM-T008</span> N-Day in Drittkomponente</a><span class="ttac">Erstzugriff: Netz</span><p>Eine eingebaute Bibliothek, ein TCP/IP-Stack oder ein Runtime-System enthält eine öffentlich bekannte Schwachstelle.</p></li><li><a href="../t/ctm-t012.html"><span class="tid">CTM-T012</span> Kompromittierte Lieferkette</a><span class="ttac">Erstzugriff: Physisch &amp; Lieferkette</span><p>Schadcode gelangt über einen Zulieferer, eine Open-Source-Abhängigkeit oder die eigene Build- und Download-Infrastruktur ins Produkt.</p></li><li><a href="../t/ctm-t061.html"><span class="tid">CTM-T061</span> KI-Modell austauschen oder vergiften</a><span class="ttac">Persistenz</span><p>Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.</p></li></ul></section>
+   <section><h2>Häufige Controls aus IEC 62443-4-2</h2><ul class="dots"><li><span class="code">CR 7.8</span> Komponenteninventar</li><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li><li><span class="code">CR 4.1</span> Vertraulichkeit von Informationen</li></ul></section>
    <p class="note">Sinngemäße Zusammenfassung, kein Gesetzestext. Verbindlich ist die Verordnung (EU) 2024/2847: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R2847" rel="noopener">Volltext auf EUR-Lex</a>.</p>
   </article>
  </div>
@@ -68,24 +69,25 @@
 </section><footer class="foot">
  <div class="in ftr">
   <div>
-   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
    <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.5 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.6 · Stand 22.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
-   <a href="https://www.cyken.de/impressum.html">Impressum</a>
-   <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
+   <a href="https://cyken.de/impressum.html">Impressum</a>
+   <a href="https://cyken.de/datenschutz.html">Datenschutz</a>
    <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
-   <a href="https://www.cyken.de/">cyken.de</a>
+   <a href="https://cyken.de/">cyken.de</a>
   </nav>
   <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
  </div>
 </footer>
-<script src="../assets/profile.js?v=f597e3aeb5" defer></script>
+<script src="../assets/profile.js?v=9b39dbf51d" defer></script>
 <script src="../assets/app.js?v=63eee40ee7" defer></script>
 </body>
 </html>

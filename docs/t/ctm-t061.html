@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KI-Modell austauschen oder vergiften | CRA Threat Matrix</title>
+
+<meta name="description" content="Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.">
+<link rel="canonical" href="https://matrix.cyken.de/t/ctm-t061.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
+<meta property="og:title" content="KI-Modell austauschen oder vergiften | CRA Threat Matrix">
+<meta property="og:description" content="Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.">
+<meta property="og:url" content="https://matrix.cyken.de/t/ctm-t061.html">
+<meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "KI-Modell austauschen oder vergiften (CTM-T061)", "description": "Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "publisher": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "url": "https://matrix.cyken.de/t/ctm-t061.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Model tampering and poisoned models, T0862, T0889, TID-301"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Persistenz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "KI-Modell austauschen oder vergiften", "item": "https://matrix.cyken.de/t/ctm-t061.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+ <div class="in">
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <nav class="nav" aria-label="Hauptnavigation">
+   <a href="../index.html#profil">Produkt-Check</a>
+   <a href="../index.html#matrix">Matrix</a>
+   <a href="../index.html#ketten">Angriffsketten</a>
+   <a href="../index.html#cra">CRA-Anforderungen</a>
+   <a href="../index.html#methode">Methode</a>
+  </nav>
+  <a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
+ </div>
+</header>
+<main id="main" class="band page">
+ <div class="in narrow">
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../index.html#matrix">Matrix</a> › <span>Persistenz</span></nav>
+  <article class="tech" data-id="CTM-T061">
+ <header class="thead">
+  <p class="tmeta"><span class="tid">CTM-T061</span><span>Persistenz</span></p>
+  <h1 class="tname" id="h-ctm-t061">KI-Modell austauschen oder vergiften</h1>
+  <p class="ten" lang="en">Model tampering and poisoned models</p>
+  <ul class="tags"><li>SPS &amp; Controller</li><li>Gateway &amp; Router</li><li>HMI &amp; Panel</li><li>Engineering-Software</li><li>Backend &amp; Cloud</li><li>Luft- &amp; Raumfahrt</li><li class="acc">Zugang: Lieferkette</li><li class="eff">Angriffsaufwand: mittel</li></ul>
+ </header>
+ <p class="sum">Ein KI-Modell ist eine Datei. Liegt sie ungeprüft auf dem Gerät oder kommt sie aus fremder Quelle, bestimmen andere, was die Maschine erkennt.</p>
+ <section><h2>So läuft der Angriff</h2><p>Firmware ist oft signiert, das Modell daneben nicht. Die Modelldatei wird auf Gerät, Update-Server oder Registry ausgetauscht, oder ein verändertes Modell kommt in Umlauf. Es arbeitet normal, bis ein bestimmtes Muster auftaucht, und entscheidet dann im Sinne des Angriffs. Manche Modellformate führen beim Laden sogar Code aus.</p></section>
+ <section><h2>Aus der Praxis</h2><ul class="ex"><li>Hintertüren in App-Modellen (2021): Forscher fanden 54 Android-Apps, deren eingebaute KI-Modelle sich nachträglich mit einer Hintertür versehen ließen. <a href="https://arxiv.org/abs/2101.06896" rel="noopener">Quelle</a></li><li>Offene Container-Register (2023): Trend Micro fand über 1.000 KI-Modelle in ungeschützten Registern. Rund 70 Prozent der Register ließen auch das Schreiben zu (MITRE ATLAS AML.CS0028). <a href="https://atlas.mitre.org/studies/AML.CS0028" rel="noopener">Quelle</a></li></ul></section>
+ <section><h2>Anforderungen aus CRA Anhang I</h2><ul class="cra"><li><a class="chip" href="../anforderung/i-2-f.html">I.2.f</a> <span><b>Integrität</b> – Daten, Befehle, Programme und Konfiguration sind gegen unbefugte Änderung geschützt; Beschädigungen werden gemeldet.</span></li><li><a class="chip" href="../anforderung/i-2-c.html">I.2.c</a> <span><b>Updatefähigkeit</b> – Schwachstellen lassen sich mit Sicherheitsupdates beheben – wo sinnvoll automatisch, mit einfacher Opt-out-Möglichkeit.</span></li><li><a class="chip" href="../anforderung/ii-1.html">II.1</a> <span><b>SBOM und Schwachstellen dokumentieren</b> – Der Hersteller kennt alle Komponenten und Schwachstellen; eine maschinenlesbare SBOM deckt mindestens die obersten Abhängigkeiten ab.</span></li><li><a class="chip" href="../anforderung/ii-7.html">II.7</a> <span><b>Sichere Update-Verteilung</b> – Mechanismen verteilen Updates sicher und zeitnah, bei Sicherheitsupdates wo anwendbar automatisch.</span></li></ul><p class="note">KI-Bezug: entspricht MITRE ATLAS AML.T0018 (Manipulate AI Model) und AML.T0010.003 (AI Supply Chain Compromise: Model).</p></section>
+ <section><h2>Gegenmaßnahmen im Design</h2><ul class="dots"><li>Modell wie Firmware behandeln: signieren, beim Laden prüfen, Rückfall auf ältere Stände sperren.</li><li>Herkunft und Version jedes Modells in der SBOM führen (CycloneDX kennt dafür die ML-BOM).</li><li>Nur Modellformate laden, die keinen ausführbaren Code enthalten.</li></ul></section>
+ <section class="proof"><h2>Nachweis: So wird getestet</h2><ul class="dots"><li>Verändertes Modell einspielen: Das Gerät muss es ablehnen.</li><li>Älteres Modell einspielen: Der Rückfall muss scheitern.</li><li>Modelldatei auf eingebetteten Code prüfen und Herkunft mit der SBOM abgleichen.</li></ul>
+  <p class="proofcta"><a class="btn btn-cta" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Diesen Nachweis anfragen</a></p>
+ </section>
+ <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">EDR 3.10</span> Unterstützung von Updates</li><li><span class="code">EDR 3.12</span> Bereitstellung von Vertrauensankern des Herstellers</li></ul></dd><dt>IEC 62443-4-1</dt><dd><ul><li><span class="code">SM-9</span> Sicherheitsanforderungen an zugelieferte Komponenten</li><li><span class="code">SUM-4</span> Auslieferung von Sicherheitsupdates</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0862/" rel="noopener">T0862</a> Supply Chain Compromise</li><li><a class="code" href="https://attack.mitre.org/techniques/T0889/" rel="noopener">T0889</a> Modify Program</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-301.html" rel="noopener">TID-301</a> Applications Binaries Modified</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/494.html" rel="noopener">CWE-494</a> Download of Code Without Integrity Check</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/502.html" rel="noopener">CWE-502</a> Deserialization of Untrusted Data</li><li><a class="code" href="https://cwe.mitre.org/data/definitions/347.html" rel="noopener">CWE-347</a> Improper Verification of Cryptographic Signature</li></ul></dd></dl></section>
+</article>
+  <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t061.html">Link kopieren</button> · <a href="../index.html#ctm-t061">In der Matrix zeigen</a></p>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t021.html">← CTM-T021 Projektdatei-Infektion</a><a href="../t/ctm-t022.html">CTM-T022 Kernel- und Firmware-Exploit →</a></nav>
+ </div>
+</main>
+<section class="band ctaband" aria-labelledby="cta-h">
+ <div class="in ctagrid">
+  <div>
+   <h2 id="cta-h">Test first. Launch safe.</h2>
+   <p>Wir prüfen Ihr Produkt gegen diese Matrix – mit Pentest, Firmware- und Hardware-Analyse. Sie erhalten Befunde, Maßnahmen und Nachweise für die technische Dokumentation nach CRA.</p>
+  </div>
+  <div class="ctaact">
+   <a class="btn btn-cta btn-lg" href="https://calendly.com/ioz/quick-chat?utm_source=matrix.cyken.de&amp;utm_medium=referral&amp;utm_campaign=cra-check" rel="noopener">Erstgespräch buchen</a>
+   <p class="mail">oder per E-Mail: <a href="mailto:info@cyken.de">info@cyken.de</a></p>
+  </div>
+ </div>
+</section><footer class="foot">
+ <div class="in ftr">
+  <div>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
+  </div>
+  <div>
+   <p class="fh">CRA Threat Matrix</p>
+   <p>Version 0.6 · Stand 22.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+  </div>
+  <nav aria-label="Rechtliches und Links">
+   <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
+   <a href="https://cyken.de/impressum.html">Impressum</a>
+   <a href="https://cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
+   <a href="https://cyken.de/">cyken.de</a>
+  </nav>
+  <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
+ </div>
+</footer>
+<script src="../assets/profile.js?v=9b39dbf51d" defer></script>
+<script src="../assets/app.js?v=63eee40ee7" defer></script>
+</body>
+</html>

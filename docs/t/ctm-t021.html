@@ -5,15 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Projektdatei-Infektion (CTM-T021) – CRA Threat Matrix</title>
+<title>Projektdatei-Infektion | CRA Threat Matrix</title>
 
-<meta name="description" content="Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung. Mapping auf CRA Anhang I (I.2.f), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta name="description" content="Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung. Mit Gegenmaßnahmen und Test.">
 <link rel="canonical" href="https://matrix.cyken.de/t/ctm-t021.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="CRA Threat Matrix · CYKEN">
-<meta property="og:title" content="Projektdatei-Infektion (CTM-T021) – CRA Threat Matrix">
-<meta property="og:description" content="Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung. Mapping auf CRA Anhang I (I.2.f), IEC 62443-4-2 und MITRE ATT&amp;CK for ICS – mit Gegenmaßnahmen und Prüfmethoden.">
+<meta property="og:title" content="Projektdatei-Infektion | CRA Threat Matrix">
+<meta property="og:description" content="Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung. Mit Gegenmaßnahmen und Test.">
 <meta property="og:url" content="https://matrix.cyken.de/t/ctm-t021.html">
 <meta property="og:image" content="https://matrix.cyken.de/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +24,13 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=3716dd4bca">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Projektdatei-Infektion (CTM-T021)", "description": "Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung.", "inLanguage": "de", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "publisher": {"@type": "Organization", "name": "CYKEN GmbH", "url": "https://www.cyken.de"}, "url": "https://matrix.cyken.de/t/ctm-t021.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Project file infection, T0873, TID-303"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Persistenz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Projektdatei-Infektion", "item": "https://matrix.cyken.de/t/ctm-t021.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Projektdatei-Infektion (CTM-T021)", "description": "Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung.", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "publisher": {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": "CYKEN GmbH", "url": "https://cyken.de/"}, "url": "https://matrix.cyken.de/t/ctm-t021.html", "isPartOf": {"@type": "WebSite", "name": "CRA Threat Matrix", "url": "https://matrix.cyken.de/"}, "keywords": "Cyber Resilience Act, IEC 62443, Project file infection, T0873, TID-303"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": "https://matrix.cyken.de/"}, {"@type": "ListItem", "position": 2, "name": "Persistenz", "item": "https://matrix.cyken.de/#matrix"}, {"@type": "ListItem", "position": 3, "name": "Projektdatei-Infektion", "item": "https://matrix.cyken.de/t/ctm-t021.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
  <div class="in">
-  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="../index.html">CRA Threat Matrix</a></div>
   <nav class="nav" aria-label="Hauptnavigation">
    <a href="../index.html#profil">Produkt-Check</a>
    <a href="../index.html#matrix">Matrix</a>
@@ -48,7 +49,7 @@
   <p class="tmeta"><span class="tid">CTM-T021</span><span>Persistenz</span></p>
   <h1 class="tname" id="h-ctm-t021">Projektdatei-Infektion</h1>
   <p class="ten" lang="en">Project file infection</p>
-  <ul class="tags"><li>Engineering-Software</li><li>SPS &amp; Controller</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angreiferaufwand: hoch</li></ul>
+  <ul class="tags"><li>Engineering-Software</li><li>SPS &amp; Controller</li><li class="acc">Zugang: Netzwerk</li><li class="eff">Angriffsaufwand: hoch</li></ul>
  </header>
  <p class="sum">Schadcode versteckt sich in Projektdateien der Engineering-Software und landet beim nächsten Download auf der Steuerung.</p>
  <section><h2>So läuft der Angriff</h2><p>Engineering-Werkzeuge vertrauen ihren eigenen Projektdateien. Fehlt eine Integritätsprüfung, wird manipulierte Logik bei jeder Übertragung mit ausgerollt – auch nach dem Tausch der Steuerung.</p></section>
@@ -61,7 +62,7 @@
  <section><h2>Normen und Referenzen</h2><dl class="refs"><dt>IEC 62443-4-2</dt><dd><ul><li><span class="code">CR 3.4</span> Software- und Informationsintegrität</li><li><span class="code">CR 3.5</span> Eingabevalidierung</li></ul></dd><dt>MITRE ATT&amp;CK® for ICS</dt><dd><ul><li><a class="code" href="https://attack.mitre.org/techniques/T0873/" rel="noopener">T0873</a> Project File Infection</li></ul></dd><dt>MITRE EMB3D™</dt><dd><ul><li><a class="code" href="https://emb3d.mitre.org/threats/TID-303.html" rel="noopener">TID-303</a> Excessive Trust in Offboard Management/IDE Software</li></ul></dd><dt>CWE</dt><dd><ul><li><a class="code" href="https://cwe.mitre.org/data/definitions/494.html" rel="noopener">CWE-494</a> Download of Code Without Integrity Check</li></ul></dd></dl></section>
 </article>
   <p class="share"><button type="button" class="lnk" data-copy="https://matrix.cyken.de/t/ctm-t021.html">Link kopieren</button> · <a href="../index.html#ctm-t021">In der Matrix zeigen</a></p>
-  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t020.html">← CTM-T020 Hintertür-Konto anlegen</a><a href="../t/ctm-t022.html">CTM-T022 Kernel- und Firmware-Exploit →</a></nav>
+  <nav class="pn" aria-label="Weitere Techniken"><a href="../t/ctm-t020.html">← CTM-T020 Hintertür-Konto anlegen</a><a href="../t/ctm-t061.html">CTM-T061 KI-Modell austauschen oder vergiften →</a></nav>
  </div>
 </main>
 <section class="band ctaband" aria-labelledby="cta-h">
@@ -78,24 +79,25 @@
 </section><footer class="foot">
  <div class="in ftr">
   <div>
-   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="../assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
    <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:info@cyken.de">info@cyken.de</a></address>
   </div>
   <div>
    <p class="fh">CRA Threat Matrix</p>
-   <p>Version 0.5 · Stand 16.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+   <p>Version 0.6 · Stand 22.12.2026<br>Daten: <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> · Code: MIT<br>Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="../cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
-   <a href="https://www.cyken.de/impressum.html">Impressum</a>
-   <a href="https://www.cyken.de/datenschutz.html">Datenschutz</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
+   <a href="https://cyken.de/impressum.html">Impressum</a>
+   <a href="https://cyken.de/datenschutz.html">Datenschutz</a>
    <a href="https://github.com/IsiOz/cra-threat-matrix" rel="noopener">Quellcode auf GitHub</a>
-   <a href="https://www.cyken.de/">cyken.de</a>
+   <a href="https://cyken.de/">cyken.de</a>
   </nav>
   <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
  </div>
 </footer>
-<script src="../assets/profile.js?v=f597e3aeb5" defer></script>
+<script src="../assets/profile.js?v=9b39dbf51d" defer></script>
 <script src="../assets/app.js?v=63eee40ee7" defer></script>
 </body>
 </html>

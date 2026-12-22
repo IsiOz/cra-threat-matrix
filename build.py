@@ -58,6 +58,18 @@ def req_path(cid):
     return f"anforderung/{req_slug(cid)}.html"
 
 
+def kurz(satz, *zusatz, n=155):
+    """Beschreibung für Suchergebnisse: Satz plus Zusatz, solange beides passt. Sonst an einer Wortgrenze gekürzt."""
+    for z in (*zusatz, ""):
+        if len(t := f"{satz} {z}".strip()) <= n:
+            return t
+    return satz[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–") + "…"
+
+
+def titel(name, *enden, n=62):
+    return next((name + x for x in enden if len(name + x) <= n), name)
+
+
 def ext(url, label):
     return f'<a href="{e(url)}" rel="noopener">{e(label)}</a>'
 
@@ -66,7 +78,7 @@ def ext(url, label):
 def head(title, desc, path, rel, jsonld=None, search=None, og_title=None, noindex=False):
     canon = SITE + ("" if path == "index.html" else path)
     csp = "" if PREVIEW else f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
-    robots = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{e(canon)}">'
+    robots = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{e(canon)}">\n<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     sm = f'<meta name="claude:search" content="{e(search)}">' if search else ""
     return f"""<!DOCTYPE html>
@@ -100,7 +112,7 @@ def head(title, desc, path, rel, jsonld=None, search=None, og_title=None, noinde
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
  <div class="in">
-  <div class="brand"><a class="logo" href="https://www.cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="{rel}index.html">CRA Threat Matrix</a></div>
+  <div class="brand"><a class="logo" href="https://cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN – zur Unternehmensseite" width="141" height="32"></a><a class="prod" href="{rel}index.html">CRA Threat Matrix</a></div>
   <nav class="nav" aria-label="Hauptnavigation">
    <a href="{rel}index.html#profil">Produkt-Check</a>
    <a href="{rel}index.html#matrix">Matrix</a>
@@ -134,7 +146,7 @@ def foot(rel, with_js=True):
     return f"""<footer class="foot">
  <div class="in ftr">
   <div>
-   <a class="flogo" href="https://www.cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
+   <a class="flogo" href="https://cyken.de/" rel="noopener"><img src="{rel}assets/cyken-logo.png" alt="CYKEN" width="115" height="26" loading="lazy"></a>
    <address>CYKEN GmbH<br>Bilker Straße 29a<br>40221 Düsseldorf<br><a href="mailto:{e(M['contact'])}">{e(M['contact'])}</a></address>
   </div>
   <div>
@@ -143,10 +155,11 @@ def foot(rel, with_js=True):
   </div>
   <nav aria-label="Rechtliches und Links">
    <a href="{rel}cra-risikobewertung.html">CRA-Risikobewertung: Vorlage</a>
+   <a href="https://cyken.de/cyberangriffe/">Aktuelle Cyberangriffe</a>
    <a href="{e(M['impressum_url'])}">Impressum</a>
    <a href="{e(M['privacy_url'])}">Datenschutz</a>
    <a href="{e(M['repo_url'])}" rel="noopener">Quellcode auf GitHub</a>
-   <a href="https://www.cyken.de/">cyken.de</a>
+   <a href="https://cyken.de/">cyken.de</a>
   </nav>
   <p class="legal">© 2026 CYKEN GmbH. Test first. Launch safe. · ATT&amp;CK® ist eine eingetragene Marke und EMB3D™ eine Marke der MITRE Corporation. Unabhängiges Projekt, nicht mit MITRE, ISA oder IEC verbunden. Keine Rechtsberatung.</p>
  </div>
@@ -171,7 +184,7 @@ def ref_list(items, names, urlf=None, prefix=""):
 def tech_article(t, rel):
     tac = TAC[t["tactic"]]
     tags = "".join(f"<li>{e(COMP[c])}</li>" for c in t["comps"])
-    tags += f'<li class="acc">Zugang: {e(t["access"])}</li><li class="eff">Angreiferaufwand: {e(t["effort"])}</li>'
+    tags += f'<li class="acc">Zugang: {e(t["access"])}</li><li class="eff">Angriffsaufwand: {e(t["effort"])}</li>'
     ex = ""
     if t["examples"]:
         lis = []
@@ -338,7 +351,7 @@ def profile_section():
    </div>
    <p class="sr" id="p-live" aria-live="polite"></p>
   </div>
-  <p class="pnote">Die Priorität ist ein Vorschlag aus Erreichbarkeit, Angreiferaufwand und Auswirkung – <a href="#modell">so rechnen wir</a>. Sie ersetzt nicht Ihre Risikobewertung.</p>
+  <p class="pnote">Die Priorität ist ein Vorschlag aus Erreichbarkeit, Angriffsaufwand und Auswirkung – <a href="#modell">so rechnen wir</a>. Sie ersetzt nicht Ihre Risikobewertung.</p>
  </div>
 </section>"""
 
@@ -349,7 +362,7 @@ def model_html():
    <h3>So entsteht die Priorität</h3>
    <p>Der Produkt-Check wählt die Techniken aus, die zu den Merkmalen Ihres Produkts passen. Jede passende Technik erhält einen Vorschlag nach dem Schema <b>Risiko = Wahrscheinlichkeit × Auswirkung</b>, beide auf einer Skala von 1 bis 3.</p>
    <ul class="dots">
-    <li><b>Wahrscheinlichkeit</b>: Erreichbarkeit über das Netz – Maschinennetz {ex['Netzwerk']['ot']}, Firmennetz {ex['Netzwerk']['it']}, Internet {ex['Netzwerk']['inet']}; Funk {ex['Funk']}; physischer Zugang {ex['Physisch']['']}, für Fremde erreichbar {ex['Physisch']['pub']}; Lieferkette {ex['Lieferkette']}. Geringer Angreiferaufwand +1, hoher −1. Techniken, die schon Zugriff voraussetzen, −1.</li>
+    <li><b>Wahrscheinlichkeit</b>: Erreichbarkeit über das Netz – Maschinennetz {ex['Netzwerk']['ot']}, Firmennetz {ex['Netzwerk']['it']}, Internet {ex['Netzwerk']['inet']}; Funk {ex['Funk']}; physischer Zugang {ex['Physisch']['']}, für Fremde erreichbar {ex['Physisch']['pub']}; Lieferkette {ex['Lieferkette']}. Geringer Angriffsaufwand +1, hoher −1. Techniken, die schon Zugriff voraussetzen, −1.</li>
     <li><b>Auswirkung</b>: aus der Technik (1 bis 3). Wirkt eine Technik auf den Prozess und steuert Ihr Produkt keinen Prozess, −1.</li>
     <li><b>Stufen</b>: 9 kritisch · 6 hoch · 3–4 mittel · 1–2 niedrig. Angriffe auf Schutzfunktionen haben mindestens die Wahrscheinlichkeit 2.</li>
    </ul>
@@ -365,7 +378,7 @@ def write(path, text):
 
 
 def org():
-    return {"@type": "Organization", "name": M["publisher"], "url": M["publisher_url"]}
+    return {"@type": "Organization", "@id": "https://cyken.de/#organisation", "name": M["publisher"], "url": "https://cyken.de/"}
 
 
 def build_tech_pages():
@@ -381,8 +394,8 @@ def build_tech_pages():
         pn += f'<a href="{rel}{tech_path(prev_t)}">← {e(prev_t["id"])} {e(prev_t["name"])}</a>' if prev_t else "<span></span>"
         pn += f'<a href="{rel}{tech_path(next_t)}">{e(next_t["id"])} {e(next_t["name"])} →</a>' if next_t else "<span></span>"
         pn += "</nav>"
-        title = f"{t['name']} ({t['id']}) – CRA Threat Matrix"
-        desc = f"{t['summary']} Mapping auf CRA Anhang I ({', '.join(t['cra'])}), IEC 62443-4-2 und MITRE ATT&CK for ICS – mit Gegenmaßnahmen und Prüfmethoden."
+        title = titel(t["name"], " | CRA Threat Matrix", " | CYKEN")
+        desc = kurz(t["summary"], "Mit CRA-Bezug, Gegenmaßnahmen und Test.", "Mit Gegenmaßnahmen und Test.")
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "TechArticle", "headline": f"{t['name']} ({t['id']})", "description": t["summary"],
              "inLanguage": "de", "dateModified": UPDATED, "author": org(), "publisher": org(),
@@ -413,8 +426,8 @@ def build_req_pages():
             f'<li><a href="{rel}{tech_path(t)}"><span class="tid">{e(t["id"])}</span> {e(t["name"])}</a>'
             f'<span class="ttac">{e(TAC[t["tactic"]]["name"])}</span><p>{e(t["summary"])}</p></li>' for t in ts)
         iecl = "".join(f'<li><span class="code">{e(i)}</span> {e(I42[i])}</li>' for i, _ in iec)
-        title = f"CRA {c['id']}: {c['short']} | CRA Threat Matrix"
-        desc = f"{c['plain']} {len(ts)} Angriffstechniken, gegen die diese CRA-Anforderung schützt – mit Prüfmethoden und IEC-62443-4-2-Bezug."
+        title = titel(f"CRA {c['id']}: {c['short']}", " | CRA Threat Matrix", " | CYKEN")
+        desc = kurz(c["plain"], f"{len(ts)} Angriffe, gegen die diese CRA-Anforderung schützt, mit Test.", f"Schützt gegen {len(ts)} Angriffe.")
         ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": f"{c['ref']}: {c['short']}",
               "description": c["plain"], "inLanguage": "de", "dateModified": UPDATED, "author": org(), "publisher": org(),
               "url": SITE + req_path(c["id"])}
@@ -465,6 +478,9 @@ def matrix_html():
                     f'<h3 title="{e(ta["goal"])}"><span>{e(shy(ta["name"]))}</span><small>{len(ts)}</small></h3>'
                     f'{"".join(cells)}</section>')
     return "".join(cols)
+
+
+WORT = {8: "Acht", 9: "Neun", 10: "Zehn", 11: "Elf", 12: "Zwölf"}
 
 
 def build_index():
@@ -522,8 +538,7 @@ def build_index():
               f"Man filtert nach CRA-Anforderung, sieht reale Angriffsketten als Pfad "
               f"und öffnet Details mit Gegenmaßnahmen und Prüfmethoden. Helles Papierweiß mit Navy und orangefarbenen Angriffspfaden. "
               f"Auch: Threat Matrix, CRA-Mapping, Cyber Resilience Act, IEC 62443.")
-    desc = (f"Produkt-Check für den Cyber Resilience Act: {n} Angriffstechniken auf industrielle Produkte, priorisiert für Ihr Produkt – "
-            f"gemappt auf CRA Anhang I, IEC 62443-4-2 und MITRE ATT&CK for ICS. Mit Bericht, Risikoregister und Prüfmethoden. Offen und kostenlos.")
+    desc = f"Kostenloser Check zum Cyber Resilience Act: Welche von {n} realen Angriffen treffen Ihr Produkt? Mit Priorität, Test und Bericht, ohne Anmeldung."
 
     body = f"""<main id="main">
 <section class="band hero" aria-labelledby="h1">
@@ -533,7 +548,7 @@ def build_index():
    <h1 id="h1">Welche Angriffe treffen Ihr Produkt?</h1>
    <p class="h1sub">Der kostenlose Produkt-Check für den Cyber Resilience Act. Produktart wählen – und in einer Minute sehen, welche von {n} realen Angriffstechniken Ihr Produkt treffen. Mit Priorität, CRA-Bezug und dem Test, der den Schutz beweist.</p>
    <div class="ctarow"><a class="btn btn-cta btn-lg" href="#profil">Produkt-Check starten</a><a class="btn btn-lg" href="#matrix">Matrix ansehen</a></div>
-   <p class="ctanote">Ohne Anmeldung. Ihre Angaben verlassen den Browser nicht. Leere Vorlage gesucht? <a href="cra-risikobewertung.html">CRA-Risikobewertung</a></p>
+   <p class="ctanote">Ohne Anmeldung. Ihre Angaben verlassen den Browser nicht. Leere Vorlage gesucht? <a href="cra-risikobewertung.html">CRA-Risikobewertung</a>. Neu: <a href="{tech_path(TBY["CTM-T059"])}">Angriffe auf KI im Produkt</a>.</p>
    <ul class="trust"><li>Gemappt auf:</li><li>CRA Anhang I</li><li>IEC 62443-4-2</li><li>MITRE ATT&amp;CK® for ICS</li><li>MITRE EMB3D™</li></ul>
   </div>
   <figure class="heroart">
@@ -576,7 +591,7 @@ def build_index():
 <section id="ketten" class="band alt" aria-labelledby="k-h">
  <div class="in">
   <div class="sechead"><p class="kick">03 · Lernen</p><h2 id="k-h">Echte Angriffe, Schritt für Schritt.</h2>
-  <p class="lead2">Acht dokumentierte Vorfälle, zerlegt in Techniken der Matrix. Jede Kette zeigt, welche Produkteigenschaft den Angriff möglich gemacht hat.</p></div>
+  <p class="lead2">{WORT.get(len(D["chains"]), len(D["chains"]))} dokumentierte Vorfälle, zerlegt in Techniken der Matrix. Jede Kette zeigt, welche Produkteigenschaft den Angriff möglich gemacht hat.</p></div>
   <div class="chains">{"".join(cards)}</div>
   <p class="note">Zuordnung zu den Techniken: unsere Einschätzung auf Basis der verlinkten Quellen.</p>
  </div>
@@ -603,7 +618,7 @@ def build_index():
    <p>Die Matrix beschreibt Angriffe aus Sicht des <b>Herstellers</b>: Welche Eigenschaft des Produkts macht einen Angriff möglich – und welche Anforderung aus dem CRA schließt sie? Die Taktiken lehnen sich an MITRE ATT&amp;CK® for ICS an, die Bedrohungen an MITRE EMB3D™. Die Controls stammen aus IEC 62443-4-2, die Prozesse aus IEC 62443-4-1.</p>
    <p>Alle Zuordnungen sind fachliche Einschätzungen von CYKEN. Sie ersetzen weder Ihre Risikobewertung noch harmonisierte Normen oder eine Rechtsberatung. CRA-Texte auf dieser Seite sind sinngemäß zusammengefasst; verbindlich ist der {ext(M['cra_url'], 'Volltext auf EUR-Lex')}.</p>
    <p>Die Praxisfälle stützen sich auf öffentliche Quellen und beschreiben den Stand zum Zeitpunkt der Veröffentlichung. Sie zeigen Muster, keine Bewertung aktueller Produkte. Zu den meisten genannten Schwachstellen haben die Hersteller inzwischen Updates oder Empfehlungen veröffentlicht.</p>
-   <p>Nutzt ein Angreifer eine Schwachstelle Ihres Produkts aktiv aus, müssen Sie das nach Art. 14 CRA melden – die Frühwarnung binnen 24 Stunden nach Kenntnis.</p>
+   <p>Wird eine Schwachstelle Ihres Produkts aktiv ausgenutzt, müssen Sie das nach Art. 14 CRA melden – die Frühwarnung binnen 24 Stunden nach Kenntnis.</p>
    {model_html()}
   </div>
   <div>
@@ -665,7 +680,7 @@ def build_profile_page():
 </main>
 <script type="application/json" id="profile-data">{profile_json()}</script>
 """
-    write("profil.html", head(title, desc, "profil.html", rel) + body + foot(rel))
+    write("profil.html", head(title, desc, "profil.html", rel, noindex=True) + body + foot(rel))  # leer ohne Profil, gehört nicht in die Suche
 
 
 def build_landing():
@@ -673,8 +688,7 @@ def build_landing():
     n = len(TECH)
     path = "cra-risikobewertung.html"
     title = "CRA-Risikobewertung: kostenlose Vorlage nach Art. 13 | CYKEN"
-    desc = (f"Kostenlose Vorlage für die Risikobewertung nach Art. 13 Cyber Resilience Act: {n} Angriffstechniken, "
-            "vorausgefüllt für Ihr Produkt, mit CRA Anhang I, IEC 62443-4-2 und Prüfmethoden. Als Bericht (PDF) und Register (CSV).")
+    desc = f"Kostenlose Vorlage für die Risikobewertung nach Art. 13 CRA: {n} Angriffstechniken, vorausgefüllt für Ihr Produkt, als Bericht (PDF) und Register (CSV)."
     faq = [
         ("Was ist die Risikobewertung nach dem Cyber Resilience Act?",
          "Hersteller müssen für jedes Produkt mit digitalen Elementen die Cybersicherheitsrisiken bewerten (Art. 13 Abs. 2 CRA). "
@@ -684,7 +698,7 @@ def build_landing():
          "Die Hauptpflichten des CRA gelten ab 11.12.2027. Die Meldepflicht für aktiv ausgenutzte Schwachstellen und schwere Vorfälle gilt "
          "bereits seit 11.09.2026 (Art. 14)."),
         ("Was enthält die Vorlage?",
-         f"Ein Register mit {n} Angriffstechniken auf industrielle Produkte. Je Technik: Taktik, Zugang, Angreiferaufwand, "
+         f"Ein Register mit {n} Angriffstechniken auf industrielle Produkte. Je Technik: Taktik, Zugang, Angriffsaufwand, "
          "betroffene CRA-Anforderungen, Controls aus IEC 62443-4-2, Gegenmaßnahmen und der Test, der den Schutz belegt. "
          "Der Produkt-Check füllt Relevanz, Wahrscheinlichkeit und Auswirkung als Vorschlag für Ihr Produkt aus."),
         ("Ersetzt die Vorlage meine Risikobewertung?",
@@ -711,7 +725,7 @@ def build_landing():
             {"@type": "ListItem", "position": 1, "name": "CRA Threat Matrix", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": "CRA-Risikobewertung", "item": SITE + path}]}]}
     cols = [("Relevanz", "ja oder nein – mit Begründung, warum eine Technik Ihr Produkt trifft"),
-            ("Wahrscheinlichkeit", "1 bis 3, aus Erreichbarkeit und Angreiferaufwand"),
+            ("Wahrscheinlichkeit", "1 bis 3, aus Erreichbarkeit und Angriffsaufwand"),
             ("Auswirkung", "1 bis 3, aus der Technik und ob Ihr Produkt einen Prozess steuert"),
             ("CRA Anhang I", "die Anforderungen, die gegen die Technik schützen"),
             ("IEC 62443-4-2", "die Controls, mit denen Sie die Anforderung umsetzen"),
@@ -786,7 +800,7 @@ def build_404():
 def build_csv():
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
-    w.writerow(["ID", "Technik", "Taktik", "Komponenten", "Zugang", "Angreiferaufwand (Einschätzung)", "Kurzbeschreibung",
+    w.writerow(["ID", "Technik", "Taktik", "Komponenten", "Zugang", "Angriffsaufwand (Einschätzung)", "Kurzbeschreibung",
                 "CRA Anhang I", "IEC 62443-4-2", "IEC 62443-4-1", "MITRE ATT&CK for ICS", "MITRE EMB3D", "CWE",
                 "Gegenmaßnahmen", "Nachweis / Test", "Link",
                 "Relevant (ja/nein)", "Begründung", "Eintrittswahrscheinlichkeit", "Auswirkung", "Risiko",
@@ -803,7 +817,7 @@ def build_csv():
 
 
 def build_meta_files():
-    urls = ["", "cra-risikobewertung.html", "profil.html", *[tech_path(t) for t in TECH], *[req_path(c["id"]) for c in D["cra"]]]
+    urls = ["", "cra-risikobewertung.html", *[tech_path(t) for t in TECH], *[req_path(c["id"]) for c in D["cra"]]]
     sm = "".join(f"<url><loc>{e(SITE + u)}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
@@ -827,6 +841,8 @@ def build_meta_files():
     lines += ["", "## CRA-Anforderungen (Anhang I)"]
     for c in D["cra"]:
         lines.append(f"- [{c['id']} {c['short']}]({SITE}{req_path(c['id'])}): {c['plain']}")
+    lines += ["", "## Mehr von CYKEN", "- [Aktuelle Cyberangriffe in Deutschland, Österreich und der Schweiz](https://cyken.de/cyberangriffe/): laufend aktualisiert, jeder Fall mit Quelle",
+              "- [Cyberangriffe mit KI](https://cyken.de/cyberangriffe/ki-angriffe.html)", "- [Cyber Resilience Act: Umsetzung für Hersteller](https://cyken.de/cyber-resilience-act.html)"]
     lines += ["", "## Kontakt", f"- {M['publisher']}, Düsseldorf: {M['publisher_url']} · {M['contact']}"]
     write("llms.txt", "\n".join(lines) + "\n")
 
